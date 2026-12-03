@@ -19,10 +19,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } },
     },
   ],
-  webServer: {
-    command: 'npm start',
-    url: BASE_URL,
-    reuseExistingServer: !process.env['CI'],
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: 'npm run start:api',
+      url: 'http://localhost:3001/api/news',
+      // Playwright treats 401 (no token) as "server is up".
+      reuseExistingServer: !process.env['CI'],
+      timeout: 30_000,
+    },
+    {
+      command: 'npm start',
+      url: BASE_URL,
+      reuseExistingServer: !process.env['CI'],
+      timeout: 120_000,
+    },
+  ],
 });

@@ -1,0 +1,5386 @@
+{
+  "me": {
+    "id": 1,
+    "firstName": "Arthur",
+    "lastName": "Reed",
+    "title": "Senior Underwriter"
+  },
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Arthur",
+      "lastName": "Reed",
+      "title": "Senior Underwriter"
+    },
+    {
+      "id": 2,
+      "firstName": "Sam",
+      "lastName": "Masters",
+      "title": "Broker Relations"
+    },
+    {
+      "id": 3,
+      "firstName": "Annalise",
+      "lastName": "Willis",
+      "title": "Account Manager"
+    },
+    {
+      "id": 4,
+      "firstName": "Patrick",
+      "lastName": "Devenport",
+      "title": "Loss Control"
+    },
+    {
+      "id": 5,
+      "firstName": "Ana",
+      "lastName": "Killian",
+      "title": "Underwriting Assistant"
+    },
+    {
+      "id": 6,
+      "firstName": "Kate",
+      "lastName": "Johnson",
+      "title": "Underwriter"
+    }
+  ],
+  "accounts": [
+    {
+      "id": 101,
+      "name": "NAMEX Tech Solutions",
+      "segment": "Large Enterprise",
+      "line": "D&O Liability",
+      "broker": "Willis Towers",
+      "renewalDate": "2025-04-16",
+      "premium": 2300000,
+      "ratedPremium": 2800000,
+      "lossRatio": 32,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 180,
+      "winnabilityScore": 88,
+      "accountNumber": "56372",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "538 Lakeshore Drive, Suite 100",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80202"
+      },
+      "stage": "Renew",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": -0.7,
+        "premiumActual": 322000000,
+        "premiumTarget": 391000000
+      }
+    },
+    {
+      "id": 102,
+      "name": "Alliance Healthcare Systems",
+      "segment": "Mid-Market",
+      "line": "Medical Malpractice",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-06-30",
+      "premium": 1700000,
+      "ratedPremium": 1900000,
+      "lossRatio": 38,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 165,
+      "winnabilityScore": 74,
+      "accountNumber": "56062",
+      "underwriter": "Arthur Reed",
+      "address": {
+        "street": "446 Market Street, Suite 800",
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02110"
+      },
+      "stage": "Issue",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 7.2,
+        "premiumActual": 238000000,
+        "premiumTarget": 289000000
+      }
+    },
+    {
+      "id": 103,
+      "name": "Maritime Logistics Corp",
+      "segment": "Shipping/Logistics",
+      "line": "Marine Cargo",
+      "broker": "Marsh McLennan",
+      "renewalDate": "2025-09-05",
+      "premium": 875000,
+      "ratedPremium": 920000,
+      "lossRatio": 25,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 182,
+      "winnabilityScore": 82,
+      "accountNumber": "54383",
+      "underwriter": "Kate Johnson",
+      "address": {
+        "street": "425 Harbor Boulevard, Suite 300",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98104"
+      },
+      "stage": "Renew",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [
+        {
+          "id": 1,
+          "title": "Marine Survey Required",
+          "note": "Scheduled for 06/12/2025",
+          "actionLabel": "Review details"
+        },
+        {
+          "id": 2,
+          "title": "Loss Control Complete",
+          "note": "Last inspection: 02/15/2025",
+          "actionLabel": "View report"
+        },
+        {
+          "id": 3,
+          "title": "Claims Review Required",
+          "note": "3 open claims // $245,000 TTL",
+          "actionLabel": "View claims"
+        }
+      ],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 12.4,
+        "premiumActual": 123000000,
+        "premiumTarget": 150000000
+      }
+    },
+    {
+      "id": 104,
+      "name": "GreenField Energy Ltd",
+      "segment": "Energy Sector",
+      "line": "Environmental Liability",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-07-22",
+      "premium": 1200000,
+      "ratedPremium": 1400000,
+      "lossRatio": 67,
+      "appetite": "Cautious",
+      "status": "Under review",
+      "triage": 158,
+      "winnabilityScore": 58,
+      "accountNumber": "59637",
+      "underwriter": "David Park",
+      "address": {
+        "street": "137 Industrial Way, Suite 400",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60601"
+      },
+      "stage": "Issue",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 4.4,
+        "premiumActual": 168000000,
+        "premiumTarget": 204000000
+      }
+    },
+    {
+      "id": 105,
+      "name": "NorthStar Financial Group",
+      "segment": "Financial Services",
+      "line": "D&O Liability",
+      "broker": "Marsh McLennan",
+      "renewalDate": "2025-10-14",
+      "premium": 1450000,
+      "ratedPremium": 1520000,
+      "lossRatio": 41,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 171,
+      "winnabilityScore": 71,
+      "accountNumber": "58461",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "592 Harbor Boulevard, Suite 700",
+        "city": "Atlanta",
+        "state": "GA",
+        "zip": "30303"
+      },
+      "stage": "Bind",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 9.6,
+        "premiumActual": 203000000,
+        "premiumTarget": 247000000
+      }
+    },
+    {
+      "id": 106,
+      "name": "QuantumTech Industries",
+      "segment": "Manufacturing",
+      "line": "Product Liability",
+      "broker": "Gallagher",
+      "renewalDate": "2025-11-03",
+      "premium": 640000,
+      "ratedPremium": 700000,
+      "lossRatio": 29,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 176,
+      "winnabilityScore": 79,
+      "accountNumber": "54684",
+      "underwriter": "David Park",
+      "address": {
+        "street": "883 Lakeshore Drive, Suite 800",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98104"
+      },
+      "stage": "Renew",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 5.9,
+        "premiumActual": 90000000,
+        "premiumTarget": 109000000
+      }
+    },
+    {
+      "id": 107,
+      "name": "Acme GmbH",
+      "segment": "Mid-Market",
+      "line": "Property",
+      "broker": "Lockton",
+      "renewalDate": "2025-09-01",
+      "premium": 512000,
+      "ratedPremium": 540000,
+      "lossRatio": 35,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 162,
+      "winnabilityScore": 66,
+      "accountNumber": "58867",
+      "underwriter": "Kate Johnson",
+      "address": {
+        "street": "132 Lakeshore Drive, Suite 500",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80202"
+      },
+      "stage": "Issue",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 8,
+        "premiumActual": 72000000,
+        "premiumTarget": 87000000
+      }
+    },
+    {
+      "id": 108,
+      "name": "Harborview Hospitality Group",
+      "segment": "Hospitality",
+      "line": "Product Liability",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-03-28",
+      "premium": 150000,
+      "ratedPremium": 165000,
+      "lossRatio": 50,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 127,
+      "winnabilityScore": 82,
+      "accountNumber": "55836",
+      "underwriter": "David Park",
+      "address": {
+        "street": "215 Oak Avenue, Suite 800",
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02110"
+      },
+      "stage": "Renew",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": -2.1,
+        "premiumActual": 21000000,
+        "premiumTarget": 26000000
+      }
+    },
+    {
+      "id": 109,
+      "name": "Summit Peak Construction",
+      "segment": "Construction",
+      "line": "Cyber Liability",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-04-03",
+      "premium": 2895000,
+      "ratedPremium": 3385000,
+      "lossRatio": 45,
+      "appetite": "Medium",
+      "status": "Pending",
+      "triage": 172,
+      "winnabilityScore": 42,
+      "accountNumber": "59817",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "460 Market Street, Suite 900",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80202"
+      },
+      "stage": "Quote",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 2.7,
+        "premiumActual": 405000000,
+        "premiumTarget": 492000000
+      }
+    },
+    {
+      "id": 110,
+      "name": "BluePine Retail Holdings",
+      "segment": "Retail",
+      "line": "Environmental Liability",
+      "broker": "Marsh McLennan",
+      "renewalDate": "2025-06-07",
+      "premium": 1795000,
+      "ratedPremium": 1830000,
+      "lossRatio": 23,
+      "appetite": "High",
+      "status": "Pending",
+      "triage": 184,
+      "winnabilityScore": 81,
+      "accountNumber": "59294",
+      "underwriter": "David Park",
+      "address": {
+        "street": "921 Oak Avenue, Suite 800",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98104"
+      },
+      "stage": "Submitted",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": -2.8,
+        "premiumActual": 251000000,
+        "premiumTarget": 305000000
+      }
+    },
+    {
+      "id": 111,
+      "name": "Ironclad Freight Lines",
+      "segment": "Shipping/Logistics",
+      "line": "Professional Liability",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-04-10",
+      "premium": 1890000,
+      "ratedPremium": 2155000,
+      "lossRatio": 67,
+      "appetite": "Cautious",
+      "status": "Under review",
+      "triage": 123,
+      "winnabilityScore": 67,
+      "accountNumber": "52502",
+      "underwriter": "Arthur Reed",
+      "address": {
+        "street": "751 Oak Avenue, Suite 300",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701"
+      },
+      "stage": "Issue",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 9.8,
+        "premiumActual": 265000000,
+        "premiumTarget": 321000000
+      }
+    },
+    {
+      "id": 112,
+      "name": "Crescent Bay Pharmaceuticals",
+      "segment": "Life Sciences",
+      "line": "D&O Liability",
+      "broker": "Willis Towers",
+      "renewalDate": "2025-12-16",
+      "premium": 630000,
+      "ratedPremium": 650000,
+      "lossRatio": 45,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 169,
+      "winnabilityScore": 48,
+      "accountNumber": "58010",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "339 Market Street, Suite 600",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80202"
+      },
+      "stage": "Bind",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 1.3,
+        "premiumActual": 88000000,
+        "premiumTarget": 107000000
+      }
+    },
+    {
+      "id": 113,
+      "name": "Vertex Cloud Systems",
+      "segment": "Large Enterprise",
+      "line": "Cyber Liability",
+      "broker": "Gallagher",
+      "renewalDate": "2025-06-21",
+      "premium": 1810000,
+      "ratedPremium": 1900000,
+      "lossRatio": 82,
+      "appetite": "Cautious",
+      "status": "Pending",
+      "triage": 177,
+      "winnabilityScore": 43,
+      "accountNumber": "51198",
+      "underwriter": "David Park",
+      "address": {
+        "street": "430 Harbor Boulevard, Suite 500",
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02110"
+      },
+      "stage": "Review",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 16.6,
+        "premiumActual": 253000000,
+        "premiumTarget": 308000000
+      }
+    },
+    {
+      "id": 114,
+      "name": "Redwood Agricultural Co-op",
+      "segment": "Agriculture",
+      "line": "Marine Cargo",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-07-15",
+      "premium": 240000,
+      "ratedPremium": 245000,
+      "lossRatio": 23,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 174,
+      "winnabilityScore": 52,
+      "accountNumber": "50971",
+      "underwriter": "Arthur Reed",
+      "address": {
+        "street": "719 Commerce Park, Suite 500",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98104"
+      },
+      "stage": "Bind",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 4.4,
+        "premiumActual": 34000000,
+        "premiumTarget": 41000000
+      }
+    },
+    {
+      "id": 115,
+      "name": "Silverline Aviation Services",
+      "segment": "Aviation",
+      "line": "Commercial Auto",
+      "broker": "Marsh McLennan",
+      "renewalDate": "2026-06-28",
+      "premium": 2185000,
+      "ratedPremium": 2360000,
+      "lossRatio": 77,
+      "appetite": "Cautious",
+      "status": "Pending",
+      "triage": 181,
+      "winnabilityScore": 78,
+      "accountNumber": "51571",
+      "underwriter": "Arthur Reed",
+      "address": {
+        "street": "133 Market Street, Suite 700",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98104"
+      },
+      "stage": "Submitted",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 11.4,
+        "premiumActual": 306000000,
+        "premiumTarget": 371000000
+      }
+    },
+    {
+      "id": 116,
+      "name": "Granite State Utilities",
+      "segment": "Energy Sector",
+      "line": "Commercial Auto",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-04-13",
+      "premium": 1850000,
+      "ratedPremium": 2070000,
+      "lossRatio": 71,
+      "appetite": "Cautious",
+      "status": "Active",
+      "triage": 124,
+      "winnabilityScore": 64,
+      "accountNumber": "50956",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "589 Industrial Way, Suite 700",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60601"
+      },
+      "stage": "Renew",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 2.3,
+        "premiumActual": 259000000,
+        "premiumTarget": 315000000
+      }
+    },
+    {
+      "id": 117,
+      "name": "Orion Media Partners",
+      "segment": "Media",
+      "line": "Marine Cargo",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-12-04",
+      "premium": 1540000,
+      "ratedPremium": 1695000,
+      "lossRatio": 14,
+      "appetite": "High",
+      "status": "Under review",
+      "triage": 137,
+      "winnabilityScore": 58,
+      "accountNumber": "52870",
+      "underwriter": "David Park",
+      "address": {
+        "street": "692 Market Street, Suite 400",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60601"
+      },
+      "stage": "Issue",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 2,
+        "premiumActual": 216000000,
+        "premiumTarget": 262000000
+      }
+    },
+    {
+      "id": 118,
+      "name": "Lakeside Senior Living",
+      "segment": "Healthcare",
+      "line": "General Liability",
+      "broker": "Marsh McLennan",
+      "renewalDate": "2026-07-04",
+      "premium": 2315000,
+      "ratedPremium": 2525000,
+      "lossRatio": 78,
+      "appetite": "Cautious",
+      "status": "Active",
+      "triage": 177,
+      "winnabilityScore": 59,
+      "accountNumber": "53492",
+      "underwriter": "Arthur Reed",
+      "address": {
+        "street": "550 Lakeshore Drive, Suite 700",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60601"
+      },
+      "stage": "Renew",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 15.3,
+        "premiumActual": 324000000,
+        "premiumTarget": 394000000
+      }
+    },
+    {
+      "id": 119,
+      "name": "Copperfield Mining Corp",
+      "segment": "Mining",
+      "line": "D&O Liability",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-04-18",
+      "premium": 385000,
+      "ratedPremium": 405000,
+      "lossRatio": 55,
+      "appetite": "High",
+      "status": "Pending",
+      "triage": 133,
+      "winnabilityScore": 74,
+      "accountNumber": "54331",
+      "underwriter": "Arthur Reed",
+      "address": {
+        "street": "228 Lakeshore Drive, Suite 700",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80202"
+      },
+      "stage": "Quote",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 9.8,
+        "premiumActual": 54000000,
+        "premiumTarget": 65000000
+      }
+    },
+    {
+      "id": 120,
+      "name": "Evergreen School District",
+      "segment": "Public Entity",
+      "line": "Property",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-04-05",
+      "premium": 1720000,
+      "ratedPremium": 2065000,
+      "lossRatio": 68,
+      "appetite": "Cautious",
+      "status": "Active",
+      "triage": 161,
+      "winnabilityScore": 66,
+      "accountNumber": "50051",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "589 Market Street, Suite 700",
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02110"
+      },
+      "stage": "Issue",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 5.8,
+        "premiumActual": 241000000,
+        "premiumTarget": 292000000
+      }
+    },
+    {
+      "id": 121,
+      "name": "NovaBank Credit Union",
+      "segment": "Financial Services",
+      "line": "D&O Liability",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-06-10",
+      "premium": 1640000,
+      "ratedPremium": 1770000,
+      "lossRatio": 39,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 149,
+      "winnabilityScore": 38,
+      "accountNumber": "51415",
+      "underwriter": "Arthur Reed",
+      "address": {
+        "street": "926 Oak Avenue, Suite 700",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98104"
+      },
+      "stage": "Renew",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 3.4,
+        "premiumActual": 230000000,
+        "premiumTarget": 279000000
+      }
+    },
+    {
+      "id": 122,
+      "name": "Atlas Robotics Inc",
+      "segment": "Manufacturing",
+      "line": "Cyber Liability",
+      "broker": "Lockton",
+      "renewalDate": "2026-12-23",
+      "premium": 1220000,
+      "ratedPremium": 1295000,
+      "lossRatio": 51,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 181,
+      "winnabilityScore": 82,
+      "accountNumber": "55718",
+      "underwriter": "David Park",
+      "address": {
+        "street": "294 Oak Avenue, Suite 600",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80202"
+      },
+      "stage": "Bind",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": -0.1,
+        "premiumActual": 171000000,
+        "premiumTarget": 207000000
+      }
+    },
+    {
+      "id": 123,
+      "name": "Pacific Rim Seafoods",
+      "segment": "Food & Beverage",
+      "line": "Professional Liability",
+      "broker": "Gallagher",
+      "renewalDate": "2026-02-20",
+      "premium": 3155000,
+      "ratedPremium": 3785000,
+      "lossRatio": 37,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 146,
+      "winnabilityScore": 40,
+      "accountNumber": "53565",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "936 Commerce Park, Suite 400",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60601"
+      },
+      "stage": "Bind",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": true
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 1.8,
+        "premiumActual": 442000000,
+        "premiumTarget": 536000000
+      }
+    },
+    {
+      "id": 124,
+      "name": "Keystone Property Trust",
+      "segment": "Real Estate",
+      "line": "Commercial Auto",
+      "broker": "Willis Towers",
+      "renewalDate": "2026-04-07",
+      "premium": 1805000,
+      "ratedPremium": 1950000,
+      "lossRatio": 26,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 187,
+      "winnabilityScore": 69,
+      "accountNumber": "57760",
+      "underwriter": "Laura Mendes",
+      "address": {
+        "street": "856 Lakeshore Drive, Suite 100",
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02110"
+      },
+      "stage": "Bind",
+      "compliance": [
+        {
+          "id": 1,
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "id": 2,
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "id": 3,
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "id": 4,
+          "label": "Financial Verification",
+          "done": false
+        }
+      ],
+      "needsAttention": [],
+      "performance": {
+        "lossRatioTarget": 42,
+        "premiumGrowthPct": 11,
+        "premiumActual": 253000000,
+        "premiumTarget": 307000000
+      }
+    }
+  ],
+  "policies": [
+    {
+      "id": 5001,
+      "accountId": 103,
+      "policyNo": "17030212",
+      "line": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-06-30",
+      "expiration": "2027-06-30",
+      "expiringTech": 587500,
+      "expiringPremium": 605000,
+      "renewalToTech": 610000,
+      "renewalTech": 620000,
+      "renewalPremium": 625000,
+      "lossRatio": 22
+    },
+    {
+      "id": 5002,
+      "accountId": 103,
+      "policyNo": "4631092",
+      "line": "General Liability",
+      "status": "Active",
+      "effective": "2026-06-30",
+      "expiration": "2027-06-30",
+      "expiringTech": 160000,
+      "expiringPremium": 165000,
+      "renewalToTech": 170000,
+      "renewalTech": 172500,
+      "renewalPremium": 175000,
+      "lossRatio": 55
+    },
+    {
+      "id": 5003,
+      "accountId": 103,
+      "policyNo": "9182371",
+      "line": "Workers Comp",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 73500,
+      "renewalTech": 75000,
+      "renewalPremium": 75000,
+      "lossRatio": null
+    },
+    {
+      "id": 5004,
+      "accountId": 103,
+      "policyNo": "5274936",
+      "line": "Umbrella",
+      "status": "Active",
+      "effective": "2026-03-13",
+      "expiration": "2027-03-13",
+      "expiringTech": 245000,
+      "expiringPremium": 250000,
+      "renewalToTech": 267500,
+      "renewalTech": 270000,
+      "renewalPremium": 275000,
+      "lossRatio": 78
+    },
+    {
+      "id": 5005,
+      "accountId": 101,
+      "policyNo": "5118644",
+      "line": "D&O Liability",
+      "status": "Active",
+      "effective": "2025-06-22",
+      "expiration": "2026-06-22",
+      "expiringTech": 545000,
+      "expiringPremium": 562500,
+      "renewalToTech": 612500,
+      "renewalTech": 620000,
+      "renewalPremium": 625000,
+      "lossRatio": 15
+    },
+    {
+      "id": 5006,
+      "accountId": 101,
+      "policyNo": "19241710",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2025-01-15",
+      "expiration": "2026-01-15",
+      "expiringTech": 755000,
+      "expiringPremium": 777500,
+      "renewalToTech": 807500,
+      "renewalTech": 817500,
+      "renewalPremium": 825000,
+      "lossRatio": 49
+    },
+    {
+      "id": 5007,
+      "accountId": 101,
+      "policyNo": "10398986",
+      "line": "Environmental Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 292500,
+      "renewalTech": 295000,
+      "renewalPremium": 297500,
+      "lossRatio": null
+    },
+    {
+      "id": 5008,
+      "accountId": 101,
+      "policyNo": "6494388",
+      "line": "Marine Cargo",
+      "status": "Active",
+      "effective": "2025-12-25",
+      "expiration": "2026-12-25",
+      "expiringTech": 97500,
+      "expiringPremium": 100000,
+      "renewalToTech": 110000,
+      "renewalTech": 112500,
+      "renewalPremium": 112500,
+      "lossRatio": 52
+    },
+    {
+      "id": 5009,
+      "accountId": 102,
+      "policyNo": "5648963",
+      "line": "Medical Malpractice",
+      "status": "Active",
+      "effective": "2025-07-03",
+      "expiration": "2026-07-03",
+      "expiringTech": 672500,
+      "expiringPremium": 692500,
+      "renewalToTech": 692500,
+      "renewalTech": 700000,
+      "renewalPremium": 707500,
+      "lossRatio": 33
+    },
+    {
+      "id": 5010,
+      "accountId": 102,
+      "policyNo": "19964354",
+      "line": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-07-20",
+      "expiration": "2027-07-20",
+      "expiringTech": 222500,
+      "expiringPremium": 230000,
+      "renewalToTech": 240000,
+      "renewalTech": 242500,
+      "renewalPremium": 245000,
+      "lossRatio": 33
+    },
+    {
+      "id": 5011,
+      "accountId": 102,
+      "policyNo": "12956434",
+      "line": "Property",
+      "status": "Active",
+      "effective": "2025-10-12",
+      "expiration": "2026-10-12",
+      "expiringTech": 787500,
+      "expiringPremium": 812500,
+      "renewalToTech": 845000,
+      "renewalTech": 855000,
+      "renewalPremium": 862500,
+      "lossRatio": 83
+    },
+    {
+      "id": 5012,
+      "accountId": 102,
+      "policyNo": "5795173",
+      "line": "Product Liability",
+      "status": "Active",
+      "effective": "2025-11-10",
+      "expiration": "2026-11-10",
+      "expiringTech": 40000,
+      "expiringPremium": 40000,
+      "renewalToTech": 42500,
+      "renewalTech": 42500,
+      "renewalPremium": 42500,
+      "lossRatio": 16
+    },
+    {
+      "id": 5013,
+      "accountId": 104,
+      "policyNo": "19127496",
+      "line": "Environmental Liability",
+      "status": "Active",
+      "effective": "2026-06-10",
+      "expiration": "2027-06-10",
+      "expiringTech": 127500,
+      "expiringPremium": 132500,
+      "renewalToTech": 140000,
+      "renewalTech": 140000,
+      "renewalPremium": 142500,
+      "lossRatio": 46
+    },
+    {
+      "id": 5014,
+      "accountId": 104,
+      "policyNo": "16264599",
+      "line": "General Liability",
+      "status": "Active",
+      "effective": "2026-11-04",
+      "expiration": "2027-11-04",
+      "expiringTech": 847500,
+      "expiringPremium": 872500,
+      "renewalToTech": 855000,
+      "renewalTech": 865000,
+      "renewalPremium": 872500,
+      "lossRatio": 39
+    },
+    {
+      "id": 5015,
+      "accountId": 104,
+      "policyNo": "7470061",
+      "line": "Property",
+      "status": "Active",
+      "effective": "2026-02-25",
+      "expiration": "2027-02-25",
+      "expiringTech": 402500,
+      "expiringPremium": 415000,
+      "renewalToTech": 407500,
+      "renewalTech": 410000,
+      "renewalPremium": 415000,
+      "lossRatio": 17
+    },
+    {
+      "id": 5016,
+      "accountId": 105,
+      "policyNo": "17086145",
+      "line": "D&O Liability",
+      "status": "Active",
+      "effective": "2026-03-13",
+      "expiration": "2027-03-13",
+      "expiringTech": 565000,
+      "expiringPremium": 582500,
+      "renewalToTech": 587500,
+      "renewalTech": 595000,
+      "renewalPremium": 600000,
+      "lossRatio": 61
+    },
+    {
+      "id": 5017,
+      "accountId": 105,
+      "policyNo": "12298351",
+      "line": "Professional Liability",
+      "status": "Active",
+      "effective": "2025-07-24",
+      "expiration": "2026-07-24",
+      "expiringTech": 377500,
+      "expiringPremium": 390000,
+      "renewalToTech": 410000,
+      "renewalTech": 412500,
+      "renewalPremium": 417500,
+      "lossRatio": 62
+    },
+    {
+      "id": 5018,
+      "accountId": 105,
+      "policyNo": "11147092",
+      "line": "Product Liability",
+      "status": "Active",
+      "effective": "2025-08-23",
+      "expiration": "2026-08-23",
+      "expiringTech": 655000,
+      "expiringPremium": 675000,
+      "renewalToTech": 687500,
+      "renewalTech": 695000,
+      "renewalPremium": 702500,
+      "lossRatio": 11
+    },
+    {
+      "id": 5019,
+      "accountId": 106,
+      "policyNo": "15198319",
+      "line": "Product Liability",
+      "status": "Active",
+      "effective": "2025-08-21",
+      "expiration": "2026-08-21",
+      "expiringTech": 112500,
+      "expiringPremium": 115000,
+      "renewalToTech": 127500,
+      "renewalTech": 127500,
+      "renewalPremium": 130000,
+      "lossRatio": 43
+    },
+    {
+      "id": 5020,
+      "accountId": 106,
+      "policyNo": "2660939",
+      "line": "General Liability",
+      "status": "Active",
+      "effective": "2026-02-01",
+      "expiration": "2027-02-01",
+      "expiringTech": 787500,
+      "expiringPremium": 812500,
+      "renewalToTech": 877500,
+      "renewalTech": 885000,
+      "renewalPremium": 895000,
+      "lossRatio": 28
+    },
+    {
+      "id": 5021,
+      "accountId": 107,
+      "policyNo": "15899642",
+      "line": "Property",
+      "status": "Active",
+      "effective": "2026-08-01",
+      "expiration": "2027-08-01",
+      "expiringTech": 610000,
+      "expiringPremium": 630000,
+      "renewalToTech": 625000,
+      "renewalTech": 630000,
+      "renewalPremium": 637500,
+      "lossRatio": 18
+    },
+    {
+      "id": 5022,
+      "accountId": 107,
+      "policyNo": "1518911",
+      "line": "Cyber Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 287500,
+      "renewalTech": 290000,
+      "renewalPremium": 292500,
+      "lossRatio": null
+    },
+    {
+      "id": 5023,
+      "accountId": 107,
+      "policyNo": "2495910",
+      "line": "Workers Comp",
+      "status": "Active",
+      "effective": "2025-05-23",
+      "expiration": "2026-05-23",
+      "expiringTech": 800000,
+      "expiringPremium": 825000,
+      "renewalToTech": 857500,
+      "renewalTech": 867500,
+      "renewalPremium": 875000,
+      "lossRatio": 56
+    },
+    {
+      "id": 5024,
+      "accountId": 107,
+      "policyNo": "15812693",
+      "line": "Medical Malpractice",
+      "status": "Active",
+      "effective": "2025-05-01",
+      "expiration": "2026-05-01",
+      "expiringTech": 140000,
+      "expiringPremium": 145000,
+      "renewalToTech": 147500,
+      "renewalTech": 147500,
+      "renewalPremium": 150000,
+      "lossRatio": 17
+    },
+    {
+      "id": 5025,
+      "accountId": 108,
+      "policyNo": "9080174",
+      "line": "Product Liability",
+      "status": "Active",
+      "effective": "2025-02-13",
+      "expiration": "2026-02-13",
+      "expiringTech": 407500,
+      "expiringPremium": 420000,
+      "renewalToTech": 417500,
+      "renewalTech": 420000,
+      "renewalPremium": 425000,
+      "lossRatio": 21
+    },
+    {
+      "id": 5026,
+      "accountId": 108,
+      "policyNo": "16939149",
+      "line": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-07-08",
+      "expiration": "2027-07-08",
+      "expiringTech": 555000,
+      "expiringPremium": 572500,
+      "renewalToTech": 577500,
+      "renewalTech": 585000,
+      "renewalPremium": 590000,
+      "lossRatio": 40
+    },
+    {
+      "id": 5027,
+      "accountId": 109,
+      "policyNo": "7319984",
+      "line": "Cyber Liability",
+      "status": "Active",
+      "effective": "2026-06-14",
+      "expiration": "2027-06-14",
+      "expiringTech": 190000,
+      "expiringPremium": 195000,
+      "renewalToTech": 190000,
+      "renewalTech": 192500,
+      "renewalPremium": 195000,
+      "lossRatio": 72
+    },
+    {
+      "id": 5028,
+      "accountId": 109,
+      "policyNo": "5130656",
+      "line": "D&O Liability",
+      "status": "Active",
+      "effective": "2025-07-23",
+      "expiration": "2026-07-23",
+      "expiringTech": 317500,
+      "expiringPremium": 327500,
+      "renewalToTech": 312500,
+      "renewalTech": 317500,
+      "renewalPremium": 320000,
+      "lossRatio": 80
+    },
+    {
+      "id": 5029,
+      "accountId": 109,
+      "policyNo": "6958379",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2026-09-12",
+      "expiration": "2027-09-12",
+      "expiringTech": 397500,
+      "expiringPremium": 410000,
+      "renewalToTech": 437500,
+      "renewalTech": 442500,
+      "renewalPremium": 447500,
+      "lossRatio": 30
+    },
+    {
+      "id": 5030,
+      "accountId": 109,
+      "policyNo": "13544935",
+      "line": "Medical Malpractice",
+      "status": "Active",
+      "effective": "2025-05-27",
+      "expiration": "2026-05-27",
+      "expiringTech": 135000,
+      "expiringPremium": 140000,
+      "renewalToTech": 152500,
+      "renewalTech": 152500,
+      "renewalPremium": 155000,
+      "lossRatio": 49
+    },
+    {
+      "id": 5031,
+      "accountId": 110,
+      "policyNo": "4791590",
+      "line": "Environmental Liability",
+      "status": "Active",
+      "effective": "2026-01-24",
+      "expiration": "2027-01-24",
+      "expiringTech": 215000,
+      "expiringPremium": 222500,
+      "renewalToTech": 217500,
+      "renewalTech": 220000,
+      "renewalPremium": 222500,
+      "lossRatio": 79
+    },
+    {
+      "id": 5032,
+      "accountId": 110,
+      "policyNo": "2784774",
+      "line": "Workers Comp",
+      "status": "Active",
+      "effective": "2025-05-18",
+      "expiration": "2026-05-18",
+      "expiringTech": 677500,
+      "expiringPremium": 697500,
+      "renewalToTech": 717500,
+      "renewalTech": 725000,
+      "renewalPremium": 732500,
+      "lossRatio": 21
+    },
+    {
+      "id": 5033,
+      "accountId": 111,
+      "policyNo": "7833774",
+      "line": "Professional Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 67500,
+      "renewalTech": 70000,
+      "renewalPremium": 70000,
+      "lossRatio": null
+    },
+    {
+      "id": 5034,
+      "accountId": 111,
+      "policyNo": "3125507",
+      "line": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-05-24",
+      "expiration": "2027-05-24",
+      "expiringTech": 542500,
+      "expiringPremium": 560000,
+      "renewalToTech": 545000,
+      "renewalTech": 550000,
+      "renewalPremium": 555000,
+      "lossRatio": 20
+    },
+    {
+      "id": 5035,
+      "accountId": 111,
+      "policyNo": "1251478",
+      "line": "Property",
+      "status": "Active",
+      "effective": "2025-03-07",
+      "expiration": "2026-03-07",
+      "expiringTech": 42500,
+      "expiringPremium": 45000,
+      "renewalToTech": 45000,
+      "renewalTech": 45000,
+      "renewalPremium": 45000,
+      "lossRatio": 23
+    },
+    {
+      "id": 5036,
+      "accountId": 111,
+      "policyNo": "10333930",
+      "line": "General Liability",
+      "status": "Active",
+      "effective": "2025-03-02",
+      "expiration": "2026-03-02",
+      "expiringTech": 190000,
+      "expiringPremium": 195000,
+      "renewalToTech": 197500,
+      "renewalTech": 200000,
+      "renewalPremium": 202500,
+      "lossRatio": 28
+    },
+    {
+      "id": 5037,
+      "accountId": 112,
+      "policyNo": "2025679",
+      "line": "D&O Liability",
+      "status": "Active",
+      "effective": "2025-09-14",
+      "expiration": "2026-09-14",
+      "expiringTech": 235000,
+      "expiringPremium": 242500,
+      "renewalToTech": 255000,
+      "renewalTech": 257500,
+      "renewalPremium": 260000,
+      "lossRatio": 17
+    },
+    {
+      "id": 5038,
+      "accountId": 112,
+      "policyNo": "5217840",
+      "line": "Environmental Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 102500,
+      "renewalTech": 105000,
+      "renewalPremium": 105000,
+      "lossRatio": null
+    },
+    {
+      "id": 5039,
+      "accountId": 113,
+      "policyNo": "1305492",
+      "line": "Cyber Liability",
+      "status": "Active",
+      "effective": "2025-05-19",
+      "expiration": "2026-05-19",
+      "expiringTech": 670000,
+      "expiringPremium": 690000,
+      "renewalToTech": 702500,
+      "renewalTech": 710000,
+      "renewalPremium": 717500,
+      "lossRatio": 13
+    },
+    {
+      "id": 5040,
+      "accountId": 113,
+      "policyNo": "3284345",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2025-07-11",
+      "expiration": "2026-07-11",
+      "expiringTech": 62500,
+      "expiringPremium": 65000,
+      "renewalToTech": 65000,
+      "renewalTech": 67500,
+      "renewalPremium": 67500,
+      "lossRatio": 81
+    },
+    {
+      "id": 5041,
+      "accountId": 113,
+      "policyNo": "1035512",
+      "line": "General Liability",
+      "status": "Active",
+      "effective": "2026-09-05",
+      "expiration": "2027-09-05",
+      "expiringTech": 590000,
+      "expiringPremium": 607500,
+      "renewalToTech": 595000,
+      "renewalTech": 602500,
+      "renewalPremium": 607500,
+      "lossRatio": 58
+    },
+    {
+      "id": 5042,
+      "accountId": 114,
+      "policyNo": "2893002",
+      "line": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-03-16",
+      "expiration": "2027-03-16",
+      "expiringTech": 340000,
+      "expiringPremium": 350000,
+      "renewalToTech": 332500,
+      "renewalTech": 337500,
+      "renewalPremium": 340000,
+      "lossRatio": 14
+    },
+    {
+      "id": 5043,
+      "accountId": 114,
+      "policyNo": "6574825",
+      "line": "D&O Liability",
+      "status": "Active",
+      "effective": "2026-02-09",
+      "expiration": "2027-02-09",
+      "expiringTech": 240000,
+      "expiringPremium": 247500,
+      "renewalToTech": 242500,
+      "renewalTech": 245000,
+      "renewalPremium": 247500,
+      "lossRatio": 23
+    },
+    {
+      "id": 5044,
+      "accountId": 114,
+      "policyNo": "5265542",
+      "line": "Medical Malpractice",
+      "status": "Active",
+      "effective": "2025-11-01",
+      "expiration": "2026-11-01",
+      "expiringTech": 410000,
+      "expiringPremium": 422500,
+      "renewalToTech": 437500,
+      "renewalTech": 442500,
+      "renewalPremium": 447500,
+      "lossRatio": 40
+    },
+    {
+      "id": 5045,
+      "accountId": 114,
+      "policyNo": "8745030",
+      "line": "General Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 70000,
+      "renewalTech": 72500,
+      "renewalPremium": 72500,
+      "lossRatio": null
+    },
+    {
+      "id": 5046,
+      "accountId": 115,
+      "policyNo": "1703195",
+      "line": "Commercial Auto",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 130000,
+      "renewalTech": 130000,
+      "renewalPremium": 132500,
+      "lossRatio": null
+    },
+    {
+      "id": 5047,
+      "accountId": 115,
+      "policyNo": "17414720",
+      "line": "Marine Cargo",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 135000,
+      "renewalTech": 135000,
+      "renewalPremium": 137500,
+      "lossRatio": null
+    },
+    {
+      "id": 5048,
+      "accountId": 115,
+      "policyNo": "13052149",
+      "line": "Property",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 180000,
+      "renewalTech": 180000,
+      "renewalPremium": 182500,
+      "lossRatio": null
+    },
+    {
+      "id": 5049,
+      "accountId": 115,
+      "policyNo": "2785774",
+      "line": "Cyber Liability",
+      "status": "Active",
+      "effective": "2026-03-06",
+      "expiration": "2027-03-06",
+      "expiringTech": 240000,
+      "expiringPremium": 247500,
+      "renewalToTech": 252500,
+      "renewalTech": 255000,
+      "renewalPremium": 257500,
+      "lossRatio": 54
+    },
+    {
+      "id": 5050,
+      "accountId": 116,
+      "policyNo": "6001996",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2025-05-03",
+      "expiration": "2026-05-03",
+      "expiringTech": 752500,
+      "expiringPremium": 775000,
+      "renewalToTech": 745000,
+      "renewalTech": 752500,
+      "renewalPremium": 760000,
+      "lossRatio": 81
+    },
+    {
+      "id": 5051,
+      "accountId": 116,
+      "policyNo": "10636373",
+      "line": "Medical Malpractice",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 300000,
+      "renewalTech": 302500,
+      "renewalPremium": 305000,
+      "lossRatio": null
+    },
+    {
+      "id": 5052,
+      "accountId": 117,
+      "policyNo": "5330108",
+      "line": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-08-14",
+      "expiration": "2027-08-14",
+      "expiringTech": 680000,
+      "expiringPremium": 700000,
+      "renewalToTech": 705000,
+      "renewalTech": 712500,
+      "renewalPremium": 720000,
+      "lossRatio": 50
+    },
+    {
+      "id": 5053,
+      "accountId": 117,
+      "policyNo": "2165562",
+      "line": "Commercial Auto",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 295000,
+      "renewalTech": 297500,
+      "renewalPremium": 300000,
+      "lossRatio": null
+    },
+    {
+      "id": 5054,
+      "accountId": 117,
+      "policyNo": "13526779",
+      "line": "Workers Comp",
+      "status": "Active",
+      "effective": "2025-07-06",
+      "expiration": "2026-07-06",
+      "expiringTech": 762500,
+      "expiringPremium": 785000,
+      "renewalToTech": 800000,
+      "renewalTech": 810000,
+      "renewalPremium": 817500,
+      "lossRatio": 69
+    },
+    {
+      "id": 5055,
+      "accountId": 118,
+      "policyNo": "12368118",
+      "line": "General Liability",
+      "status": "Active",
+      "effective": "2026-12-08",
+      "expiration": "2027-12-08",
+      "expiringTech": 282500,
+      "expiringPremium": 292500,
+      "renewalToTech": 302500,
+      "renewalTech": 305000,
+      "renewalPremium": 307500,
+      "lossRatio": 44
+    },
+    {
+      "id": 5056,
+      "accountId": 118,
+      "policyNo": "17271352",
+      "line": "Cyber Liability",
+      "status": "Active",
+      "effective": "2026-05-02",
+      "expiration": "2027-05-02",
+      "expiringTech": 645000,
+      "expiringPremium": 665000,
+      "renewalToTech": 672500,
+      "renewalTech": 677500,
+      "renewalPremium": 685000,
+      "lossRatio": 84
+    },
+    {
+      "id": 5057,
+      "accountId": 118,
+      "policyNo": "13465718",
+      "line": "Workers Comp",
+      "status": "Active",
+      "effective": "2026-08-16",
+      "expiration": "2027-08-16",
+      "expiringTech": 482500,
+      "expiringPremium": 497500,
+      "renewalToTech": 537500,
+      "renewalTech": 542500,
+      "renewalPremium": 547500,
+      "lossRatio": 68
+    },
+    {
+      "id": 5058,
+      "accountId": 119,
+      "policyNo": "2889421",
+      "line": "D&O Liability",
+      "status": "Active",
+      "effective": "2025-06-02",
+      "expiration": "2026-06-02",
+      "expiringTech": 537500,
+      "expiringPremium": 555000,
+      "renewalToTech": 602500,
+      "renewalTech": 610000,
+      "renewalPremium": 615000,
+      "lossRatio": 77
+    },
+    {
+      "id": 5059,
+      "accountId": 119,
+      "policyNo": "2748239",
+      "line": "Professional Liability",
+      "status": "Active",
+      "effective": "2026-10-02",
+      "expiration": "2027-10-02",
+      "expiringTech": 645000,
+      "expiringPremium": 665000,
+      "renewalToTech": 730000,
+      "renewalTech": 737500,
+      "renewalPremium": 745000,
+      "lossRatio": 75
+    },
+    {
+      "id": 5060,
+      "accountId": 120,
+      "policyNo": "12832629",
+      "line": "Property",
+      "status": "Active",
+      "effective": "2026-05-22",
+      "expiration": "2027-05-22",
+      "expiringTech": 655000,
+      "expiringPremium": 675000,
+      "renewalToTech": 700000,
+      "renewalTech": 707500,
+      "renewalPremium": 715000,
+      "lossRatio": 29
+    },
+    {
+      "id": 5061,
+      "accountId": 120,
+      "policyNo": "18929116",
+      "line": "Workers Comp",
+      "status": "Active",
+      "effective": "2025-10-03",
+      "expiration": "2026-10-03",
+      "expiringTech": 197500,
+      "expiringPremium": 202500,
+      "renewalToTech": 192500,
+      "renewalTech": 195000,
+      "renewalPremium": 197500,
+      "lossRatio": 21
+    },
+    {
+      "id": 5062,
+      "accountId": 120,
+      "policyNo": "11345199",
+      "line": "Professional Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 90000,
+      "renewalTech": 92500,
+      "renewalPremium": 92500,
+      "lossRatio": null
+    },
+    {
+      "id": 5063,
+      "accountId": 120,
+      "policyNo": "11279479",
+      "line": "Environmental Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 140000,
+      "renewalTech": 140000,
+      "renewalPremium": 142500,
+      "lossRatio": null
+    },
+    {
+      "id": 5064,
+      "accountId": 121,
+      "policyNo": "11199841",
+      "line": "D&O Liability",
+      "status": "Active",
+      "effective": "2025-06-28",
+      "expiration": "2026-06-28",
+      "expiringTech": 485000,
+      "expiringPremium": 500000,
+      "renewalToTech": 495000,
+      "renewalTech": 500000,
+      "renewalPremium": 505000,
+      "lossRatio": 36
+    },
+    {
+      "id": 5065,
+      "accountId": 121,
+      "policyNo": "1158316",
+      "line": "Product Liability",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 185000,
+      "renewalTech": 187500,
+      "renewalPremium": 190000,
+      "lossRatio": null
+    },
+    {
+      "id": 5066,
+      "accountId": 121,
+      "policyNo": "3029497",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2026-04-22",
+      "expiration": "2027-04-22",
+      "expiringTech": 705000,
+      "expiringPremium": 727500,
+      "renewalToTech": 792500,
+      "renewalTech": 800000,
+      "renewalPremium": 807500,
+      "lossRatio": 71
+    },
+    {
+      "id": 5067,
+      "accountId": 122,
+      "policyNo": "14058889",
+      "line": "Cyber Liability",
+      "status": "Active",
+      "effective": "2026-12-18",
+      "expiration": "2027-12-18",
+      "expiringTech": 320000,
+      "expiringPremium": 330000,
+      "renewalToTech": 360000,
+      "renewalTech": 365000,
+      "renewalPremium": 367500,
+      "lossRatio": 61
+    },
+    {
+      "id": 5068,
+      "accountId": 122,
+      "policyNo": "2512974",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2025-09-16",
+      "expiration": "2026-09-16",
+      "expiringTech": 325000,
+      "expiringPremium": 335000,
+      "renewalToTech": 367500,
+      "renewalTech": 372500,
+      "renewalPremium": 375000,
+      "lossRatio": 44
+    },
+    {
+      "id": 5069,
+      "accountId": 122,
+      "policyNo": "2091910",
+      "line": "General Liability",
+      "status": "Active",
+      "effective": "2026-12-26",
+      "expiration": "2027-12-26",
+      "expiringTech": 97500,
+      "expiringPremium": 100000,
+      "renewalToTech": 97500,
+      "renewalTech": 100000,
+      "renewalPremium": 100000,
+      "lossRatio": 52
+    },
+    {
+      "id": 5070,
+      "accountId": 122,
+      "policyNo": "17608150",
+      "line": "Property",
+      "status": "Active",
+      "effective": "2026-11-04",
+      "expiration": "2027-11-04",
+      "expiringTech": 615000,
+      "expiringPremium": 635000,
+      "renewalToTech": 682500,
+      "renewalTech": 690000,
+      "renewalPremium": 697500,
+      "lossRatio": 70
+    },
+    {
+      "id": 5071,
+      "accountId": 123,
+      "policyNo": "8692340",
+      "line": "Professional Liability",
+      "status": "Active",
+      "effective": "2025-09-17",
+      "expiration": "2026-09-17",
+      "expiringTech": 302500,
+      "expiringPremium": 312500,
+      "renewalToTech": 302500,
+      "renewalTech": 305000,
+      "renewalPremium": 307500,
+      "lossRatio": 56
+    },
+    {
+      "id": 5072,
+      "accountId": 123,
+      "policyNo": "10017774",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2025-05-16",
+      "expiration": "2026-05-16",
+      "expiringTech": 505000,
+      "expiringPremium": 520000,
+      "renewalToTech": 552500,
+      "renewalTech": 557500,
+      "renewalPremium": 562500,
+      "lossRatio": 14
+    },
+    {
+      "id": 5073,
+      "accountId": 123,
+      "policyNo": "15419927",
+      "line": "Product Liability",
+      "status": "Active",
+      "effective": "2026-07-05",
+      "expiration": "2027-07-05",
+      "expiringTech": 167500,
+      "expiringPremium": 172500,
+      "renewalToTech": 182500,
+      "renewalTech": 182500,
+      "renewalPremium": 185000,
+      "lossRatio": 53
+    },
+    {
+      "id": 5074,
+      "accountId": 124,
+      "policyNo": "11345009",
+      "line": "Commercial Auto",
+      "status": "Active",
+      "effective": "2025-08-03",
+      "expiration": "2026-08-03",
+      "expiringTech": 690000,
+      "expiringPremium": 712500,
+      "renewalToTech": 740000,
+      "renewalTech": 747500,
+      "renewalPremium": 755000,
+      "lossRatio": 40
+    },
+    {
+      "id": 5075,
+      "accountId": 124,
+      "policyNo": "9138917",
+      "line": "Product Liability",
+      "status": "Active",
+      "effective": "2026-10-02",
+      "expiration": "2027-10-02",
+      "expiringTech": 727500,
+      "expiringPremium": 750000,
+      "renewalToTech": 742500,
+      "renewalTech": 750000,
+      "renewalPremium": 757500,
+      "lossRatio": 17
+    },
+    {
+      "id": 5076,
+      "accountId": 124,
+      "policyNo": "2397099",
+      "line": "Environmental Liability",
+      "status": "Active",
+      "effective": "2025-12-22",
+      "expiration": "2026-12-22",
+      "expiringTech": 835000,
+      "expiringPremium": 860000,
+      "renewalToTech": 925000,
+      "renewalTech": 935000,
+      "renewalPremium": 945000,
+      "lossRatio": 69
+    }
+  ],
+  "workQueue": [
+    {
+      "id": 1,
+      "queue": "assigned",
+      "accountName": "NAMEX Tech Solutions",
+      "originatorId": 2,
+      "accountId": 101,
+      "line": "Cyber Liability",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "createdAt": "2025-04-16"
+    },
+    {
+      "id": 2,
+      "queue": "assigned",
+      "accountName": "Maritime Logistics Corp",
+      "originatorId": 3,
+      "accountId": 103,
+      "line": "Marine Cargo",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "createdAt": "2025-04-20"
+    },
+    {
+      "id": 3,
+      "queue": "assigned",
+      "accountName": "GreenField Energy Ltd",
+      "originatorId": 4,
+      "accountId": 104,
+      "line": "Environmental",
+      "type": "Loss Control Request",
+      "status": "New",
+      "createdAt": "2025-04-16"
+    },
+    {
+      "id": 4,
+      "queue": "assigned",
+      "accountName": "NorthStar Financial Group",
+      "originatorId": 5,
+      "accountId": 105,
+      "line": "D&O Liability",
+      "type": "Underwriter Referral",
+      "status": "Pending Review",
+      "createdAt": "2025-04-22"
+    },
+    {
+      "id": 5,
+      "queue": "assigned",
+      "accountName": "Alliance Healthcare Systems",
+      "originatorId": 5,
+      "accountId": 102,
+      "line": "Medical Malpractice",
+      "type": "Email",
+      "status": "Completed",
+      "createdAt": "2025-04-28"
+    },
+    {
+      "id": 6,
+      "queue": "assigned",
+      "accountName": "QuantumTech Industries",
+      "originatorId": 1,
+      "accountId": 106,
+      "line": "Product Liability",
+      "type": "Email",
+      "status": "Completed",
+      "createdAt": "2025-04-20"
+    },
+    {
+      "id": 7,
+      "queue": "assigned",
+      "accountName": "Alliance Healthcare Systems",
+      "originatorId": 1,
+      "accountId": 102,
+      "line": "Medical Malpractice",
+      "type": "Submission Review",
+      "status": "Pending Review",
+      "createdAt": "2025-05-04"
+    },
+    {
+      "id": 8,
+      "queue": "assigned",
+      "accountName": "BluePine Retail Holdings",
+      "originatorId": 5,
+      "accountId": 110,
+      "line": "Environmental Liability",
+      "type": "Endorsement Request",
+      "status": "New",
+      "createdAt": "2025-03-01"
+    },
+    {
+      "id": 9,
+      "queue": "assigned",
+      "accountName": "Lakeside Senior Living",
+      "originatorId": 2,
+      "accountId": 118,
+      "line": "General Liability",
+      "type": "Endorsement Request",
+      "status": "New",
+      "createdAt": "2025-05-25"
+    },
+    {
+      "id": 10,
+      "queue": "assigned",
+      "accountName": "NovaBank Credit Union",
+      "originatorId": 3,
+      "accountId": 121,
+      "line": "D&O Liability",
+      "type": "Endorsement Request",
+      "status": "Completed",
+      "createdAt": "2025-03-17"
+    },
+    {
+      "id": 11,
+      "queue": "assigned",
+      "accountName": "Alliance Healthcare Systems",
+      "originatorId": 2,
+      "accountId": 102,
+      "line": "Medical Malpractice",
+      "type": "Endorsement Request",
+      "status": "Pending Review",
+      "createdAt": "2025-03-18"
+    },
+    {
+      "id": 12,
+      "queue": "assigned",
+      "accountName": "Ironclad Freight Lines",
+      "originatorId": 4,
+      "accountId": 111,
+      "line": "Professional Liability",
+      "type": "Submission Review",
+      "status": "New",
+      "createdAt": "2025-05-07"
+    },
+    {
+      "id": 13,
+      "queue": "pending-review",
+      "accountName": "Summit Peak Construction",
+      "originatorId": 1,
+      "accountId": 109,
+      "line": "Cyber Liability",
+      "type": "Submission Review",
+      "status": "Pending Review",
+      "createdAt": "2025-05-11"
+    },
+    {
+      "id": 14,
+      "queue": "pending-review",
+      "accountName": "Atlas Robotics Inc",
+      "originatorId": 4,
+      "accountId": 122,
+      "line": "Cyber Liability",
+      "type": "Email",
+      "status": "Pending Review",
+      "createdAt": "2025-05-08"
+    },
+    {
+      "id": 15,
+      "queue": "pending-review",
+      "accountName": "Acme GmbH",
+      "originatorId": 4,
+      "accountId": 107,
+      "line": "Property",
+      "type": "Email",
+      "status": "Pending Review",
+      "createdAt": "2025-03-25"
+    },
+    {
+      "id": 16,
+      "queue": "pending-review",
+      "accountName": "Alliance Healthcare Systems",
+      "originatorId": 1,
+      "accountId": 102,
+      "line": "Medical Malpractice",
+      "type": "Endorsement Request",
+      "status": "Pending Review",
+      "createdAt": "2025-03-12"
+    },
+    {
+      "id": 17,
+      "queue": "pending-review",
+      "accountName": "Evergreen School District",
+      "originatorId": 5,
+      "accountId": 120,
+      "line": "Property",
+      "type": "Endorsement Request",
+      "status": "Pending Review",
+      "createdAt": "2025-05-24"
+    },
+    {
+      "id": 18,
+      "queue": "pending-review",
+      "accountName": "Pacific Rim Seafoods",
+      "originatorId": 5,
+      "accountId": 123,
+      "line": "Professional Liability",
+      "type": "Endorsement Request",
+      "status": "Pending Review",
+      "createdAt": "2025-04-09"
+    },
+    {
+      "id": 19,
+      "queue": "pending-review",
+      "accountName": "Granite State Utilities",
+      "originatorId": 1,
+      "accountId": 116,
+      "line": "Commercial Auto",
+      "type": "Loss Control Request",
+      "status": "Pending Review",
+      "createdAt": "2025-05-14"
+    },
+    {
+      "id": 20,
+      "queue": "pending-review",
+      "accountName": "Harborview Hospitality Group",
+      "originatorId": 4,
+      "accountId": 108,
+      "line": "Product Liability",
+      "type": "Email",
+      "status": "Pending Review",
+      "createdAt": "2025-03-03"
+    },
+    {
+      "id": 21,
+      "queue": "referrals",
+      "accountName": "Lakeside Senior Living",
+      "originatorId": 2,
+      "accountId": 118,
+      "line": "General Liability",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "createdAt": "2025-04-28"
+    },
+    {
+      "id": 22,
+      "queue": "referrals",
+      "accountName": "NovaBank Credit Union",
+      "originatorId": 5,
+      "accountId": 121,
+      "line": "D&O Liability",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "createdAt": "2025-03-27"
+    },
+    {
+      "id": 23,
+      "queue": "referrals",
+      "accountName": "Keystone Property Trust",
+      "originatorId": 1,
+      "accountId": 124,
+      "line": "Commercial Auto",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "createdAt": "2025-04-11"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "title": "Rate hardening in Cyber market - +15% YoY",
+      "severity": "high",
+      "source": "Insurance Journal",
+      "publishedAt": "2025-04-28T09:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "New capacity entering Marine market",
+      "severity": "medium",
+      "source": "Lloyd’s List",
+      "publishedAt": "2025-04-25T14:30:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Environmental regulatory changes in CA",
+      "severity": "info",
+      "source": "Reuters",
+      "publishedAt": "2025-04-22T08:15:00Z"
+    },
+    {
+      "id": 4,
+      "title": "Reinsurance rates trend up",
+      "severity": "medium",
+      "source": "MarketWatch",
+      "publishedAt": "2025-04-18T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "title": "D&O pricing stabilises after three soft quarters",
+      "severity": "info",
+      "source": "Business Insurance",
+      "publishedAt": "2025-04-10T12:00:00Z"
+    }
+  ],
+  "portfolioGoals": {
+    "lossRatio": {
+      "current": 48.2,
+      "target": 55,
+      "change": -6.8
+    },
+    "renewalRetention": {
+      "current": 88,
+      "targetMin": 85,
+      "targetMax": 90
+    },
+    "newBusiness": {
+      "current": 8100000,
+      "target": 12000000
+    },
+    "annualGwp": {
+      "current": 28400000,
+      "target": 42000000
+    }
+  },
+  "messages": [
+    {
+      "id": 1,
+      "accountId": 103,
+      "subject": "Policy Renewal - Auto Insurance 5/15/25",
+      "from": "Michael Roberts",
+      "sentAt": "2025-04-05T10:12:00Z",
+      "tag": "New",
+      "body": "Hello Arthur, I’m reaching out regarding the upcoming auto policy renewal for Real Estate Group, LLC. The current policy expires on 6/30/2024. Would you like to review coverage options before proceeding with the renewal? I’ve attached the current policy details and premium breakdown for your reference.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "renewal-1.pdf",
+          "sizeKb": 1877
+        },
+        {
+          "id": 2,
+          "name": "renewal-2.pdf",
+          "sizeKb": 1863
+        },
+        {
+          "id": 3,
+          "name": "renewal-3.pdf",
+          "sizeKb": 1765
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 2,
+      "accountId": 103,
+      "subject": "Fwd: New Submission - BPM Real Estate - EFF 4/1/24",
+      "from": "Joshua Dunmire",
+      "sentAt": "2025-03-25T16:40:00Z",
+      "tag": "Responded",
+      "body": "Arthur, attached please find our submission for the above mentioned applicant. We have included loss runs for the last five years and the updated statement of values.",
+      "attachments": [],
+      "replies": [
+        {
+          "id": 1,
+          "from": "Arthur Reed",
+          "sentAt": "2025-03-26T09:05:00Z",
+          "body": "Thanks Joshua, we will review and come back by Friday."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "accountId": 103,
+      "subject": "New Quote Request - Workers Comp Insurance",
+      "from": "Sarah Chen",
+      "sentAt": "2025-04-05T13:20:00Z",
+      "tag": "New",
+      "body": "Hi Arthur, Real Estate Group has expressed interest in adding workers compensation coverage to their insurance portfolio. I’ve completed the initial risk assessment based on their payroll and class codes.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "wc-quote-1.pdf",
+          "sizeKb": 340
+        },
+        {
+          "id": 2,
+          "name": "wc-quote-2.pdf",
+          "sizeKb": 1472
+        },
+        {
+          "id": 3,
+          "name": "wc-quote-3.pdf",
+          "sizeKb": 246
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 4,
+      "accountId": 103,
+      "subject": "New Business: BPM Real Estate Group, LLC",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-02-28T11:00:00Z",
+      "tag": null,
+      "body": "Hello Arthur, I am pleased to present you with a submission on this client’s upcoming renewal. Please let me know if you need any additional information.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "submission-1.pdf",
+          "sizeKb": 1596
+        },
+        {
+          "id": 2,
+          "name": "submission-2.pdf",
+          "sizeKb": 261
+        },
+        {
+          "id": 3,
+          "name": "submission-3.pdf",
+          "sizeKb": 1380
+        },
+        {
+          "id": 4,
+          "name": "submission-4.pdf",
+          "sizeKb": 1549
+        },
+        {
+          "id": 5,
+          "name": "submission-5.pdf",
+          "sizeKb": 975
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 5,
+      "accountId": 101,
+      "subject": "Renewal documents - NAMEX Tech Solutions",
+      "from": "Michael Roberts",
+      "sentAt": "2025-02-22T11:00:00Z",
+      "tag": null,
+      "body": "Hello Arthur, please find the latest information for NAMEX Tech Solutions. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1087
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 1647
+        },
+        {
+          "id": 3,
+          "name": "doc-3.pdf",
+          "sizeKb": 2326
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 6,
+      "accountId": 105,
+      "subject": "Renewal documents - NorthStar Financial Group",
+      "from": "Sarah Chen",
+      "sentAt": "2025-03-22T08:00:00Z",
+      "tag": null,
+      "body": "Hello Arthur, please find the latest information for NorthStar Financial Group. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 152
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 1604
+        },
+        {
+          "id": 3,
+          "name": "doc-3.pdf",
+          "sizeKb": 201
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 7,
+      "accountId": 105,
+      "subject": "Coverage question - NorthStar Financial Group",
+      "from": "Joshua Dunmire",
+      "sentAt": "2025-02-27T08:00:00Z",
+      "tag": "Responded",
+      "body": "Hello Arthur, please find the latest information for NorthStar Financial Group. Let me know if anything else is needed.",
+      "attachments": [],
+      "replies": []
+    },
+    {
+      "id": 8,
+      "accountId": 106,
+      "subject": "Coverage question - QuantumTech Industries",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-04-10T11:00:00Z",
+      "tag": null,
+      "body": "Hello Arthur, please find the latest information for QuantumTech Industries. Let me know if anything else is needed.",
+      "attachments": [],
+      "replies": []
+    },
+    {
+      "id": 9,
+      "accountId": 108,
+      "subject": "Coverage question - Harborview Hospitality Group",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-02-18T12:00:00Z",
+      "tag": "Responded",
+      "body": "Hello Arthur, please find the latest information for Harborview Hospitality Group. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 266
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 1666
+        },
+        {
+          "id": 3,
+          "name": "doc-3.pdf",
+          "sizeKb": 2161
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 10,
+      "accountId": 108,
+      "subject": "Coverage question - Harborview Hospitality Group",
+      "from": "Sarah Chen",
+      "sentAt": "2025-02-25T12:00:00Z",
+      "tag": "Responded",
+      "body": "Hello Arthur, please find the latest information for Harborview Hospitality Group. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1708
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 11,
+      "accountId": 109,
+      "subject": "Renewal documents - Summit Peak Construction",
+      "from": "Sarah Chen",
+      "sentAt": "2025-02-07T12:00:00Z",
+      "tag": "New",
+      "body": "Hello Arthur, please find the latest information for Summit Peak Construction. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1299
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 12,
+      "accountId": 110,
+      "subject": "Loss runs request - BluePine Retail Holdings",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-02-10T15:00:00Z",
+      "tag": "New",
+      "body": "Hello Arthur, please find the latest information for BluePine Retail Holdings. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 2217
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 13,
+      "accountId": 110,
+      "subject": "Coverage question - BluePine Retail Holdings",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-02-02T12:00:00Z",
+      "tag": "New",
+      "body": "Hello Arthur, please find the latest information for BluePine Retail Holdings. Let me know if anything else is needed.",
+      "attachments": [],
+      "replies": []
+    },
+    {
+      "id": 14,
+      "accountId": 111,
+      "subject": "Coverage question - Ironclad Freight Lines",
+      "from": "Michael Roberts",
+      "sentAt": "2025-04-17T08:00:00Z",
+      "tag": "Responded",
+      "body": "Hello Arthur, please find the latest information for Ironclad Freight Lines. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1797
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 1171
+        },
+        {
+          "id": 3,
+          "name": "doc-3.pdf",
+          "sizeKb": 1698
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 15,
+      "accountId": 112,
+      "subject": "Loss runs request - Crescent Bay Pharmaceuticals",
+      "from": "Joshua Dunmire",
+      "sentAt": "2025-02-06T08:00:00Z",
+      "tag": "New",
+      "body": "Hello Arthur, please find the latest information for Crescent Bay Pharmaceuticals. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1576
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 1168
+        },
+        {
+          "id": 3,
+          "name": "doc-3.pdf",
+          "sizeKb": 350
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 16,
+      "accountId": 114,
+      "subject": "Renewal documents - Redwood Agricultural Co-op",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-04-09T13:00:00Z",
+      "tag": "New",
+      "body": "Hello Arthur, please find the latest information for Redwood Agricultural Co-op. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1313
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 17,
+      "accountId": 114,
+      "subject": "Renewal documents - Redwood Agricultural Co-op",
+      "from": "Michael Roberts",
+      "sentAt": "2025-03-13T15:00:00Z",
+      "tag": "New",
+      "body": "Hello Arthur, please find the latest information for Redwood Agricultural Co-op. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 2068
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 18,
+      "accountId": 116,
+      "subject": "Coverage question - Granite State Utilities",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-04-25T09:00:00Z",
+      "tag": null,
+      "body": "Hello Arthur, please find the latest information for Granite State Utilities. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1157
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 398
+        },
+        {
+          "id": 3,
+          "name": "doc-3.pdf",
+          "sizeKb": 1721
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 19,
+      "accountId": 117,
+      "subject": "Updated statement of values - Orion Media Partners",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-02-24T08:00:00Z",
+      "tag": "Responded",
+      "body": "Hello Arthur, please find the latest information for Orion Media Partners. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 2355
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 2183
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 20,
+      "accountId": 118,
+      "subject": "Updated statement of values - Lakeside Senior Living",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-03-12T16:00:00Z",
+      "tag": null,
+      "body": "Hello Arthur, please find the latest information for Lakeside Senior Living. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 795
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 21,
+      "accountId": 120,
+      "subject": "Updated statement of values - Evergreen School District",
+      "from": "Sarah Chen",
+      "sentAt": "2025-04-21T12:00:00Z",
+      "tag": "Responded",
+      "body": "Hello Arthur, please find the latest information for Evergreen School District. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 222
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 1864
+        },
+        {
+          "id": 3,
+          "name": "doc-3.pdf",
+          "sizeKb": 1107
+        }
+      ],
+      "replies": []
+    },
+    {
+      "id": 22,
+      "accountId": 121,
+      "subject": "Updated statement of values - NovaBank Credit Union",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-03-11T10:00:00Z",
+      "tag": "Responded",
+      "body": "Hello Arthur, please find the latest information for NovaBank Credit Union. Let me know if anything else is needed.",
+      "attachments": [
+        {
+          "id": 1,
+          "name": "doc-1.pdf",
+          "sizeKb": 1570
+        },
+        {
+          "id": 2,
+          "name": "doc-2.pdf",
+          "sizeKb": 1628
+        }
+      ],
+      "replies": []
+    }
+  ],
+  "winnability": [
+    {
+      "id": 101,
+      "accountId": 101,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 75
+        },
+        {
+          "label": "Feb",
+          "value": 80
+        },
+        {
+          "label": "Mar",
+          "value": 86
+        },
+        {
+          "label": "Apr",
+          "value": 87
+        },
+        {
+          "label": "Now",
+          "value": 84
+        }
+      ],
+      "position": {
+        "marketAvg": 71,
+        "topCompetitor": 91
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 15
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 20
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 17
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 9
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -22
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -10
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -8
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -4
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "accountId": 102,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 60
+        },
+        {
+          "label": "Feb",
+          "value": 67
+        },
+        {
+          "label": "Mar",
+          "value": 71
+        },
+        {
+          "label": "Apr",
+          "value": 68
+        },
+        {
+          "label": "Now",
+          "value": 75
+        }
+      ],
+      "position": {
+        "marketAvg": 63,
+        "topCompetitor": 94
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 15
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 23
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 14
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 3
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -15
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -14
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -13
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -3
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "accountId": 103,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 70
+        },
+        {
+          "label": "Feb",
+          "value": 76
+        },
+        {
+          "label": "Mar",
+          "value": 73
+        },
+        {
+          "label": "Apr",
+          "value": 79
+        },
+        {
+          "label": "Now",
+          "value": 82
+        }
+      ],
+      "position": {
+        "marketAvg": 68,
+        "topCompetitor": 88
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 28
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 22
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 16
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -24
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -18
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -13
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -5
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "accountId": 104,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 42
+        },
+        {
+          "label": "Feb",
+          "value": 50
+        },
+        {
+          "label": "Mar",
+          "value": 51
+        },
+        {
+          "label": "Apr",
+          "value": 54
+        },
+        {
+          "label": "Now",
+          "value": 59
+        }
+      ],
+      "position": {
+        "marketAvg": 56,
+        "topCompetitor": 85
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 26
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 12
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 7
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -21
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -18
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -11
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -2
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "accountId": 105,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 55
+        },
+        {
+          "label": "Feb",
+          "value": 63
+        },
+        {
+          "label": "Mar",
+          "value": 63
+        },
+        {
+          "label": "Apr",
+          "value": 71
+        },
+        {
+          "label": "Now",
+          "value": 69
+        }
+      ],
+      "position": {
+        "marketAvg": 65,
+        "topCompetitor": 88
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 16
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 21
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 12
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -20
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -18
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -12
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -6
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "accountId": 106,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 71
+        },
+        {
+          "label": "Feb",
+          "value": 67
+        },
+        {
+          "label": "Mar",
+          "value": 76
+        },
+        {
+          "label": "Apr",
+          "value": 72
+        },
+        {
+          "label": "Now",
+          "value": 80
+        }
+      ],
+      "position": {
+        "marketAvg": 63,
+        "topCompetitor": 87
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 23
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 24
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 12
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -28
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -16
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -2
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "accountId": 107,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 55
+        },
+        {
+          "label": "Feb",
+          "value": 55
+        },
+        {
+          "label": "Mar",
+          "value": 61
+        },
+        {
+          "label": "Apr",
+          "value": 65
+        },
+        {
+          "label": "Now",
+          "value": 67
+        }
+      ],
+      "position": {
+        "marketAvg": 60,
+        "topCompetitor": 83
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 20
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 17
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 8
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 7
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -27
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -13
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -6
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -5
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "accountId": 108,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 66
+        },
+        {
+          "label": "Feb",
+          "value": 70
+        },
+        {
+          "label": "Mar",
+          "value": 74
+        },
+        {
+          "label": "Apr",
+          "value": 79
+        },
+        {
+          "label": "Now",
+          "value": 83
+        }
+      ],
+      "position": {
+        "marketAvg": 63,
+        "topCompetitor": 93
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 30
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 25
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 13
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -16
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -16
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -2
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "accountId": 109,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 26
+        },
+        {
+          "label": "Feb",
+          "value": 37
+        },
+        {
+          "label": "Mar",
+          "value": 36
+        },
+        {
+          "label": "Apr",
+          "value": 35
+        },
+        {
+          "label": "Now",
+          "value": 44
+        }
+      ],
+      "position": {
+        "marketAvg": 72,
+        "topCompetitor": 76
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 15
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 11
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 7
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 3
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -27
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -12
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -14
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -3
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "accountId": 110,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 70
+        },
+        {
+          "label": "Feb",
+          "value": 71
+        },
+        {
+          "label": "Mar",
+          "value": 74
+        },
+        {
+          "label": "Apr",
+          "value": 74
+        },
+        {
+          "label": "Now",
+          "value": 78
+        }
+      ],
+      "position": {
+        "marketAvg": 57,
+        "topCompetitor": 90
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 18
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 19
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 11
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 10
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -19
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -16
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -8
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -8
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "accountId": 111,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 53
+        },
+        {
+          "label": "Feb",
+          "value": 55
+        },
+        {
+          "label": "Mar",
+          "value": 58
+        },
+        {
+          "label": "Apr",
+          "value": 67
+        },
+        {
+          "label": "Now",
+          "value": 67
+        }
+      ],
+      "position": {
+        "marketAvg": 69,
+        "topCompetitor": 92
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 19
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 15
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 5
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 3
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -25
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -18
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -3
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "accountId": 112,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 36
+        },
+        {
+          "label": "Feb",
+          "value": 42
+        },
+        {
+          "label": "Mar",
+          "value": 38
+        },
+        {
+          "label": "Apr",
+          "value": 47
+        },
+        {
+          "label": "Now",
+          "value": 46
+        }
+      ],
+      "position": {
+        "marketAvg": 64,
+        "topCompetitor": 88
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 23
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 15
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 14
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 5
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -19
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -18
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -7
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "accountId": 113,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 34
+        },
+        {
+          "label": "Feb",
+          "value": 38
+        },
+        {
+          "label": "Mar",
+          "value": 41
+        },
+        {
+          "label": "Apr",
+          "value": 41
+        },
+        {
+          "label": "Now",
+          "value": 43
+        }
+      ],
+      "position": {
+        "marketAvg": 70,
+        "topCompetitor": 81
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 19
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 19
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 15
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 7
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -16
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -20
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -11
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -8
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "accountId": 114,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 44
+        },
+        {
+          "label": "Feb",
+          "value": 39
+        },
+        {
+          "label": "Mar",
+          "value": 46
+        },
+        {
+          "label": "Apr",
+          "value": 47
+        },
+        {
+          "label": "Now",
+          "value": 48
+        }
+      ],
+      "position": {
+        "marketAvg": 56,
+        "topCompetitor": 94
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 28
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 20
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 16
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -27
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -13
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -8
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "accountId": 115,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 66
+        },
+        {
+          "label": "Feb",
+          "value": 72
+        },
+        {
+          "label": "Mar",
+          "value": 76
+        },
+        {
+          "label": "Apr",
+          "value": 72
+        },
+        {
+          "label": "Now",
+          "value": 78
+        }
+      ],
+      "position": {
+        "marketAvg": 69,
+        "topCompetitor": 86
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 27
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 21
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 12
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 6
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -25
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -17
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -13
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -6
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "accountId": 116,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 49
+        },
+        {
+          "label": "Feb",
+          "value": 53
+        },
+        {
+          "label": "Mar",
+          "value": 59
+        },
+        {
+          "label": "Apr",
+          "value": 61
+        },
+        {
+          "label": "Now",
+          "value": 66
+        }
+      ],
+      "position": {
+        "marketAvg": 68,
+        "topCompetitor": 76
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 29
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 24
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 8
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 12
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -26
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -18
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -5
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "accountId": 117,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 49
+        },
+        {
+          "label": "Feb",
+          "value": 46
+        },
+        {
+          "label": "Mar",
+          "value": 53
+        },
+        {
+          "label": "Apr",
+          "value": 58
+        },
+        {
+          "label": "Now",
+          "value": 55
+        }
+      ],
+      "position": {
+        "marketAvg": 63,
+        "topCompetitor": 85
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 25
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 17
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 14
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 12
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -27
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -16
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -8
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -5
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "accountId": 118,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 43
+        },
+        {
+          "label": "Feb",
+          "value": 50
+        },
+        {
+          "label": "Mar",
+          "value": 55
+        },
+        {
+          "label": "Apr",
+          "value": 55
+        },
+        {
+          "label": "Now",
+          "value": 56
+        }
+      ],
+      "position": {
+        "marketAvg": 69,
+        "topCompetitor": 78
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 17
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 17
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 16
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 4
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -21
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -11
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -5
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "accountId": 119,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 64
+        },
+        {
+          "label": "Feb",
+          "value": 63
+        },
+        {
+          "label": "Mar",
+          "value": 67
+        },
+        {
+          "label": "Apr",
+          "value": 68
+        },
+        {
+          "label": "Now",
+          "value": 78
+        }
+      ],
+      "position": {
+        "marketAvg": 64,
+        "topCompetitor": 75
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 28
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 18
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 6
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 7
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -16
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -10
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -12
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -7
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "accountId": 120,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 58
+        },
+        {
+          "label": "Feb",
+          "value": 61
+        },
+        {
+          "label": "Mar",
+          "value": 61
+        },
+        {
+          "label": "Apr",
+          "value": 62
+        },
+        {
+          "label": "Now",
+          "value": 62
+        }
+      ],
+      "position": {
+        "marketAvg": 58,
+        "topCompetitor": 81
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 17
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 13
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 14
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -25
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -15
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -6
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -5
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "accountId": 121,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 28
+        },
+        {
+          "label": "Feb",
+          "value": 29
+        },
+        {
+          "label": "Mar",
+          "value": 30
+        },
+        {
+          "label": "Apr",
+          "value": 39
+        },
+        {
+          "label": "Now",
+          "value": 39
+        }
+      ],
+      "position": {
+        "marketAvg": 68,
+        "topCompetitor": 71
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 22
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 21
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 12
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 10
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -26
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -14
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -12
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -6
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "accountId": 122,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 71
+        },
+        {
+          "label": "Feb",
+          "value": 73
+        },
+        {
+          "label": "Mar",
+          "value": 80
+        },
+        {
+          "label": "Apr",
+          "value": 82
+        },
+        {
+          "label": "Now",
+          "value": 86
+        }
+      ],
+      "position": {
+        "marketAvg": 57,
+        "topCompetitor": 90
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 18
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 14
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 9
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -15
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -10
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -7
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "accountId": 123,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 25
+        },
+        {
+          "label": "Feb",
+          "value": 31
+        },
+        {
+          "label": "Mar",
+          "value": 37
+        },
+        {
+          "label": "Apr",
+          "value": 40
+        },
+        {
+          "label": "Now",
+          "value": 44
+        }
+      ],
+      "position": {
+        "marketAvg": 63,
+        "topCompetitor": 94
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 30
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 19
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 17
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 4
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -26
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -19
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -5
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "accountId": 124,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 56
+        },
+        {
+          "label": "Feb",
+          "value": 62
+        },
+        {
+          "label": "Mar",
+          "value": 67
+        },
+        {
+          "label": "Apr",
+          "value": 64
+        },
+        {
+          "label": "Now",
+          "value": 66
+        }
+      ],
+      "position": {
+        "marketAvg": 56,
+        "topCompetitor": 76
+      },
+      "increasing": [
+        {
+          "id": 1,
+          "label": "Brokers relationship",
+          "impact": 22
+        },
+        {
+          "id": 2,
+          "label": "Loss history",
+          "impact": 15
+        },
+        {
+          "id": 3,
+          "label": "Industry growth",
+          "impact": 7
+        },
+        {
+          "id": 4,
+          "label": "Multiline opportunity",
+          "impact": 11
+        }
+      ],
+      "decreasing": [
+        {
+          "id": 1,
+          "label": "Premium pricing",
+          "impact": -28
+        },
+        {
+          "id": 2,
+          "label": "Total exposure",
+          "impact": -19
+        },
+        {
+          "id": 3,
+          "label": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "id": 4,
+          "label": "Market competition",
+          "impact": -6
+        }
+      ],
+      "recommendations": [
+        {
+          "id": 1,
+          "title": "Offer 5% premium discount in exchange for 3-year commitment",
+          "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+          "applied": false
+        },
+        {
+          "id": 2,
+          "title": "Propose risk control services for cargo handling procedures",
+          "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+          "applied": false
+        }
+      ]
+    }
+  ]
+}
