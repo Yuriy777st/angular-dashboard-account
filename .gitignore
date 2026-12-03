@@ -39,6 +39,13 @@ testem.log
 /typings
 __screenshots__/
 
+# AI tooling (local only)
+.claude/
+.agents/
+CLAUDE.md
+.mcp.json
+skills-lock.json
+
 # System files
 .DS_Store
 Thumbs.db
