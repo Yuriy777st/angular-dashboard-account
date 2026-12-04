@@ -117,6 +117,7 @@ describe('TargetGauge', () => {
     ).toEqual(['40%', '20%', '40%']);
     expect(host.querySelector<HTMLElement>('.gauge__value')?.style.left).toBe('48.2%');
     expect(host.querySelector<HTMLElement>('.gauge__target')?.style.left).toBe('55%');
+    expect(host.querySelector('.marker--target')).not.toBeNull();
   });
 
   it('maps values onto a partial scale and centres a target range', async () => {
@@ -140,5 +141,7 @@ describe('TargetGauge', () => {
 
     expect(host.querySelector<HTMLElement>('.gauge__value')?.style.left).toBe('60%');
     expect(host.querySelector<HTMLElement>('.gauge__target')?.style.left).toBe('58.3333%');
+    // A target range is shown by its label alone.
+    expect(host.querySelector('.marker--target')).toBeNull();
   });
 });

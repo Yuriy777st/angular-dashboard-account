@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+app-card {
+  height: 100%;
+}
+
+.goals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.goal__title {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.money {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  app-meter-bar {
+    --meter-height: 25px;
+
+    flex: 1;
+  }
+}
+
+.money__target {
+  color: var(--color-text-strong);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+}
+
+.money__percent {
+  /* Sits right under the bar, as in the mockup. */
+  margin-top: calc(-1 * var(--space-1));
+  margin-left: 30%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-3);
+}

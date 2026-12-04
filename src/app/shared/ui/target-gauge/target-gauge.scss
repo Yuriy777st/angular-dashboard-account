@@ -1,35 +1,28 @@
+/* Geometry taken from the dashboard mockup: a 25px bar, 18×9 rounded markers. */
 :host {
+  --bar-height: 25px;
+  --label-height: 12px;
+
   display: block;
-  /* Leaves room at the edges for labels centered on a marker. */
-  padding-inline: var(--space-2);
 }
 
 .gauge {
   position: relative;
-  padding-block: 28px 30px;
+  /* label + gap + marker + gap above the bar; marker + gap + caption below it */
+  padding-block: calc(var(--label-height) + 13px) calc(var(--label-height) + 15px);
 }
 
 .gauge__bar {
   position: relative;
-}
-
-.gauge__zones {
   display: flex;
-  gap: 2px; /* surface gap between zones */
-  height: 24px;
+  height: var(--bar-height);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
 }
 
 .zone {
   flex-grow: 0;
   flex-shrink: 1;
-
-  &:first-child {
-    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
-  }
-
-  &:last-child {
-    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
-  }
 }
 
 .zone--success {
@@ -40,21 +33,23 @@
   background: var(--color-warning);
 }
 
+/* The mockup red. It is below 3:1 against the card, which is acceptable here: the zones
+   never carry meaning alone, the value and caption state it in text. */
 .zone--danger {
-  background: var(--color-danger);
+  background: #cc0101;
 }
 
 .gauge__value {
   position: absolute;
   top: 50%;
   translate: -50% -50%;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-sm);
-  background: rgb(12 15 23 / 70%);
-  color: var(--color-on-accent);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
+  /* The value sits on bright zones: a faint shadow keeps it legible. */
+  text-shadow: 0 0 2px rgb(12 15 23 / 55%);
 }
 
 .gauge__target,
@@ -64,44 +59,50 @@
   flex-direction: column;
   align-items: center;
   translate: -50% 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
+  font-size: 10px;
+  line-height: var(--label-height);
   white-space: nowrap;
 }
 
 .gauge__target {
   top: 0;
-  gap: 2px;
+  gap: 3px;
+  color: var(--color-text-muted);
 }
 
 .gauge__current {
-  bottom: 0;
-  gap: 2px;
+  top: calc(var(--label-height) + 13px + var(--bar-height));
+  gap: 6px;
+  color: var(--tone-color);
 }
 
 .gauge__caption {
-  color: var(--color-text-subtle);
   text-transform: uppercase;
 }
 
 .marker {
-  width: 0;
-  height: 0;
-  border-inline: 7px solid transparent;
+  display: block;
+  fill: currentColor;
 }
 
-.marker--down {
-  border-top: 8px solid var(--color-accent);
+.marker--target {
+  color: var(--color-accent);
 }
 
-.marker--up {
-  border-bottom: 8px solid var(--marker-color, var(--color-success));
+/* The value marker points up at the bar. */
+.marker--value {
+  rotate: 180deg;
 }
 
-.marker--warning {
-  --marker-color: var(--color-warning);
+/* Caption text uses text-safe shades of the status colors. */
+.tone-success {
+  --tone-color: var(--color-success);
 }
 
-.marker--danger {
-  --marker-color: var(--color-danger);
+.tone-warning {
+  --tone-color: var(--color-warning);
+}
+
+.tone-danger {
+  --tone-color: var(--color-danger-text);
 }
