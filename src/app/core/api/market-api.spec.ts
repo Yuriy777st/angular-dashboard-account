@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { NewsItem } from '../models/market';
+import { NewsItem } from '../models/market.model';
 import { MarketApi } from './market-api';
 
 describe('MarketApi', () => {

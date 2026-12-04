@@ -1,13 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Header } from './layout/header/header';
+import { MainNav } from './layout/main-nav/main-nav';
 import { ToastContainer } from './shared/ui/toast/toast-container';
 
 @Component({
-  imports: [RouterOutlet, ToastContainer],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet, Header, MainNav, ToastContainer],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('angular-dashboard-account');
+  private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  /** Moves focus to the main content without leaving the current route. */
+  protected skipToMain(event: Event): void {
+    event.preventDefault();
+    this.main().nativeElement.focus();
+  }
 }

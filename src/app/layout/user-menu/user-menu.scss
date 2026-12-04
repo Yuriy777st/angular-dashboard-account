@@ -1,0 +1,80 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.role-badge {
+  padding: 2px var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-pill);
+  color: var(--color-warning);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent-deep), rgb(30 64 175 / 30%));
+  color: var(--color-text-strong);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: linear-gradient(135deg, var(--color-accent-fill), rgb(30 64 175 / 45%));
+  }
+}
+
+.menu {
+  min-width: 220px;
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-surface-3);
+  }
+}
+
+.menu__check {
+  width: 16px;
+  color: var(--color-link);
+}
+
+.menu__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu__label {
+  font-size: var(--font-size-sm);
+}
+
+.menu__hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}

@@ -1,0 +1,30 @@
+@if (role() === 'viewer') {
+  <span class="role-badge">Read only</span>
+}
+<button type="button" class="avatar" [cdkMenuTriggerFor]="menu">
+  {{ initials() }}<span class="visually-hidden">, {{ fullName() }}: user menu</span>
+</button>
+
+<ng-template #menu>
+  <div class="menu" cdkMenu [attr.aria-label]="fullName() + ', ' + (user()?.title ?? '')">
+    <div class="menu__group" cdkMenuGroup role="group" aria-label="Role">
+      @for (option of roles; track option.role) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="option.role === role()"
+          (cdkMenuItemTriggered)="selectRole(option)"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            option.role === role() ? '✓' : ''
+          }}</span>
+          <span class="menu__text">
+            <span class="menu__label">Role: {{ option.label }}</span>
+            <span class="menu__hint">{{ option.hint }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>

@@ -1,4 +1,4 @@
-import { SortOrder } from './page';
+import { SortOrder } from './page.model';
 
 export type Appetite = 'High' | 'Medium' | 'Cautious';
 export type AccountStatus = 'Active' | 'Under review' | 'Pending';

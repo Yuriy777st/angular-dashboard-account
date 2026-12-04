@@ -1,0 +1,93 @@
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.main-nav__list {
+  display: flex;
+  flex: 1;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+  /* Room for the focus ring of the pills inside the scroll container. */
+  padding: 4px;
+  margin-inline: -4px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.main-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--control-height);
+  padding-inline: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+
+  app-icon {
+    color: var(--color-accent);
+  }
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &--active {
+    border-color: var(--color-accent-fill);
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+
+    app-icon {
+      color: inherit;
+    }
+
+    &:hover {
+      background: var(--color-accent-fill-hover);
+    }
+  }
+}
+
+.main-nav__arrows {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+}
+
+.main-nav__arrow {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: default;
+    opacity: 0.6;
+  }
+}

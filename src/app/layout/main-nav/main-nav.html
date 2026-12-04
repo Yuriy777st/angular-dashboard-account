@@ -1,0 +1,40 @@
+<nav class="main-nav container" aria-label="Main">
+  <ul #list class="main-nav__list" (scroll)="updateScrollState()">
+    @for (item of items; track item.path) {
+      <li>
+        <a
+          class="main-nav__link"
+          [routerLink]="item.path"
+          routerLinkActive="main-nav__link--active"
+          ariaCurrentWhenActive="page"
+        >
+          <app-icon [name]="item.icon" />
+          <span>{{ item.label }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  @if (overflowing()) {
+    <div class="main-nav__arrows">
+      <button
+        type="button"
+        class="main-nav__arrow"
+        aria-label="Scroll navigation back"
+        [disabled]="!canScrollBack()"
+        (click)="scroll(-1)"
+      >
+        <app-icon name="arrow-left" />
+      </button>
+      <button
+        type="button"
+        class="main-nav__arrow"
+        aria-label="Scroll navigation forward"
+        [disabled]="!canScrollForward()"
+        (click)="scroll(1)"
+      >
+        <app-icon name="arrow-right" />
+      </button>
+    </div>
+  }
+</nav>

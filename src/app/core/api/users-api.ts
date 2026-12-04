@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable, shareReplay } from 'rxjs';
-import { User } from '../models/user';
+import { User } from '../models/user.model';
 import { API_BASE_URL } from './api-base-url';
 
 /** Current user and the user directory, cached for the app lifetime (`shareReplay`). */
