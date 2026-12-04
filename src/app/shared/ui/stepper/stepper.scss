@@ -1,0 +1,73 @@
+.steps {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+
+  /* Connector to the next step, drawn from this marker's center. */
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: calc(50% + 22px);
+    right: calc(-50% + 22px);
+    border-top: 1px dashed var(--connector, var(--color-text-muted));
+  }
+}
+
+.step--done {
+  --connector: var(--color-success);
+}
+
+.step__marker {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  circle {
+    stroke-dasharray: 5 4;
+  }
+}
+
+.step--done .step__marker {
+  stroke: var(--color-success);
+
+  circle {
+    stroke-dasharray: none;
+  }
+}
+
+/* The mockup draws the next step as a dashed check; the current one is tinted. */
+.step--current .step__marker {
+  stroke: var(--color-link);
+}
+
+.step__name {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+}
+
+.step--upcoming .step__name {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 1024px) {
+  .step__name {
+    font-size: var(--font-size-md);
+  }
+}

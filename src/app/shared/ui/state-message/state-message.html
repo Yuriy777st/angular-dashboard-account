@@ -1,0 +1,8 @@
+<app-icon class="state__icon" [name]="kind() === 'error' ? 'alert' : 'inbox'" [size]="32" />
+<p class="state__heading">{{ heading() }}</p>
+@if (message()) {
+  <p class="state__message">{{ message() }}</p>
+}
+@if (kind() === 'error' && retryable()) {
+  <button type="button" class="state__retry" (click)="retry.emit()">Try again</button>
+}

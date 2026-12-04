@@ -1,0 +1,23 @@
+<div ngTabs>
+  <div ngTabList class="tablist" [attr.aria-label]="label()" [(selectedTab)]="selected">
+    @for (tab of tabs(); track tab.value) {
+      <button ngTab type="button" class="tab" [value]="tab.value">
+        {{ tab.label }}
+        @if (tab.count !== undefined) {
+          <span>({{ tab.count }})</span>
+        }
+      </button>
+    }
+  </div>
+
+  @for (tab of tabs(); track tab.value) {
+    <div ngTabPanel class="panel" [value]="tab.value">
+      <ng-template ngTabContent>
+        <ng-container
+          [ngTemplateOutlet]="panel()"
+          [ngTemplateOutletContext]="{ $implicit: tab.value }"
+        />
+      </ng-template>
+    </div>
+  }
+</div>

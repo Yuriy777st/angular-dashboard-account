@@ -13,7 +13,12 @@ export type IconName =
   | 'arrow-right'
   | 'check'
   | 'more-vertical'
-  | 'construction';
+  | 'construction'
+  | 'alert'
+  | 'inbox'
+  | 'circle-check'
+  | 'circle-arrow-up'
+  | 'circle-arrow-down';
 
 /**
  * Decorative stroke icon from `public/icons/sprite.svg`. It is hidden from assistive tech,

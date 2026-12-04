@@ -1,0 +1,7 @@
+@if (heading()) {
+  <header class="card__header">
+    <h2 class="card__heading" [id]="headingId">{{ heading() }}</h2>
+    <ng-content select="[card-actions]" />
+  </header>
+}
+<ng-content />

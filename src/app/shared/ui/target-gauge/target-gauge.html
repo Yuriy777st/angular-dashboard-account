@@ -1,0 +1,26 @@
+<div class="gauge" aria-hidden="true">
+  <div class="gauge__target" [style.left.%]="targetAt()">
+    <span class="gauge__target-label">{{ targetLabel() }}</span>
+    <span class="marker marker--down"></span>
+  </div>
+
+  <div class="gauge__bar">
+    <div class="gauge__zones">
+      @for (segment of segments(); track $index) {
+        <span
+          class="zone"
+          [class]="'zone--' + segment.tone"
+          [style.flex-basis.%]="segment.width"
+        ></span>
+      }
+    </div>
+    <span class="gauge__value" [style.left.%]="valueAt()">{{ valueLabel() }}</span>
+  </div>
+
+  <div class="gauge__current" [style.left.%]="valueAt()">
+    <span class="marker marker--up" [class]="'marker--' + captionTone()"></span>
+    @if (caption()) {
+      <span class="gauge__caption">{{ caption() }}</span>
+    }
+  </div>
+</div>

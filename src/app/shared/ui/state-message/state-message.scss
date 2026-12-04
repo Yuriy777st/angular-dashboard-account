@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.state__icon {
+  color: var(--color-text-muted);
+}
+
+:host(.state--error) .state__icon {
+  color: var(--color-danger-text);
+}
+
+.state__heading {
+  font-weight: 500;
+  color: var(--color-text-strong);
+}
+
+.state__message {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.state__retry {
+  margin-top: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-strong);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-accent-soft);
+  }
+}

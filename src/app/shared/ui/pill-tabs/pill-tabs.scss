@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tab {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-surface-3);
+  }
+
+  &[aria-selected='true'] {
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+  }
+}
+
+.panel {
+  margin-top: var(--space-4);
+
+  /* Angular Aria marks hidden panels inert; the styling is ours to do. */
+  &[inert] {
+    display: none;
+  }
+}

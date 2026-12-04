@@ -1,0 +1,41 @@
+:host {
+  --meter-height: 12px;
+  --fill-to: var(--color-accent);
+
+  display: block;
+  height: var(--meter-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+}
+
+:host(.tone-success) {
+  --fill-to: var(--color-success);
+}
+
+:host(.tone-warning) {
+  --fill-to: var(--color-warning);
+}
+
+.fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  border-radius: inherit;
+  /* Fades in from the track, as in the mockups. */
+  background: linear-gradient(90deg, transparent, var(--fill-to));
+}
+
+/* A printed value needs room: the fill grows to fit its label (values here are 40%+). */
+.fill--labelled {
+  min-width: max-content;
+  padding-inline: var(--space-3);
+  background: linear-gradient(90deg, var(--color-accent-soft), var(--color-accent-fill));
+}
+
+.fill__label {
+  color: var(--color-on-accent);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
