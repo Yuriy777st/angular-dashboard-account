@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  /* Leaves room at the edges for labels centered on a marker. */
+  padding-inline: var(--space-2);
+}
+
+.gauge {
+  position: relative;
+  padding-block: 28px 30px;
+}
+
+.gauge__bar {
+  position: relative;
+}
+
+.gauge__zones {
+  display: flex;
+  gap: 2px; /* surface gap between zones */
+  height: 24px;
+}
+
+.zone {
+  flex-grow: 0;
+  flex-shrink: 1;
+
+  &:first-child {
+    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  }
+
+  &:last-child {
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  }
+}
+
+.zone--success {
+  background: var(--color-success);
+}
+
+.zone--warning {
+  background: var(--color-warning);
+}
+
+.zone--danger {
+  background: var(--color-danger);
+}
+
+.gauge__value {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: rgb(12 15 23 / 70%);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gauge__target,
+.gauge__current {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.gauge__target {
+  top: 0;
+  gap: 2px;
+}
+
+.gauge__current {
+  bottom: 0;
+  gap: 2px;
+}
+
+.gauge__caption {
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+}
+
+.marker {
+  width: 0;
+  height: 0;
+  border-inline: 7px solid transparent;
+}
+
+.marker--down {
+  border-top: 8px solid var(--color-accent);
+}
+
+.marker--up {
+  border-bottom: 8px solid var(--marker-color, var(--color-success));
+}
+
+.marker--warning {
+  --marker-color: var(--color-warning);
+}
+
+.marker--danger {
+  --marker-color: var(--color-danger);
+}

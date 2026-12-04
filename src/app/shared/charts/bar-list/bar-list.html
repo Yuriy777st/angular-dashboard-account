@@ -1,0 +1,12 @@
+<ul class="list" [class.list--focused]="focused()">
+  @for (row of rows(); track row.label) {
+    <li class="row" [class.row--emphasis]="row.emphasis">
+      <span class="track" aria-hidden="true">
+        <span class="fill" [style.width.%]="row.width"></span>
+      </span>
+      <span class="text">
+        {{ row.label }}: <span class="value">{{ row.text }}</span>
+      </span>
+    </li>
+  }
+</ul>

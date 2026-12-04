@@ -31,15 +31,30 @@
   --color-accent-fill: #2563eb;
   --color-accent-fill-hover: #1d4ed8;
   --color-accent-deep: #1e40af;
+  /* Low-emphasis accent background (appetite badges) */
+  --color-accent-soft: #1f2d57;
   --color-link: #60a5fa;
   --color-on-accent: #ffffff;
 
   /* Status */
   --color-success: #3bb979;
   --color-warning: #fdd261;
-  --color-danger: #b93b3b;
+  /* #b93b3b in the mockups is 2.8:1 on the card surface; graphics need 3:1 (WCAG 1.4.11). */
+  --color-danger: #d14343;
   --color-danger-text: #f87171;
   --color-on-status: #0c0f17;
+
+  /* Tones: status and accent colors for marks (dots, fills, borders), never for text */
+  --tone-success: var(--color-success);
+  --tone-warning: var(--color-warning);
+  --tone-danger: var(--color-danger);
+  --tone-info: #2f55d4;
+  --tone-accent: var(--color-accent);
+  --tone-neutral: var(--color-text-muted);
+
+  /* Charts and meters */
+  --color-track: #2b3550;
+  --color-gridline: #313b54;
 
   /* Shape */
   --radius-sm: 8px;

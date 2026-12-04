@@ -1,0 +1,28 @@
+<ol class="steps" [attr.aria-label]="label()">
+  @for (step of items(); track step.name) {
+    <li
+      class="step"
+      [class]="'step--' + step.state"
+      [attr.aria-current]="step.state === 'current' ? 'step' : null"
+    >
+      <svg class="step__marker" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+        <circle cx="18" cy="18" r="16" />
+        <path d="m12 18 4 4 8-8" />
+      </svg>
+      <span class="step__name">{{ step.name }}</span>
+      <span class="visually-hidden">
+        @switch (step.state) {
+          @case ('done') {
+            , completed
+          }
+          @case ('current') {
+            , in progress
+          }
+          @default {
+            , not started
+          }
+        }
+      </span>
+    </li>
+  }
+</ol>

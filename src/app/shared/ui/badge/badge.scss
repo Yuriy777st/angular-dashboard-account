@@ -1,0 +1,65 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 28px;
+  padding: 2px var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Solid: a status fill with dark text (all status fills keep 4.5:1 with --color-on-status). */
+:host(.badge--solid) {
+  background: var(--tone-color);
+  color: var(--color-on-status);
+}
+
+/* Danger and accent fills are dark enough to need light text instead. */
+:host(.badge--solid.tone-danger),
+:host(.badge--solid.tone-accent) {
+  color: var(--color-on-accent);
+}
+
+:host(.badge--solid.tone-accent) {
+  background: var(--color-accent-fill);
+}
+
+:host(.badge--soft) {
+  min-width: 96px;
+  background: var(--color-accent-soft);
+  color: var(--color-text-strong);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+:host(.badge--outline) {
+  border-color: var(--tone-color);
+  color: var(--color-text-strong);
+}
+
+:host(.badge--outline.tone-accent) {
+  border-color: var(--color-accent);
+}
+
+:host(.tone-success) {
+  --tone-color: var(--tone-success);
+}
+:host(.tone-warning) {
+  --tone-color: var(--tone-warning);
+}
+:host(.tone-danger) {
+  --tone-color: var(--tone-danger);
+}
+:host(.tone-info),
+:host(.tone-accent) {
+  --tone-color: var(--tone-accent);
+}
+:host(.tone-neutral) {
+  --tone-color: var(--tone-neutral);
+}

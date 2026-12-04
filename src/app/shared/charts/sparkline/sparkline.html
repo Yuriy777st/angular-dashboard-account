@@ -1,0 +1,69 @@
+<!-- The plot is a focusable image: arrow keys move the readout like the pointer does. -->
+<div
+  class="plot"
+  role="img"
+  tabindex="0"
+  [attr.aria-label]="summary()"
+  (pointermove)="onPointerMove($event)"
+  (pointerleave)="active.set(null)"
+  (focus)="active.set(points().length - 1)"
+  (blur)="active.set(null)"
+  (keydown)="onKeydown($event)"
+>
+  <svg [attr.viewBox]="viewBox" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="line" [attr.d]="path()" />
+  </svg>
+
+  @if (current(); as point) {
+    <span class="crosshair" [style.left.%]="point.x" aria-hidden="true"></span>
+  }
+  @if (current() ?? last(); as point) {
+    <span
+      class="dot"
+      [style.left.%]="point.x"
+      [style.top.%]="toY(point.y)"
+      aria-hidden="true"
+    ></span>
+  }
+  @if (current(); as point) {
+    <span
+      class="tooltip"
+      [class.tooltip--end]="point.x > 70"
+      [style.left.%]="point.x"
+      [style.top.%]="toY(point.y)"
+      aria-hidden="true"
+    >
+      <strong>{{ point.value }}{{ unit() }}</strong> {{ point.label }}
+    </span>
+  }
+</div>
+
+<div class="axis" aria-hidden="true">
+  @for (point of coords(); track $index) {
+    @if (point.label) {
+      <span class="tick" [style.left.%]="point.x">{{ point.label }}</span>
+    }
+  }
+</div>
+
+<table class="visually-hidden">
+  <caption>
+    {{
+      label()
+    }}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Period</th>
+      <th scope="col">Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (point of points(); track $index) {
+      <tr>
+        <th scope="row">{{ point.label || '—' }}</th>
+        <td>{{ point.value }}{{ unit() }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
