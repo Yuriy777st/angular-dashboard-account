@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { skipErrorToast } from '../http/http-context';
-import { Policy, PolicyDraft } from '../models/policy';
+import { Policy, PolicyDraft } from '../models/policy.model';
 import { API_BASE_URL } from './api-base-url';
 
 @Service()

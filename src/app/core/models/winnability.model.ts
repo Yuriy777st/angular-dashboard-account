@@ -10,6 +10,12 @@ export interface WinnabilityFactor {
   impact: number;
 }
 
+/** Winnability of the account compared with the market, %. The account's own score is `Account.winnabilityScore`. */
+export interface MarketPosition {
+  marketAvg: number;
+  topCompetitor: number;
+}
+
 export interface Recommendation {
   id: number;
   title: string;
@@ -22,7 +28,7 @@ export interface Winnability {
   id: number;
   accountId: number;
   history: TrendPoint[];
-  position: { marketAvg: number; topCompetitor: number };
+  position: MarketPosition;
   increasing: WinnabilityFactor[];
   decreasing: WinnabilityFactor[];
   recommendations: Recommendation[];

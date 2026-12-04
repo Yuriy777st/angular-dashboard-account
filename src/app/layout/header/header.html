@@ -1,0 +1,28 @@
+<header class="header">
+  <div class="container header__inner">
+    <p class="header__greeting">
+      {{ greeting() }}
+      @if (openTasks() !== undefined) {
+        You have {{ openTasks() }} open {{ openTasks() === 1 ? 'task' : 'tasks' }}.
+      }
+    </p>
+
+    <div class="header__actions">
+      <form class="search" role="search" (submit)="search($event, query.value)">
+        <label class="visually-hidden" for="global-search">Search accounts</label>
+        <input
+          #query
+          id="global-search"
+          class="search__input"
+          type="search"
+          [value]="searchValue()"
+          placeholder="Search"
+          autocomplete="off"
+        />
+        <app-icon class="search__icon" name="search" />
+      </form>
+
+      <app-user-menu [user]="user()" />
+    </div>
+  </div>
+</header>

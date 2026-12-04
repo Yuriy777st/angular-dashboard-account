@@ -18,7 +18,7 @@
   border: 1px solid var(--color-border, #2c3348);
   border-left-width: 4px;
   border-radius: 8px;
-  background: var(--color-surface-raised, #1d2233);
+  background: var(--color-surface-2, #232838);
   color: var(--color-text, #f5f7fb);
   box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
   pointer-events: auto;
@@ -32,7 +32,7 @@
   }
 
   &--info {
-    border-left-color: var(--color-accent, #5a89d7);
+    border-left-color: var(--color-link, #60a5fa);
   }
 }
 
@@ -60,7 +60,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-accent, #5a89d7);
+    outline: 2px solid var(--color-link, #60a5fa);
     outline-offset: 2px;
   }
 }

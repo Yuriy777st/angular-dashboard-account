@@ -1,10 +1,10 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { Account, AccountQuery } from '../models/account';
-import { Message } from '../models/message';
-import { Page } from '../models/page';
-import { Winnability } from '../models/winnability';
+import { Account, AccountQuery } from '../models/account.model';
+import { Message } from '../models/message.model';
+import { Page } from '../models/page.model';
+import { Winnability } from '../models/winnability.model';
 import { API_BASE_URL } from './api-base-url';
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

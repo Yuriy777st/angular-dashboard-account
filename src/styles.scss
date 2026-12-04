@@ -1,1 +1,154 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@fontsource-variable/inter';
+@use '@angular/cdk' as cdk;
+
+@include cdk.overlay();
+
+/*
+ * Design tokens taken from the Figma SVG exports (dark theme).
+ * Where a mockup color fails WCAG AA contrast for text, a close accessible variant is used
+ * (see --color-accent-fill and --color-link).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-bg: #121622;
+  --color-surface: #1e2233;
+  --color-surface-2: #232838;
+  --color-surface-3: #293245;
+  --color-surface-sunken: #0c0f17;
+  --color-border: #313b54;
+
+  /* Text */
+  --color-text: #e5e7eb;
+  --color-text-strong: #f5f7fa;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #c5cad3;
+
+  /* Accent: #3b82f6 in the mockups; white text on it is below 4.5:1, so filled controls use
+     a darker shade and small accent text uses a lighter one. */
+  --color-accent: #3b82f6;
+  --color-accent-fill: #2563eb;
+  --color-accent-fill-hover: #1d4ed8;
+  --color-accent-deep: #1e40af;
+  --color-link: #60a5fa;
+  --color-on-accent: #ffffff;
+
+  /* Status */
+  --color-success: #3bb979;
+  --color-warning: #fdd261;
+  --color-danger: #b93b3b;
+  --color-danger-text: #f87171;
+  --color-on-status: #0c0f17;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layout: 1656px content width at 1920px, as in the mockups */
+  --layout-max-width: 1656px;
+  --layout-gutter: 24px;
+  --header-height: 96px;
+  --control-height: 48px;
+
+  /* Typography */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 34px;
+
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-link);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  /* Soft blue glow at the bottom of the page, as in the mockups. */
+  background:
+    radial-gradient(60% 40% at 55% 100%, rgb(90 137 215 / 16%), transparent 70%), var(--color-bg);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-link);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

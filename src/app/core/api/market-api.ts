@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable, shareReplay } from 'rxjs';
-import { NewsItem, PortfolioGoals } from '../models/market';
+import { NewsItem, PortfolioGoals } from '../models/market.model';
 import { API_BASE_URL } from './api-base-url';
 
 /**
