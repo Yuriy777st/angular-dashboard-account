@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-5);
+}
+
+/* Mockup at 1920px: work queue 1035px, goals 286px, quick actions and news 286px. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 286px) minmax(260px, 286px);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.top__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  app-market-intelligence {
+    flex: 1;
+  }
+}
+
+/* Tablet and laptop: the work queue takes the full width above the side cards. */
+@media (width < 1600px) {
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top__queue {
+    grid-column: 1 / -1;
+  }
+}

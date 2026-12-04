@@ -27,6 +27,10 @@ export interface GaugeZone {
   },
 })
 export class TargetGauge {
+  /** An 18×9 triangle pointing down, with rounded corners (mockup shape). */
+  protected readonly markerPath =
+    'M2 0h14c1.8 0 2.7 2.2 1.4 3.4L10.4 8.3a2 2 0 0 1-2.8 0L.6 3.4C-.7 2.2.2 0 2 0Z';
+
   readonly label = input.required<string>();
   readonly zones = input.required<readonly GaugeZone[]>();
   readonly min = input(0);

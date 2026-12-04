@@ -1,0 +1,410 @@
+<app-card heading="My accounts">
+  <div class="toolbar" card-actions>
+    <div class="search" role="search" aria-label="My accounts">
+      <label class="visually-hidden" for="accounts-search">Search my accounts</label>
+      <input
+        id="accounts-search"
+        type="search"
+        class="search__input"
+        placeholder="Search"
+        autocomplete="off"
+        [value]="searchText()"
+        (input)="onSearch(searchInput.value)"
+        #searchInput
+      />
+      <app-icon class="search__icon" name="search" [size]="18" />
+    </div>
+
+    <button
+      type="button"
+      class="tool"
+      [class.tool--active]="filterCount() > 0"
+      [cdkMenuTriggerFor]="filterMenu"
+    >
+      Filter
+      @if (filterCount()) {
+        <span class="tool__count"
+          >{{ filterCount() }}<span class="visually-hidden"> active</span></span
+        >
+      }
+    </button>
+    <button
+      type="button"
+      class="tool"
+      [class.tool--active]="view().sort !== null"
+      [cdkMenuTriggerFor]="sortMenu"
+    >
+      Sort
+      @if (sortLabel()) {
+        <span class="tool__arrow" aria-hidden="true">{{ view().order === 'asc' ? '↑' : '↓' }}</span>
+        <span class="visually-hidden">: {{ sortLabel() }}</span>
+      }
+    </button>
+    <button
+      type="button"
+      class="tool"
+      [class.tool--active]="view().group !== null"
+      [cdkMenuTriggerFor]="groupMenu"
+    >
+      Group
+      @if (view().group; as group) {
+        <span class="visually-hidden">: by {{ groupLabels[group] }}</span>
+      }
+    </button>
+    <button
+      type="button"
+      class="tool tool--primary"
+      [attr.aria-disabled]="canEdit() ? null : 'true'"
+      [attr.title]="canEdit() ? null : 'Read-only role'"
+      (click)="canEdit() && create.emit()"
+    >
+      + New<span class="visually-hidden"> account</span>
+    </button>
+  </div>
+
+  <!-- Search is shown by its own input, so only menu choices get chips. -->
+  @if (filterCount() || view().group) {
+    <ul class="chips" aria-label="Active filters">
+      @if (view().status; as status) {
+        <li class="chip">
+          Status: {{ status }}
+          <button
+            type="button"
+            class="chip__remove"
+            aria-label="Remove status filter"
+            (click)="store.updateView({ status: null })"
+          >
+            ×
+          </button>
+        </li>
+      }
+      @if (view().appetite; as appetite) {
+        <li class="chip">
+          Appetite: {{ appetite }}
+          <button
+            type="button"
+            class="chip__remove"
+            aria-label="Remove appetite filter"
+            (click)="store.updateView({ appetite: null })"
+          >
+            ×
+          </button>
+        </li>
+      }
+      @if (view().group; as group) {
+        <li class="chip">
+          Grouped by {{ groupLabels[group] }}
+          <button
+            type="button"
+            class="chip__remove"
+            aria-label="Remove grouping"
+            (click)="setGroup(null)"
+          >
+            ×
+          </button>
+        </li>
+      }
+      @if (filterCount()) {
+        <li>
+          <button
+            type="button"
+            class="chips__clear"
+            (click)="store.updateView({ status: null, appetite: null })"
+          >
+            Clear filters
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (page(); as page) {
+    @if (page.items.length) {
+      <div class="progress" [class.progress--active]="loading()" aria-hidden="true"></div>
+      <div class="table-scroller" [attr.aria-busy]="loading()">
+        <table class="data-table" appRowArrowNav>
+          <caption class="visually-hidden">
+            {{
+              caption()
+            }}
+          </caption>
+          <colgroup>
+            @for (column of columns; track column.field) {
+              <col [style.width.px]="column.width" />
+            }
+            <col class="col-actions" />
+          </colgroup>
+          <thead>
+            <tr>
+              @for (column of columns; track column.field) {
+                <th
+                  scope="col"
+                  [attr.aria-sort]="ariaSort(column.field)"
+                  [class.num]="column.numeric"
+                >
+                  <button type="button" class="sort" (click)="toggleSort(column.field)">
+                    {{ column.label }}
+                    <span class="sort__arrow" aria-hidden="true">
+                      @switch (ariaSort(column.field)) {
+                        @case ('ascending') {
+                          ↑
+                        }
+                        @case ('descending') {
+                          ↓
+                        }
+                      }
+                    </span>
+                  </button>
+                </th>
+              }
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          @for (group of groups(); track group.key) {
+            <tbody>
+              @if (group.key) {
+                <tr class="group-row">
+                  <th scope="colgroup" [attr.colspan]="columns.length + 1">
+                    {{ group.title }}
+                    <span class="group-row__meta">
+                      {{ group.accounts.length }}
+                      {{ group.accounts.length === 1 ? 'account' : 'accounts' }} ·
+                      {{ group.premium | compactCurrency }} premium
+                    </span>
+                  </th>
+                </tr>
+              }
+              @for (account of group.accounts; track account.id) {
+                <tr [appRowLink]="['/accounts', account.id]">
+                  <td>
+                    <a class="row-link" [routerLink]="['/accounts', account.id]">
+                      <span appTruncate>{{ account.name }}</span>
+                    </a>
+                    <span class="sub" appTruncate>{{ account.segment }}</span>
+                  </td>
+                  <td>
+                    <span appTruncate>{{ account.line }}</span>
+                  </td>
+                  <td>
+                    <span appTruncate>{{ account.broker }}</span>
+                  </td>
+                  <td class="nowrap">{{ account.renewalDate | date: 'MM/dd/yyyy' }}</td>
+                  <td class="num premium">{{ account.premium | compactCurrency }}</td>
+                  <td class="num">{{ account.ratedPremium | compactCurrency }}</td>
+                  <td>
+                    <app-badge variant="solid" [tone]="lossTone(account.lossRatio)">
+                      {{ account.lossRatio }}%
+                    </app-badge>
+                  </td>
+                  <td>
+                    <app-badge>{{ account.appetite }}</app-badge>
+                  </td>
+                  <td>
+                    <app-status-dot [label]="account.status" [tone]="statusTone[account.status]" />
+                  </td>
+                  <td>
+                    <app-badge variant="outline">{{ account.triage }}</app-badge>
+                  </td>
+                  <td><app-dots-rating [score]="account.winnabilityScore" outlined /></td>
+                  <td>
+                    <app-account-actions [accountId]="account.id" [accountName]="account.name" />
+                  </td>
+                </tr>
+              }
+            </tbody>
+          }
+        </table>
+      </div>
+
+      <app-paginator
+        label="My accounts pages"
+        [page]="view().page"
+        [pageSize]="view().pageSize"
+        [total]="page.total"
+        [pageSizes]="pageSizes"
+        (pageChange)="store.updateView({ page: $event })"
+        (pageSizeChange)="store.updateView({ pageSize: $event })"
+      />
+    } @else if (page.total > 0) {
+      <app-state-message heading="This page is empty" message="There are fewer accounts now." />
+      <button type="button" class="link-button" (click)="store.updateView({ page: 1 })">
+        Go to the first page
+      </button>
+    } @else {
+      <app-state-message
+        heading="No accounts found"
+        [message]="
+          filtered() ? 'Nothing matches the search and filters.' : 'You have no accounts yet.'
+        "
+      />
+      @if (filtered()) {
+        <button type="button" class="link-button" (click)="store.clearFilters()">
+          {{ clearLabel() }}
+        </button>
+      }
+    }
+  } @else if (state().status === 'error') {
+    <app-state-message
+      kind="error"
+      heading="Accounts could not be loaded"
+      message="Check your connection and try again."
+      (retry)="store.reloadAccounts()"
+    />
+  } @else {
+    <div class="loading" aria-busy="true">
+      <span class="visually-hidden" role="status">Loading accounts…</span>
+      @for (row of placeholders; track row) {
+        <app-skeleton height="44px" />
+      }
+    </div>
+  }
+</app-card>
+
+<ng-template #filterMenu>
+  <div class="menu" cdkMenu aria-label="Filter accounts">
+    <div cdkMenuGroup role="group" aria-labelledby="filter-status">
+      <p class="menu__title" id="filter-status">Status</p>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="view().status === null"
+        (cdkMenuItemTriggered)="store.updateView({ status: null })"
+      >
+        <span class="menu__check" aria-hidden="true">{{ view().status === null ? '✓' : '' }}</span>
+        Any status
+      </button>
+      @for (status of statuses; track status) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="view().status === status"
+          (cdkMenuItemTriggered)="store.updateView({ status })"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            view().status === status ? '✓' : ''
+          }}</span>
+          {{ status }}
+        </button>
+      }
+    </div>
+    <div cdkMenuGroup role="group" aria-labelledby="filter-appetite">
+      <p class="menu__title" id="filter-appetite">Appetite</p>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="view().appetite === null"
+        (cdkMenuItemTriggered)="store.updateView({ appetite: null })"
+      >
+        <span class="menu__check" aria-hidden="true">{{
+          view().appetite === null ? '✓' : ''
+        }}</span>
+        Any appetite
+      </button>
+      @for (appetite of appetites; track appetite) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="view().appetite === appetite"
+          (cdkMenuItemTriggered)="store.updateView({ appetite })"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            view().appetite === appetite ? '✓' : ''
+          }}</span>
+          {{ appetite }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #sortMenu>
+  <div class="menu" cdkMenu aria-label="Sort accounts">
+    <div cdkMenuGroup role="group" aria-labelledby="sort-field">
+      <p class="menu__title" id="sort-field">Sort by</p>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="view().sort === null"
+        (cdkMenuItemTriggered)="store.updateView({ sort: null, order: 'asc' })"
+      >
+        <span class="menu__check" aria-hidden="true">{{ view().sort === null ? '✓' : '' }}</span>
+        Default order
+      </button>
+      @for (column of columns; track column.field) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="view().sort === column.field"
+          (cdkMenuItemTriggered)="store.updateView({ sort: column.field })"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            view().sort === column.field ? '✓' : ''
+          }}</span>
+          {{ column.label }}
+        </button>
+      }
+    </div>
+    <div cdkMenuGroup role="group" aria-labelledby="sort-order">
+      <p class="menu__title" id="sort-order">Order</p>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemDisabled]="view().sort === null"
+        [cdkMenuItemChecked]="view().order === 'asc'"
+        (cdkMenuItemTriggered)="store.updateView({ order: 'asc' })"
+      >
+        <span class="menu__check" aria-hidden="true">{{ view().order === 'asc' ? '✓' : '' }}</span>
+        Ascending
+      </button>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemDisabled]="view().sort === null"
+        [cdkMenuItemChecked]="view().order === 'desc'"
+        (cdkMenuItemTriggered)="store.updateView({ order: 'desc' })"
+      >
+        <span class="menu__check" aria-hidden="true">{{ view().order === 'desc' ? '✓' : '' }}</span>
+        Descending
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #groupMenu>
+  <div class="menu" cdkMenu aria-label="Group accounts">
+    <div cdkMenuGroup role="group" aria-label="Group by">
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="view().group === null"
+        (cdkMenuItemTriggered)="setGroup(null)"
+      >
+        <span class="menu__check" aria-hidden="true">{{ view().group === null ? '✓' : '' }}</span>
+        No grouping
+      </button>
+      @for (field of groupFields; track field) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="view().group === field"
+          (cdkMenuItemTriggered)="setGroup(field)"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            view().group === field ? '✓' : ''
+          }}</span>
+          By {{ groupLabels[field] | lowercase }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>

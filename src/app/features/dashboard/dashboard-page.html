@@ -1,0 +1,20 @@
+<h1 class="visually-hidden">Dashboard</h1>
+
+<div class="top">
+  <app-work-queue
+    class="top__queue"
+    [state]="store.workQueueState()"
+    (retry)="store.reloadWorkQueue()"
+  />
+  <app-portfolio-goals
+    class="top__goals"
+    [state]="store.goalsState()"
+    (retry)="store.reloadGoals()"
+  />
+  <div class="top__side">
+    <app-quick-actions [canEdit]="canEdit()" (run)="notAvailable($event)" />
+    <app-market-intelligence [state]="store.newsState()" (retry)="store.reloadNews()" />
+  </div>
+</div>
+
+<app-my-accounts [canEdit]="canEdit()" (create)="notAvailable('Creating accounts')" />

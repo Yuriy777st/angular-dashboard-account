@@ -4,7 +4,8 @@
 
   display: block;
   height: var(--meter-height);
-  border-radius: var(--radius-pill);
+  /* As in the mockup: square at the start, rounded at the end. */
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
   background: var(--color-track);
 }
 
@@ -30,12 +31,14 @@
 .fill--labelled {
   min-width: max-content;
   padding-inline: var(--space-3);
-  background: linear-gradient(90deg, var(--color-accent-soft), var(--color-accent-fill));
+  /* As in the mockup: starts in the track color, so the rounded left end stays visible,
+     and ends in a blue dark enough for the white label (4.5:1). */
+  background: linear-gradient(90deg, var(--color-track), var(--color-accent-fill));
 }
 
 .fill__label {
   color: var(--color-on-accent);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   white-space: nowrap;
 }

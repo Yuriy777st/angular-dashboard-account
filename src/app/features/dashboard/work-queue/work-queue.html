@@ -1,0 +1,92 @@
+<app-card heading="Work Queue">
+  <app-pill-tabs label="Work queues" [tabs]="tabs()" [(selected)]="selected">
+    <ng-template>
+      @switch (state().status) {
+        @case ('loading') {
+          <div class="loading" aria-busy="true">
+            <span class="visually-hidden" role="status">Loading work queue…</span>
+            @for (row of placeholders; track row) {
+              <app-skeleton height="40px" />
+            }
+          </div>
+        }
+        @case ('error') {
+          <app-state-message
+            kind="error"
+            heading="Work queue could not be loaded"
+            message="Check your connection and try again."
+            (retry)="retry.emit()"
+          />
+        }
+        @default {
+          @if (rows().length) {
+            <div class="table-scroller">
+              <table class="data-table" appRowArrowNav>
+                <caption class="visually-hidden">
+                  {{
+                    selectedLabel()
+                  }}:
+                  {{
+                    rows().length
+                  }}
+                  items
+                </caption>
+                <colgroup>
+                  <col class="col-originator" />
+                  <col class="col-client" />
+                  <col class="col-type" />
+                  <col class="col-status" />
+                  <col class="col-created" />
+                  <col class="col-actions" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">Originator</th>
+                    <th scope="col">Client / Line</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Created</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of rows(); track row.id) {
+                    <tr [appRowLink]="['/accounts', row.accountId]">
+                      <td>
+                        <span class="person">
+                          <app-avatar [name]="row.originator" />
+                          <span appTruncate>{{ row.originator }}</span>
+                        </span>
+                      </td>
+                      <td>
+                        <a class="row-link" [routerLink]="['/accounts', row.accountId]">
+                          <span appTruncate>{{ row.accountName }}</span>
+                        </a>
+                        <span class="sub" appTruncate>{{ row.line }}</span>
+                      </td>
+                      <td>
+                        <span appTruncate>{{ row.type }}</span>
+                      </td>
+                      <td>
+                        <app-status-dot [label]="row.status" [tone]="statusTone[row.status]" />
+                      </td>
+                      <td class="nowrap">{{ row.createdAt | date: 'MM/dd/yyyy' }}</td>
+                      <td>
+                        <app-account-actions
+                          [accountId]="row.accountId"
+                          [accountName]="row.accountName"
+                        />
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-state-message heading="Nothing here" message="This queue has no items." />
+          }
+        }
+      }
+    </ng-template>
+  </app-pill-tabs>
+</app-card>

@@ -1,0 +1,82 @@
+<app-card heading="Portfolio goals">
+  @switch (state().status) {
+    @case ('loading') {
+      <div class="loading" aria-busy="true">
+        <span class="visually-hidden" role="status">Loading portfolio goals…</span>
+        @for (row of [1, 2, 3, 4]; track row) {
+          <app-skeleton height="12px" width="60%" />
+          <app-skeleton height="24px" />
+        }
+      </div>
+    }
+    @case ('error') {
+      <app-state-message kind="error" heading="Goals could not be loaded" (retry)="retry.emit()" />
+    }
+    @default {
+      @if (goals(); as goals) {
+        <div class="goals">
+          @if (lossRatio(); as gauge) {
+            <div class="goal">
+              <h3 class="goal__title">Portfolio loss ratio target</h3>
+              <app-target-gauge
+                label="Portfolio loss ratio"
+                [min]="gauge.min"
+                [max]="gauge.max"
+                [zones]="gauge.zones"
+                [value]="goals.lossRatio.current"
+                [valueLabel]="percent(goals.lossRatio.current)"
+                [target]="goals.lossRatio.target"
+                [targetLabel]="'TG:' + percent(goals.lossRatio.target)"
+                [caption]="gauge.caption"
+                [captionTone]="gauge.captionTone"
+                [valueText]="gauge.valueText"
+              />
+            </div>
+          }
+
+          @if (retention(); as gauge) {
+            <div class="goal">
+              <h3 class="goal__title">Renewal retention</h3>
+              <app-target-gauge
+                label="Renewal retention"
+                [min]="gauge.min"
+                [max]="gauge.max"
+                [zones]="gauge.zones"
+                [value]="goals.renewalRetention.current"
+                [valueLabel]="percent(goals.renewalRetention.current)"
+                [target]="goals.renewalRetention.targetMin"
+                [targetTo]="goals.renewalRetention.targetMax"
+                [targetLabel]="
+                  'TG:' +
+                  goals.renewalRetention.targetMin +
+                  '-' +
+                  percent(goals.renewalRetention.targetMax)
+                "
+                [caption]="gauge.caption"
+                [captionTone]="gauge.captionTone"
+                [valueText]="gauge.valueText"
+              />
+            </div>
+          }
+
+          @for (money of moneyGoals(); track money.key) {
+            <div class="goal">
+              <h3 class="goal__title">{{ money.title }}</h3>
+              <div class="money">
+                <app-meter-bar
+                  [label]="money.title"
+                  [value]="money.goal.current"
+                  [max]="money.goal.target"
+                  [fillLabel]="money.current"
+                  [valueText]="money.current + ' of ' + money.target + ', ' + money.percent + '%'"
+                />
+                <span class="money__target" aria-hidden="true">{{ money.target }}</span>
+              </div>
+              <span class="money__percent" aria-hidden="true">{{ money.percent }}%</span>
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+</app-card>

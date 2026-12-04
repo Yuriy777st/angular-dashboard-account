@@ -1,0 +1,290 @@
+:host {
+  display: block;
+}
+
+app-card {
+  gap: var(--space-5);
+}
+
+/* Sits in the card header, right after the heading. */
+.toolbar {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-2);
+  margin-left: var(--space-6);
+}
+
+.search {
+  position: relative;
+  width: 248px;
+  margin-right: var(--space-2);
+}
+
+.search__input {
+  width: 100%;
+  height: 32px;
+  padding: 0 36px 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  font-size: var(--font-size-sm);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:hover {
+    border-color: var(--color-border);
+  }
+}
+
+.search__icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 100px;
+  height: 32px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-link);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--color-accent-soft);
+  }
+}
+
+/* A filter, sort or grouping is applied. Not filled, so it does not look like "+ New". */
+.tool--active {
+  border-color: var(--color-link);
+  background: var(--color-accent-soft);
+  color: var(--color-text-strong);
+  font-weight: 500;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--color-surface-3);
+  }
+}
+
+.tool__arrow {
+  font-weight: 600;
+}
+
+.tool--primary {
+  border-color: var(--color-accent-fill);
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+
+  &:hover {
+    background: var(--color-accent-fill-hover);
+  }
+
+  &[aria-disabled='true'] {
+    border-color: var(--color-surface-3);
+    background: var(--color-surface-3);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.tool__count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-xs);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 4px 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  font-size: var(--font-size-sm);
+}
+
+.chip__remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: var(--font-size-md);
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-surface-3);
+  }
+}
+
+.chips__clear,
+.link-button {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button {
+  align-self: center;
+}
+
+/* Thin bar above the table while the next page loads; the old rows stay readable. */
+.progress {
+  height: 3px;
+  margin-bottom: calc(-1 * var(--space-5) + 3px);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+
+  &--active {
+    background: linear-gradient(90deg, transparent, var(--color-link), transparent) 0 0 / 40% 100%
+      no-repeat var(--color-track);
+    animation: progress 1s linear infinite;
+  }
+}
+
+@keyframes progress {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+.data-table {
+  th[aria-sort] {
+    color: var(--color-text);
+  }
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text-strong);
+  }
+}
+
+.sort__arrow {
+  display: inline-block;
+  width: 1ch;
+}
+
+.premium {
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+.group-row th {
+  position: static;
+  padding-block: var(--space-2);
+  background: var(--color-surface-3);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.group-row__meta {
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Overlay menus: section titles and check marks. */
+.menu__title {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+[cdkMenuGroup] + [cdkMenuGroup] {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+}
+
+.menu__check {
+  width: 16px;
+  color: var(--color-link);
+}
+
+.menu__item[aria-disabled='true'] {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* Twelve columns must fit 1656px without wrapping (mockup): smaller pills and labels. */
+.data-table {
+  /* Sum of the column widths: narrower screens scroll the table sideways. */
+  min-width: 1530px;
+  font-size: 15px;
+
+  th,
+  td {
+    padding-inline: 10px;
+  }
+
+  app-dots-rating,
+  app-status-dot {
+    font-size: var(--font-size-sm);
+  }
+}

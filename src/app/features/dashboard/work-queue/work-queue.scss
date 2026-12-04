@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+app-card {
+  height: 100%;
+}
+
+.table-scroller {
+  /* About six rows, as in the mockup; the rest scrolls under the sticky header. */
+  max-height: 420px;
+  /* Room for the scrollbar is kept even when a short queue needs none, so switching tabs
+     does not shift the columns. */
+  scrollbar-gutter: stable;
+}
+
+.data-table {
+  min-width: 860px;
+}
+
+.col-originator {
+  width: 20%;
+}
+.col-client {
+  width: 25%;
+}
+.col-type {
+  width: 21%;
+}
+.col-status {
+  width: 17%;
+}
+.col-created {
+  width: 115px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-3);
+}
