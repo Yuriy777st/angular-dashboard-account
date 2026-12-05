@@ -23,6 +23,8 @@
   --color-surface-3: #293245;
   --color-surface-sunken: #0c0f17;
   --color-border: #313b54;
+  /* Edges of text inputs: at least 3:1 against the surfaces they sit on (WCAG 1.4.11). */
+  --color-control-border: #6b7894;
 
   /* Text */
   --color-text: #e5e7eb;

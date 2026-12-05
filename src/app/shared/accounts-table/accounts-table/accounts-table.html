@@ -124,7 +124,14 @@
   @if (page(); as page) {
     @if (page.items.length) {
       <div class="progress" [class.progress--active]="loading()" aria-hidden="true"></div>
-      <div class="table-scroller" [attr.aria-busy]="loading()">
+      <!-- Focusable, so the keyboard can scroll the columns a narrow screen hides. -->
+      <div
+        class="table-scroller"
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="heading() + ' table'"
+        [attr.aria-busy]="loading()"
+      >
         <table class="data-table" appRowArrowNav>
           <caption class="visually-hidden">
             {{

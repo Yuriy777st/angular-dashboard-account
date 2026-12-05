@@ -33,7 +33,7 @@
   width: 100%;
   height: var(--control-height);
   padding: 0 44px 0 var(--space-4);
-  border: 1px solid transparent;
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
@@ -44,7 +44,7 @@
   }
 
   &:hover {
-    border-color: var(--color-border);
+    border-color: var(--color-text-muted);
   }
 }
 
