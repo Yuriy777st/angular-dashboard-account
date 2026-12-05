@@ -1,7 +1,9 @@
-<app-card heading="My accounts">
+<app-card [heading]="heading()">
   <div class="toolbar" card-actions>
-    <div class="search" role="search" aria-label="My accounts">
-      <label class="visually-hidden" for="accounts-search">Search my accounts</label>
+    <div class="search" role="search" [attr.aria-label]="heading()">
+      <label class="visually-hidden" for="accounts-search"
+        >Search {{ heading() | lowercase }}</label
+      >
       <input
         id="accounts-search"
         type="search"
@@ -60,63 +62,64 @@
     >
       + New<span class="visually-hidden"> account</span>
     </button>
-  </div>
 
-  <!-- Search is shown by its own input, so only menu choices get chips. -->
-  @if (filterCount() || view().group) {
-    <ul class="chips" aria-label="Active filters">
-      @if (view().status; as status) {
-        <li class="chip">
-          Status: {{ status }}
-          <button
-            type="button"
-            class="chip__remove"
-            aria-label="Remove status filter"
-            (click)="store.updateView({ status: null })"
-          >
-            ×
-          </button>
-        </li>
-      }
-      @if (view().appetite; as appetite) {
-        <li class="chip">
-          Appetite: {{ appetite }}
-          <button
-            type="button"
-            class="chip__remove"
-            aria-label="Remove appetite filter"
-            (click)="store.updateView({ appetite: null })"
-          >
-            ×
-          </button>
-        </li>
-      }
-      @if (view().group; as group) {
-        <li class="chip">
-          Grouped by {{ groupLabels[group] }}
-          <button
-            type="button"
-            class="chip__remove"
-            aria-label="Remove grouping"
-            (click)="setGroup(null)"
-          >
-            ×
-          </button>
-        </li>
-      }
-      @if (filterCount()) {
-        <li>
-          <button
-            type="button"
-            class="chips__clear"
-            (click)="store.updateView({ status: null, appetite: null })"
-          >
-            Clear filters
-          </button>
-        </li>
-      }
-    </ul>
-  }
+    <!-- Search is shown by its own input, so only menu choices get chips.
+         They sit in the toolbar row, so applying a filter does not push the table down. -->
+    @if (filterCount() || view().group) {
+      <ul class="chips" aria-label="Active filters">
+        @if (view().status; as status) {
+          <li class="chip">
+            Status: {{ status }}
+            <button
+              type="button"
+              class="chip__remove"
+              aria-label="Remove status filter"
+              (click)="store.updateView({ status: null })"
+            >
+              ×
+            </button>
+          </li>
+        }
+        @if (view().appetite; as appetite) {
+          <li class="chip">
+            Appetite: {{ appetite }}
+            <button
+              type="button"
+              class="chip__remove"
+              aria-label="Remove appetite filter"
+              (click)="store.updateView({ appetite: null })"
+            >
+              ×
+            </button>
+          </li>
+        }
+        @if (view().group; as group) {
+          <li class="chip">
+            Grouped by {{ groupLabels[group] }}
+            <button
+              type="button"
+              class="chip__remove"
+              aria-label="Remove grouping"
+              (click)="setGroup(null)"
+            >
+              ×
+            </button>
+          </li>
+        }
+        @if (filterCount()) {
+          <li>
+            <button
+              type="button"
+              class="chips__clear"
+              (click)="store.updateView({ status: null, appetite: null })"
+            >
+              Clear filters
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
 
   @if (page(); as page) {
     @if (page.items.length) {
@@ -217,7 +220,7 @@
       </div>
 
       <app-paginator
-        label="My accounts pages"
+        [label]="heading() + ' pages'"
         [page]="view().page"
         [pageSize]="view().pageSize"
         [total]="page.total"

@@ -1,0 +1,74 @@
+@use '@angular/material' as mat;
+
+/*
+ * Angular Material theme, used only by the policy form (form fields, select, date range
+ * picker). No prebuilt theme: Material's M3 system roles are mapped to the app's design
+ * tokens, so its components look like the rest of the app. Declared on `html`, because the
+ * select panel and the calendar open in the CDK overlay, outside the dialog.
+ */
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: mat.$azure-palette,
+      ),
+      typography: (
+        plain-family: 'Inter Variable',
+        brand-family: 'Inter Variable',
+      ),
+      // 40px fields, as in the rest of the app.
+      density: -2,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: var(--color-link),
+      on-primary: var(--color-on-status),
+      primary-container: var(--color-accent-soft),
+      on-primary-container: var(--color-text-strong),
+      secondary-container: var(--color-accent-soft),
+      on-secondary-container: var(--color-text-strong),
+      surface: var(--color-surface),
+      on-surface: var(--color-text),
+      on-surface-variant: var(--color-text-muted),
+      surface-container-lowest: var(--color-surface-sunken),
+      surface-container-low: var(--color-surface),
+      surface-container: var(--color-surface-2),
+      surface-container-high: var(--color-surface-2),
+      surface-container-highest: var(--color-surface-3),
+      // Field borders need 3:1 against the dialog (WCAG 1.4.11); --color-border is lighter.
+      outline: #64748b,
+      outline-variant: var(--color-border),
+      error: var(--color-danger-text),
+      on-error: var(--color-on-status),
+      corner-extra-small: var(--radius-sm),
+    )
+  );
+}
+
+/*
+ * A focused form field already shows a thick primary outline (WCAG 2.4.7), so the app's
+ * focus ring is not drawn again on the input or select inside it.
+ */
+.mat-mdc-form-field :is(input, textarea, .mat-mdc-select):focus-visible {
+  box-shadow: none;
+}
+
+/* Hints and errors: smaller text, aligned with the field's label instead of indented. */
+html {
+  @include mat.form-field-overrides(
+    (
+      subscript-text-size: 11px,
+      subscript-text-line-height: 16px,
+      subscript-text-tracking: normal,
+    )
+  );
+}
+
+.mat-mdc-form-field
+  .mat-mdc-form-field-subscript-wrapper
+  :is(.mat-mdc-form-field-hint-wrapper, .mat-mdc-form-field-error-wrapper) {
+  padding: 0 var(--space-1);
+}

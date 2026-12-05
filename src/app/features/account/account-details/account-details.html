@@ -1,0 +1,60 @@
+<h2 class="section-title" id="details-heading">Account Details</h2>
+
+<div class="details" role="region" aria-labelledby="details-heading">
+  <nav class="menu-nav" aria-label="Account details sections">
+    @for (group of groups; track group.id) {
+      <div class="group" [class.group--open]="expanded().has(group.id)">
+        <button
+          type="button"
+          class="group__toggle"
+          [attr.aria-expanded]="expanded().has(group.id)"
+          [attr.aria-controls]="'details-group-' + group.id"
+          (click)="toggle(group.id)"
+        >
+          <span>{{ group.title }}</span>
+          <span class="group__count">
+            {{ group.items.length }}<span class="visually-hidden"> sections</span>
+          </span>
+        </button>
+        <ul
+          class="group__items"
+          [id]="'details-group-' + group.id"
+          [hidden]="!expanded().has(group.id)"
+        >
+          @for (item of group.items; track item.id) {
+            <li>
+              <button
+                type="button"
+                class="group__item"
+                [attr.aria-current]="selected() === item.id ? 'true' : null"
+                (click)="selected.set(item.id)"
+              >
+                {{ item.label }}
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+
+  <div class="content" aria-live="polite">
+    @if (selected() === 'winnability') {
+      <app-winnability-panel
+        [state]="store.winnability()"
+        [score]="store.account().winnabilityScore"
+        [marketAverage]="store.marketAverage()"
+        [canEdit]="store.canEdit()"
+        (apply)="store.applyRecommendation($event)"
+        (retry)="store.reloadWinnability()"
+      />
+    } @else {
+      <h3 class="content__title">{{ selectedLabel() }}</h3>
+      <app-state-message
+        heading="Not available in this demo"
+        [message]="selectedLabel() + ' is outside the scope of this assignment.'"
+        [retryable]="false"
+      />
+    }
+  </div>
+</div>

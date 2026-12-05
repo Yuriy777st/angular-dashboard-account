@@ -12,7 +12,7 @@ import { Icon } from '../../../shared/ui/icon/icon';
   template: `
     <button
       type="button"
-      class="trigger"
+      class="icon-button"
       [cdkMenuTriggerFor]="menu"
       [attr.aria-label]="'Actions for ' + accountName()"
     >
@@ -29,25 +29,6 @@ import { Icon } from '../../../shared/ui/icon/icon';
         </button>
       </div>
     </ng-template>
-  `,
-  styles: `
-    .trigger {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--color-text);
-      cursor: pointer;
-
-      &:hover,
-      &[aria-expanded='true'] {
-        background: var(--color-surface-3);
-      }
-    }
   `,
 })
 export class AccountActions {

@@ -1,0 +1,23 @@
+/* Dialog, field grid, server error and spinner: global form dialog styles (_dialog.scss). */
+
+:host {
+  display: block;
+}
+
+/* Line choices carry their icon, in the list and in the closed select. */
+.line-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* An icon has no text baseline: aligned to the baseline, it would make the select's
+     line, and so the field, taller once a line is chosen. */
+  vertical-align: top;
+}
+
+.group-legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}

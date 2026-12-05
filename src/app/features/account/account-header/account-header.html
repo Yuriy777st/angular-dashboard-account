@@ -1,0 +1,66 @@
+<div class="identity">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a routerLink="/dashboard">Dashboard</a></li>
+      <li><a routerLink="/accounts">Accounts</a></li>
+      <li>
+        <span aria-current="page">{{ account().name }}</span>
+      </li>
+    </ol>
+  </nav>
+
+  <div class="identity__main">
+    <app-avatar class="identity__logo" [name]="account().name" [size]="96" />
+    <div class="identity__text">
+      <h1 class="identity__name">{{ account().name }}</h1>
+      <dl class="facts">
+        <!-- A new account has no address yet. -->
+        @if (account().address.street) {
+          <div class="fact fact--address">
+            <dt class="visually-hidden">Address</dt>
+            <dd>
+              <address>
+                {{ account().address.street }}<br />
+                {{ account().address.city }}, {{ account().address.state }}
+                {{ account().address.zip }}
+              </address>
+            </dd>
+          </div>
+        }
+        <div class="fact">
+          <dt>Existing account</dt>
+          <dd>{{ account().accountNumber }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Broker</dt>
+          <dd>{{ account().broker }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Underwriter</dt>
+          <dd>{{ account().underwriter }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+@if (account().needsAttention.length) {
+  <section class="attention" aria-labelledby="attention-heading">
+    <h2 id="attention-heading" class="attention__heading">
+      <app-icon name="alert" [size]="18" />
+      Needs Attention
+    </h2>
+    <ul class="attention__list">
+      @for (item of account().needsAttention; track item.id) {
+        <li class="attention__item">
+          <span class="attention__title">{{ item.title }}</span>
+          <span class="attention__note">{{ item.note }}</span>
+          <button type="button" class="link-button" (click)="action.emit(item.actionLabel)">
+            {{ item.actionLabel }}<span class="visually-hidden">: {{ item.title }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+}

@@ -5,4 +5,6 @@
 <main #main id="main" class="container" tabindex="-1">
   <router-outlet />
 </main>
+<!-- Dialogs that open over any page (see MODAL_OUTLET); they render into the CDK overlay. -->
+<router-outlet name="modal" />
 <app-toast-container />

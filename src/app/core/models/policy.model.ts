@@ -1,5 +1,28 @@
 export type PolicyStatus = 'Active' | 'Pending' | 'Expired' | 'Cancelled';
 
+export const POLICY_STATUSES: readonly PolicyStatus[] = [
+  'Active',
+  'Pending',
+  'Expired',
+  'Cancelled',
+];
+
+/** Lines of business a policy can be written for. */
+export const POLICY_LINES: readonly string[] = [
+  'Marine Cargo',
+  'General Liability',
+  'Workers Comp',
+  'Property',
+  'Umbrella',
+  'Commercial Auto',
+  'Cyber Liability',
+  'D&O Liability',
+  'Environmental Liability',
+  'Medical Malpractice',
+  'Product Liability',
+  'Professional Liability',
+];
+
 export interface Policy {
   id: number;
   accountId: number;

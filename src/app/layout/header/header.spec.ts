@@ -18,6 +18,7 @@ describe('Header', () => {
       providers: [
         provideRouter([
           { path: 'dashboard', component: Blank },
+          { path: 'accounts', component: Blank },
           { path: 'accounts/:id', component: Blank },
         ]),
         provideHttpClient(),
@@ -76,6 +77,22 @@ describe('Header', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(Router).url).toBe('/dashboard?sort=premium&search=maritime');
+  });
+
+  it('searches the Accounts list when it is open', async () => {
+    await RouterTestingHarness.create('/accounts?status=Active&page=2');
+    const fixture = TestBed.createComponent(Header);
+    const host = fixture.nativeElement as HTMLElement;
+    await fixture.whenStable();
+    http.expectOne('/api/me').flush(null);
+    http.expectOne((r) => r.url === '/api/workQueue').flush([]);
+
+    const input = host.querySelector<HTMLInputElement>('input[type="search"]') as HTMLInputElement;
+    input.value = 'freight';
+    host.querySelector('form')?.dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
+    await fixture.whenStable();
+
+    expect(TestBed.inject(Router).url).toBe('/accounts?status=Active&search=freight');
   });
 
   it('shows the search from the URL and clears it when the filter is removed', async () => {

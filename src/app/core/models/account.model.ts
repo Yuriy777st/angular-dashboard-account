@@ -60,6 +60,22 @@ export interface Account {
   performance: AccountPerformance;
 }
 
+/** The fields a user enters for a new account; the server fills the rest. */
+export type AccountDraft = Pick<
+  Account,
+  'name' | 'segment' | 'line' | 'broker' | 'underwriter' | 'renewalDate' | 'appetite'
+>;
+
+/** Choices for a new account, collected by the server from the existing accounts. */
+export interface AccountOptions {
+  segments: string[];
+  lines: string[];
+  brokers: string[];
+  underwriters: string[];
+}
+
+export const APPETITES: readonly Appetite[] = ['High', 'Medium', 'Cautious'];
+
 export type AccountSortField =
   | 'name'
   | 'line'

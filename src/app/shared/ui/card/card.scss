@@ -9,14 +9,20 @@
   background: var(--color-surface);
 }
 
+/* Aligned to the top: when the actions wrap to more rows, the heading stays level with
+   the first one. */
 .card__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4);
 }
 
 .card__heading {
+  display: flex;
+  align-items: center;
+  /* The height of one row of actions (toolbar buttons). */
+  min-height: 32px;
   font-size: var(--font-size-xl);
   font-weight: 500;
   color: var(--color-text-strong);

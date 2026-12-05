@@ -1,0 +1,129 @@
+/*
+ * Buttons and form fields shared by the reply form and the policy dialog.
+ * Errors use the danger text color and always come with a message, not color alone.
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 96px;
+  height: 36px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-accent-fill);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--color-accent-fill-hover);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    border-color: var(--color-surface-2);
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.button--ghost {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--color-surface-3);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__required {
+  color: var(--color-danger-text);
+}
+
+.field__control {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-danger-text);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+  }
+}
+
+.field__hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.field-error {
+  min-height: 1.4em;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-xs);
+
+  &:empty {
+    min-height: 0;
+  }
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Round icon-only button (row menus); the accessible name comes from aria-label. */
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--color-surface-3);
+  }
+}
+
+/*
+ * Number fields without the browser's up / down spinner: amounts are typed, not stepped.
+ * The keyboard arrows still change the value.
+ */
+input[type='number'] {
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+}

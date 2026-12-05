@@ -26,6 +26,13 @@ describe('roleGuard', () => {
               },
             ],
           },
+          { path: 'dashboard', component: Blank },
+          {
+            path: 'new-account',
+            outlet: 'modal',
+            component: Blank,
+            canActivate: [roleGuard('underwriter')],
+          },
         ]),
       ],
     });
@@ -51,5 +58,14 @@ describe('roleGuard', () => {
         .toasts()
         .map((t) => t.kind),
     ).toEqual(['error']);
+  });
+
+  it('keeps a viewer on the page under a guarded secondary outlet route', async () => {
+    TestBed.inject(Session).setRole('viewer');
+
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/dashboard(modal:new-account)?status=Active');
+
+    expect(TestBed.inject(Router).url).toBe('/dashboard?status=Active');
   });
 });

@@ -1,4 +1,6 @@
 import { Route, Routes } from '@angular/router';
+import { roleGuard } from './core/auth/role-guard';
+import { MODAL_OUTLET, NEW_ACCOUNT_DIALOG } from './core/routing/modal-outlet';
 
 const comingSoon = (path: string, heading: string): Route => ({
   path,
@@ -24,5 +26,16 @@ export const routes: Routes = [
   comingSoon('organizations', 'Organizations'),
   comingSoon('goals-rules', 'Goals & Rules'),
   comingSoon('admin', 'Admin'),
+  // Add account dialog over whichever page opened it: `/dashboard(modal:new-account)`.
+  {
+    path: NEW_ACCOUNT_DIALOG,
+    outlet: MODAL_OUTLET,
+    title: 'New account',
+    canActivate: [roleGuard('underwriter')],
+    loadComponent: () =>
+      import('./features/account/account-form-dialog/account-form-dialog').then(
+        (m) => m.AccountFormDialog,
+      ),
+  },
   { path: '**', redirectTo: 'dashboard' },
 ];

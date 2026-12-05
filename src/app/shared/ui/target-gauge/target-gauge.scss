@@ -48,8 +48,10 @@
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  /* The value sits on bright zones: a faint shadow keeps it legible. */
-  text-shadow: 0 0 2px rgb(12 15 23 / 55%);
+  /* The value can sit on any zone (green, yellow, red): a dark pill keeps 4.5:1 on all. */
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: rgb(12 15 23 / 78%);
 }
 
 .gauge__target,

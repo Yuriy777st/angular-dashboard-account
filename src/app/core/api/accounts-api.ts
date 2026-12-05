@@ -1,10 +1,11 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResourceRequest } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { map, Observable } from 'rxjs';
-import { Account, AccountQuery } from '../models/account.model';
-import { Message } from '../models/message.model';
+import { map, Observable, shareReplay } from 'rxjs';
+import { Account, AccountDraft, AccountOptions, AccountQuery } from '../models/account.model';
+import { Message, MessageReply } from '../models/message.model';
 import { Page } from '../models/page.model';
-import { Winnability } from '../models/winnability.model';
+import { Recommendation, Winnability } from '../models/winnability.model';
+import { skipErrorToast } from '../http/http-context';
 import { API_BASE_URL } from './api-base-url';
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -38,6 +39,35 @@ export class AccountsApi {
     );
   }
 
+  /** All accounts of a segment, for client-side market comparisons. */
+  bySegment(segment: string): Observable<Account[]> {
+    return this.http.get<Account[]>(this.baseUrl, {
+      params: new HttpParams().set('segment', segment),
+    });
+  }
+
+  /** Choices for a new account (segments, lines, brokers, underwriters), cached. */
+  readonly options$: Observable<AccountOptions> = this.http
+    .get<AccountOptions>(`${this.apiUrl}/account-options`)
+    .pipe(shareReplay({ bufferSize: 1, refCount: false }));
+
+  /**
+   * Request that checks a new account name is free (`{ unique: boolean }`), for a Signal
+   * Forms `validateHttp` rule. A failed check is not reported globally: saving checks again.
+   */
+  uniqueNameRequest(name: string): HttpResourceRequest {
+    return {
+      url: `${this.baseUrl}/check-unique`,
+      params: { name },
+      context: skipErrorToast(),
+    };
+  }
+
+  /** Creates an account. The caller shows the outcome, so no global error toast. */
+  create(draft: AccountDraft): Observable<Account> {
+    return this.http.post<Account>(this.baseUrl, draft, { context: skipErrorToast() });
+  }
+
   get(id: number): Observable<Account> {
     return this.http.get<Account>(`${this.baseUrl}/${id}`);
   }
@@ -49,5 +79,29 @@ export class AccountsApi {
 
   winnability(accountId: number): Observable<Winnability> {
     return this.http.get<Winnability>(`${this.apiUrl}/winnability/${accountId}`);
+  }
+
+  /**
+   * Saves the recommendations of an account (e.g. one marked as applied). The caller
+   * updates the screen optimistically and reports a failure itself, so no global toast.
+   */
+  updateRecommendations(
+    accountId: number,
+    recommendations: Recommendation[],
+  ): Observable<Winnability> {
+    return this.http.patch<Winnability>(
+      `${this.apiUrl}/winnability/${accountId}`,
+      { recommendations },
+      { context: skipErrorToast() },
+    );
+  }
+
+  /** Adds a reply to a message and marks the message as responded. */
+  reply(message: Message, reply: MessageReply): Observable<Message> {
+    return this.http.patch<Message>(
+      `${this.apiUrl}/messages/${message.id}`,
+      { replies: [...message.replies, reply], tag: 'Responded' },
+      { context: skipErrorToast() },
+    );
   }
 }
