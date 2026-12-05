@@ -1,6 +1,7 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  /* Mockup: about 40px between sections. */
+  gap: calc(var(--space-8) + var(--space-2));
   padding-block: var(--space-4) var(--space-8);
 }

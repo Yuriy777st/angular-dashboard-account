@@ -73,7 +73,8 @@ const SEVERITY: Record<NewsSeverity, { tone: Tone; label: string }> = {
     .news__item {
       display: flex;
       gap: var(--space-3);
-      padding: var(--space-3) 0;
+      /* Mockup: items 58px apart. */
+      padding: var(--space-2) 0;
       border-bottom: 1px solid var(--color-border);
       line-height: 1.35;
     }

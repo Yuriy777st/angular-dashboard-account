@@ -13,6 +13,7 @@ export type IconName =
   | 'arrow-right'
   | 'check'
   | 'more-vertical'
+  | 'more-circle'
   | 'construction'
   | 'alert'
   | 'inbox'

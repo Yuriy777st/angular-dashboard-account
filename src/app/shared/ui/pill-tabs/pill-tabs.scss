@@ -9,7 +9,8 @@
 }
 
 .tab {
-  min-height: 40px;
+  /* Mockup: 32px pills (still above the 24px minimum target size). */
+  min-height: 32px;
   padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-pill);

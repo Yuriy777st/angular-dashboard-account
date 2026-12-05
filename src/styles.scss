@@ -157,9 +157,10 @@ input[type='search']::-webkit-search-cancel-button {
 }
 
 /* Heading of a page section that sits above its cards (Account screen). */
+/* Account page section headings; the mockup sets them at 32px. */
 .section-title {
-  margin-bottom: var(--space-4);
-  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-5);
+  font-size: calc(var(--font-size-xl) + var(--space-2));
   font-weight: 500;
   color: var(--color-text-strong);
 }

@@ -20,6 +20,11 @@
 .data-table {
   min-width: 1400px;
   font-size: var(--font-size-sm);
+
+  /* The Account mockup's policy rows are 67px tall (the Dashboard's tables use 60px). */
+  td {
+    height: 67px;
+  }
 }
 
 .col-line {
