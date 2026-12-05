@@ -35,10 +35,11 @@ export class WinnabilityPanel {
     const data = this.data();
     if (!data) return [];
     const average = this.marketAverage();
+    const competitor = data.position.topCompetitor;
     return [
       { label: 'Your score', value: this.score(), emphasis: true },
       ...(average === null ? [] : [{ label: 'Market Avg', value: average }]),
-      { label: 'Top competitor', value: data.position.topCompetitor },
+      ...(competitor === null ? [] : [{ label: 'Top competitor', value: competitor }]),
     ];
   });
 

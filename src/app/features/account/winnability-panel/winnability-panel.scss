@@ -198,3 +198,8 @@
   color: var(--color-success);
   font-weight: 500;
 }
+
+.factor-list__empty {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

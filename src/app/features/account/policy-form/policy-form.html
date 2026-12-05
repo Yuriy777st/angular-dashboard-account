@@ -14,7 +14,7 @@
 
   <p class="dialog__note">Fields marked with * are required.</p>
 
-  <fieldset class="grid" [disabled]="saving()" [inert]="saving()">
+  <fieldset class="form-grid" [disabled]="saving()" [inert]="saving()">
     <legend class="visually-hidden">Policy</legend>
 
     <mat-form-field appearance="outline">
@@ -66,7 +66,7 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="grid__wide">
+    <mat-form-field appearance="outline" class="form-grid__wide">
       <mat-label>Policy term</mat-label>
       <mat-date-range-input [rangePicker]="termPicker">
         <input
@@ -93,7 +93,7 @@
     </mat-form-field>
   </fieldset>
 
-  <fieldset class="grid" [disabled]="saving()" [inert]="saving()">
+  <fieldset class="form-grid" [disabled]="saving()" [inert]="saving()">
     <legend class="group-legend">Premiums</legend>
     @for (name of moneyFields; track name) {
       <!-- The label stays up, so it does not collide with the "$" prefix. -->

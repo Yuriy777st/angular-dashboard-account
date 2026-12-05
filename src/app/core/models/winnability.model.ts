@@ -16,7 +16,8 @@ export interface WinnabilityFactor {
  * accounts of the same segment (see `marketAverage`).
  */
 export interface MarketPosition {
-  topCompetitor: number;
+  /** `null` while no competitor is known (a new account). */
+  topCompetitor: number | null;
 }
 
 export interface Recommendation {

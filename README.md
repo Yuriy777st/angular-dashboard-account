@@ -54,6 +54,31 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Next steps
+
+### Edit an account
+
+Accounts can be created (`/accounts/new`), but not edited yet. The mockups have no edit
+control for an account, and the policy form already covers an edit mode, so this was left
+out. The plan:
+
+- **Route:** `/accounts/:id/edit`, a dialog over the account page, behind
+  `roleGuard('underwriter')`; opened from an "Edit account" item in the accounts table row
+  menu.
+- **Form:** the same Signal Forms `AccountForm`, with the model starting from the account
+  instead of an empty one. The name check passes the account's own id
+  (`/accounts/check-unique?name=…&excludeId=…`), so its current name is not reported as
+  taken.
+- **State:** the account page reads the account from the route resolver, which does not
+  change afterwards. `AccountStore` would hold it as a writable `linkedSignal` of the
+  resolved data and set the server's copy after a save. The header, metrics and page title
+  then update. A changed segment reloads the segment accounts for the market average.
+- **Saving:** pessimistic, as when creating (a single record, no list to keep in step), with
+  the server's 409 shown on the name field.
+- **Server:** `PATCH /accounts/:id` with the same validation as `POST /accounts`, and
+  `excludeId` in the name check.
+- **Unsaved changes:** ask before closing the dialog while the form is dirty.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

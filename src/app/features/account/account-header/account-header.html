@@ -14,16 +14,19 @@
     <div class="identity__text">
       <h1 class="identity__name">{{ account().name }}</h1>
       <dl class="facts">
-        <div class="fact fact--address">
-          <dt class="visually-hidden">Address</dt>
-          <dd>
-            <address>
-              {{ account().address.street }}<br />
-              {{ account().address.city }}, {{ account().address.state }}
-              {{ account().address.zip }}
-            </address>
-          </dd>
-        </div>
+        <!-- A new account has no address yet. -->
+        @if (account().address.street) {
+          <div class="fact fact--address">
+            <dt class="visually-hidden">Address</dt>
+            <dd>
+              <address>
+                {{ account().address.street }}<br />
+                {{ account().address.city }}, {{ account().address.state }}
+                {{ account().address.zip }}
+              </address>
+            </dd>
+          </div>
+        }
         <div class="fact">
           <dt>Existing account</dt>
           <dd>{{ account().accountNumber }}</dd>

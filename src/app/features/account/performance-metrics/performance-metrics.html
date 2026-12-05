@@ -39,8 +39,12 @@
       <p class="metric__value">—<span class="metric__context">no renewals yet</span></p>
     }
     <p class="metric__sub">
-      {{ account().performance.premiumActual | compactCurrency }} vs
-      {{ account().performance.premiumTarget | compactCurrency }} Target
+      @if (account().performance.premiumTarget > 0) {
+        {{ account().performance.premiumActual | compactCurrency }} vs
+        {{ account().performance.premiumTarget | compactCurrency }} Target
+      } @else {
+        No premium target set.
+      }
     </p>
     <button type="button" class="metric__link" (click)="action.emit('Premium trend')">
       View trend <span aria-hidden="true">→</span>

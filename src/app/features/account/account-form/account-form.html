@@ -1,0 +1,131 @@
+<form class="dialog" novalidate (submit)="$event.preventDefault(); save()">
+  <header class="dialog__header">
+    <h2 class="dialog__title" [id]="titleId">New account</h2>
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="Close"
+      [disabled]="saving()"
+      (click)="cancel()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  </header>
+
+  <p class="dialog__note">
+    Fields marked with * are required. Premiums, stage and compliance start empty and fill in as the
+    account is worked on.
+  </p>
+
+  @if (options().status === 'error') {
+    <p class="server-error" role="alert">
+      The choices for a new account could not be loaded. Close the dialog and try again.
+    </p>
+  }
+
+  <!-- inert while saving: Material selects ignore a disabled fieldset. -->
+  <fieldset class="form-grid" [inert]="saving()">
+    <legend class="visually-hidden">Account</legend>
+
+    <mat-form-field appearance="outline" class="form-grid__wide">
+      <mat-label>Account name</mat-label>
+      <input matInput id="account-name" autocomplete="off" [formField]="accountForm.name" />
+      <mat-hint aria-live="polite">
+        @if (checkingName()) {
+          Checking that the name is free…
+        } @else {
+          Unique across accounts.
+        }
+      </mat-hint>
+      <mat-error>{{ errorText(accountForm.name) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Renewal date</mat-label>
+      <input
+        matInput
+        id="account-renewal"
+        placeholder="M/D/YYYY"
+        [matDatepicker]="renewalPicker"
+        [formField]="accountForm.renewalDate"
+      />
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="renewalPicker"
+        aria-label="Choose the renewal date"
+      />
+      <mat-datepicker #renewalPicker />
+      <mat-error>{{ errorText(accountForm.renewalDate) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Segment</mat-label>
+      <mat-select id="account-segment" [formField]="accountForm.segment">
+        @for (segment of choices().segments; track segment) {
+          <mat-option [value]="segment">{{ segment }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ errorText(accountForm.segment) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Line of business</mat-label>
+      <mat-select id="account-line" [formField]="accountForm.line">
+        @for (line of choices().lines; track line) {
+          <mat-option [value]="line">{{ line }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ errorText(accountForm.line) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Appetite</mat-label>
+      <mat-select id="account-appetite" [formField]="accountForm.appetite">
+        @for (appetite of appetites; track appetite) {
+          <mat-option [value]="appetite">{{ appetite }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ errorText(accountForm.appetite) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Broker</mat-label>
+      <mat-select id="account-broker" [formField]="accountForm.broker">
+        @for (broker of choices().brokers; track broker) {
+          <mat-option [value]="broker">{{ broker }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ errorText(accountForm.broker) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Underwriter</mat-label>
+      <mat-select id="account-underwriter" [formField]="accountForm.underwriter">
+        @for (underwriter of choices().underwriters; track underwriter) {
+          <mat-option [value]="underwriter">{{ underwriter }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ errorText(accountForm.underwriter) }}</mat-error>
+    </mat-form-field>
+  </fieldset>
+
+  <p class="server-error" role="alert">
+    @if (serverError(); as message) {
+      {{ message }}
+    }
+  </p>
+
+  <footer class="dialog__actions">
+    <button type="button" class="button button--ghost" [disabled]="saving()" (click)="cancel()">
+      Cancel
+    </button>
+    <button type="submit" class="button" [attr.aria-busy]="saving()" [disabled]="saving()">
+      @if (saving()) {
+        <span class="spinner" aria-hidden="true"></span>
+        Creating…
+      } @else {
+        Create account
+      }
+    </button>
+  </footer>
+</form>

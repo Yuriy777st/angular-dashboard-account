@@ -54,6 +54,8 @@
               <span class="factor__impact">+{{ factor.impact }}%</span>
             </span>
           </li>
+        } @empty {
+          <li class="factor-list__empty">No factors identified yet.</li>
         }
       </ol>
     </section>
@@ -76,6 +78,8 @@
               <span class="factor__impact">{{ factor.impact }}%</span>
             </span>
           </li>
+        } @empty {
+          <li class="factor-list__empty">No factors identified yet.</li>
         }
       </ol>
     </section>

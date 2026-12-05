@@ -3,6 +3,7 @@
 @use 'styles/tables';
 @use 'styles/toolbar';
 @use 'styles/forms';
+@use 'styles/dialog';
 @use 'styles/material';
 
 @include cdk.overlay();

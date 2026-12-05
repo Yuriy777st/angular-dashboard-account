@@ -1,7 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResourceRequest } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { map, Observable } from 'rxjs';
-import { Account, AccountQuery } from '../models/account.model';
+import { map, Observable, shareReplay } from 'rxjs';
+import { Account, AccountDraft, AccountOptions, AccountQuery } from '../models/account.model';
 import { Message, MessageReply } from '../models/message.model';
 import { Page } from '../models/page.model';
 import { Recommendation, Winnability } from '../models/winnability.model';
@@ -44,6 +44,28 @@ export class AccountsApi {
     return this.http.get<Account[]>(this.baseUrl, {
       params: new HttpParams().set('segment', segment),
     });
+  }
+
+  /** Choices for a new account (segments, lines, brokers, underwriters), cached. */
+  readonly options$: Observable<AccountOptions> = this.http
+    .get<AccountOptions>(`${this.apiUrl}/account-options`)
+    .pipe(shareReplay({ bufferSize: 1, refCount: false }));
+
+  /**
+   * Request that checks a new account name is free (`{ unique: boolean }`), for a Signal
+   * Forms `validateHttp` rule. A failed check is not reported globally: saving checks again.
+   */
+  uniqueNameRequest(name: string): HttpResourceRequest {
+    return {
+      url: `${this.baseUrl}/check-unique`,
+      params: { name },
+      context: skipErrorToast(),
+    };
+  }
+
+  /** Creates an account. The caller shows the outcome, so no global error toast. */
+  create(draft: AccountDraft): Observable<Account> {
+    return this.http.post<Account>(this.baseUrl, draft, { context: skipErrorToast() });
   }
 
   get(id: number): Observable<Account> {

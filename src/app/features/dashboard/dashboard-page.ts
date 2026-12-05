@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { Session } from '../../core/auth/session';
 import { Toaster } from '../../core/notifications/toaster';
 import { AccountsTable } from '../../shared/accounts-table/accounts-table/accounts-table';
@@ -24,6 +25,12 @@ export class DashboardPage {
   protected readonly store = inject(DashboardStore);
   protected readonly canEdit = inject(Session).canEdit;
   private readonly toaster = inject(Toaster);
+  private readonly router = inject(Router);
+
+  /** The add account dialog lives on the accounts list; cancelling it comes back here. */
+  protected createAccount(): void {
+    void this.router.navigateByUrl('/accounts/new');
+  }
 
   protected notAvailable(feature: string): void {
     this.toaster.info(`${feature} is not available in this demo.`);
