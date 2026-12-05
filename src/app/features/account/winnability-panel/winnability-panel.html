@@ -1,0 +1,118 @@
+<h3 class="title">Winnability</h3>
+
+@switch (state().status) {
+  @case ('loading') {
+    <div class="summary" aria-busy="true">
+      <app-skeleton height="120px" />
+      <app-skeleton height="120px" />
+      <app-skeleton height="120px" />
+    </div>
+  }
+  @case ('error') {
+    <app-state-message
+      kind="error"
+      heading="Winnability could not be loaded"
+      (retry)="retry.emit()"
+    />
+  }
+}
+
+@if (data(); as data) {
+  <div class="summary">
+    <section class="tile" aria-labelledby="overall-heading">
+      <h4 class="tile__title" id="overall-heading">Overall Score</h4>
+      <p class="overall">
+        <span class="overall__value">{{ score() }}%</span>
+        <app-dots-rating [score]="score()" outlined />
+      </p>
+    </section>
+
+    <section class="tile" aria-labelledby="trend-heading">
+      <h4 class="tile__title" id="trend-heading">Historical trend</h4>
+      <app-sparkline [points]="data.history" label="Winnability history" unit="%" />
+    </section>
+
+    <section class="tile" aria-labelledby="position-heading">
+      <h4 class="tile__title" id="position-heading">Position</h4>
+      <app-bar-list [items]="position()" />
+    </section>
+  </div>
+
+  <div class="factors">
+    <section class="factor-card" aria-labelledby="increasing-heading">
+      <h4 class="factor-card__title" id="increasing-heading">
+        <app-icon class="up" name="circle-arrow-up" [size]="22" />
+        Increasing Winnability
+      </h4>
+      <ol class="factor-list">
+        @for (factor of data.increasing; track factor.id) {
+          <li class="factor">
+            <span class="factor__rank" aria-hidden="true">{{ $index + 1 }}</span>
+            <span class="factor__label">{{ factor.label }}</span>
+            <span class="factor__bar">
+              <span class="factor__fill factor__fill--up" [style.width.%]="scale()(factor)"></span>
+              <span class="factor__impact">+{{ factor.impact }}%</span>
+            </span>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section class="factor-card" aria-labelledby="decreasing-heading">
+      <h4 class="factor-card__title" id="decreasing-heading">
+        <app-icon class="down" name="circle-arrow-down" [size]="22" />
+        Decreasing Winnability
+      </h4>
+      <ol class="factor-list">
+        @for (factor of data.decreasing; track factor.id) {
+          <li class="factor">
+            <span class="factor__rank" aria-hidden="true">{{ $index + 1 }}</span>
+            <span class="factor__label">{{ factor.label }}</span>
+            <span class="factor__bar">
+              <span
+                class="factor__fill factor__fill--down"
+                [style.width.%]="scale()(factor)"
+              ></span>
+              <span class="factor__impact">{{ factor.impact }}%</span>
+            </span>
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
+
+  @if (data.recommendations.length) {
+    <section class="recommendations" aria-labelledby="ai-heading">
+      <h4 class="recommendations__title" id="ai-heading">AI-Powered Recommendations</h4>
+      <ul class="recommendation-list">
+        @for (item of data.recommendations; track item.id) {
+          <li class="recommendation">
+            <div>
+              <p class="recommendation__title">{{ item.title }}</p>
+              <p class="recommendation__text">{{ item.description }}</p>
+            </div>
+            @if (item.applied) {
+              <span class="applied">
+                <app-icon name="check" [size]="18" />
+                Applied
+              </span>
+            } @else {
+              <button
+                type="button"
+                class="apply"
+                [attr.aria-disabled]="!canEdit() || null"
+                [attr.aria-describedby]="canEdit() ? null : 'apply-hint'"
+                (click)="canEdit() && apply.emit(item)"
+              >
+                Apply<span class="visually-hidden">: {{ item.title }}</span>
+              </button>
+            }
+          </li>
+        }
+      </ul>
+      @if (!canEdit()) {
+        <p id="apply-hint" class="hint">Read-only role: recommendations cannot be applied.</p>
+      }
+    </section>
+  }
+}

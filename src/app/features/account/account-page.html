@@ -1,0 +1,21 @@
+<app-account-header [account]="account()" (action)="notAvailable($event)" />
+
+<app-performance-metrics
+  [account]="account()"
+  [premiumGrowth]="store.premiumGrowth()"
+  [exposure]="store.exposure()"
+  [loading]="store.policies().status === 'loading'"
+  (action)="notAvailable($event)"
+/>
+
+<app-policies-strip [state]="store.policies()" (retry)="store.reloadPolicies()" />
+
+<app-account-status [account]="account()" (action)="notAvailable($event)" />
+
+<app-account-details (action)="notAvailable($event)" />
+
+<app-communication />
+
+<app-policies-table />
+
+<router-outlet />

@@ -606,7 +606,7 @@
       "appetite": "Cautious",
       "status": "Under review",
       "triage": 123,
-      "winnabilityScore": 67,
+      "winnabilityScore": 54,
       "accountNumber": "52502",
       "underwriter": "Arthur Reed",
       "address": {
@@ -3296,7 +3296,6 @@
         }
       ],
       "position": {
-        "marketAvg": 71,
         "topCompetitor": 91
       },
       "increasing": [
@@ -3384,7 +3383,6 @@
         }
       ],
       "position": {
-        "marketAvg": 63,
         "topCompetitor": 94
       },
       "increasing": [
@@ -3472,7 +3470,6 @@
         }
       ],
       "position": {
-        "marketAvg": 68,
         "topCompetitor": 88
       },
       "increasing": [
@@ -3560,7 +3557,6 @@
         }
       ],
       "position": {
-        "marketAvg": 56,
         "topCompetitor": 85
       },
       "increasing": [
@@ -3648,7 +3644,6 @@
         }
       ],
       "position": {
-        "marketAvg": 65,
         "topCompetitor": 88
       },
       "increasing": [
@@ -3736,7 +3731,6 @@
         }
       ],
       "position": {
-        "marketAvg": 63,
         "topCompetitor": 87
       },
       "increasing": [
@@ -3824,7 +3818,6 @@
         }
       ],
       "position": {
-        "marketAvg": 60,
         "topCompetitor": 83
       },
       "increasing": [
@@ -3912,7 +3905,6 @@
         }
       ],
       "position": {
-        "marketAvg": 63,
         "topCompetitor": 93
       },
       "increasing": [
@@ -4000,7 +3992,6 @@
         }
       ],
       "position": {
-        "marketAvg": 72,
         "topCompetitor": 76
       },
       "increasing": [
@@ -4088,7 +4079,6 @@
         }
       ],
       "position": {
-        "marketAvg": 57,
         "topCompetitor": 90
       },
       "increasing": [
@@ -4168,15 +4158,14 @@
         },
         {
           "label": "Apr",
-          "value": 67
+          "value": 57
         },
         {
           "label": "Now",
-          "value": 67
+          "value": 54
         }
       ],
       "position": {
-        "marketAvg": 69,
         "topCompetitor": 92
       },
       "increasing": [
@@ -4264,7 +4253,6 @@
         }
       ],
       "position": {
-        "marketAvg": 64,
         "topCompetitor": 88
       },
       "increasing": [
@@ -4352,7 +4340,6 @@
         }
       ],
       "position": {
-        "marketAvg": 70,
         "topCompetitor": 81
       },
       "increasing": [
@@ -4440,7 +4427,6 @@
         }
       ],
       "position": {
-        "marketAvg": 56,
         "topCompetitor": 94
       },
       "increasing": [
@@ -4528,7 +4514,6 @@
         }
       ],
       "position": {
-        "marketAvg": 69,
         "topCompetitor": 86
       },
       "increasing": [
@@ -4616,7 +4601,6 @@
         }
       ],
       "position": {
-        "marketAvg": 68,
         "topCompetitor": 76
       },
       "increasing": [
@@ -4704,7 +4688,6 @@
         }
       ],
       "position": {
-        "marketAvg": 63,
         "topCompetitor": 85
       },
       "increasing": [
@@ -4792,7 +4775,6 @@
         }
       ],
       "position": {
-        "marketAvg": 69,
         "topCompetitor": 78
       },
       "increasing": [
@@ -4880,7 +4862,6 @@
         }
       ],
       "position": {
-        "marketAvg": 64,
         "topCompetitor": 75
       },
       "increasing": [
@@ -4968,7 +4949,6 @@
         }
       ],
       "position": {
-        "marketAvg": 58,
         "topCompetitor": 81
       },
       "increasing": [
@@ -5056,7 +5036,6 @@
         }
       ],
       "position": {
-        "marketAvg": 68,
         "topCompetitor": 71
       },
       "increasing": [
@@ -5144,7 +5123,6 @@
         }
       ],
       "position": {
-        "marketAvg": 57,
         "topCompetitor": 90
       },
       "increasing": [
@@ -5232,7 +5210,6 @@
         }
       ],
       "position": {
-        "marketAvg": 63,
         "topCompetitor": 94
       },
       "increasing": [
@@ -5320,7 +5297,6 @@
         }
       ],
       "position": {
-        "marketAvg": 56,
         "topCompetitor": 76
       },
       "increasing": [

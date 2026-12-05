@@ -1,6 +1,9 @@
 @use '@fontsource-variable/inter';
 @use '@angular/cdk' as cdk;
 @use 'styles/tables';
+@use 'styles/toolbar';
+@use 'styles/forms';
+@use 'styles/material';
 
 @include cdk.overlay();
 
@@ -150,6 +153,33 @@ input[type='search']::-webkit-search-cancel-button {
   max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
   margin-inline: auto;
   padding-inline: var(--layout-gutter);
+}
+
+/* Heading of a page section that sits above its cards (Account screen). */
+.section-title {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+  color: var(--color-text-strong);
+}
+
+/* A text-styled button for secondary actions ("See history →"). */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Modal dialogs (CDK dialog): dim the page behind. */
+.dialog-backdrop {
+  background: rgb(5 8 15 / 70%);
 }
 
 /* Dropdown menus (CDK menu). They render in the overlay, outside component styles. */

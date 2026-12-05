@@ -1,0 +1,99 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.table-scroller {
+  max-height: none;
+}
+
+.data-table {
+  min-width: 1400px;
+  font-size: var(--font-size-sm);
+}
+
+.col-line {
+  width: 200px;
+}
+
+.col-date {
+  width: 110px;
+}
+
+.col-status {
+  width: 120px;
+}
+
+.col-rate {
+  width: 110px;
+}
+
+.col-loss {
+  width: 110px;
+}
+
+/* Row headers: plain cell text, not the column-header style. */
+tbody th.line {
+  position: static;
+  background: none;
+  color: var(--color-text);
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.line__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.center {
+  text-align: center;
+}
+
+.strong {
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.alert {
+  color: var(--color-danger-text);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* Saved optimistically, not confirmed by the server yet. */
+.row--pending {
+  font-style: italic;
+}
+
+.group-row th {
+  padding-block: var(--space-2);
+  background: var(--color-surface-2);
+  text-align: left;
+}
+
+tfoot td {
+  border-top: 1px solid var(--color-border);
+  font-weight: 500;
+}
+
+.total-label {
+  text-align: right;
+}

@@ -10,9 +10,12 @@ export interface WinnabilityFactor {
   impact: number;
 }
 
-/** Winnability of the account compared with the market, %. The account's own score is `Account.winnabilityScore`. */
+/**
+ * Best competitor's winnability for the account, %. The account's own score is
+ * `Account.winnabilityScore`; the market average is computed on the client from the
+ * accounts of the same segment (see `marketAverage`).
+ */
 export interface MarketPosition {
-  marketAvg: number;
   topCompetitor: number;
 }
 

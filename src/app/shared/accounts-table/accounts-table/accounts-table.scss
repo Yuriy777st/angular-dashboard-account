@@ -1,0 +1,130 @@
+:host {
+  display: block;
+}
+
+/*
+ * Chips follow the buttons in the same row. When the row is too narrow for them they wrap
+ * to a second row, so the header grows only while filters are applied.
+ */
+.toolbar {
+  align-content: flex-start;
+  margin-left: var(--space-6);
+}
+
+.chips {
+  margin-left: var(--space-2);
+}
+
+app-card {
+  gap: var(--space-5);
+}
+
+.chips__clear,
+.link-button {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button {
+  align-self: center;
+}
+
+/* Thin bar above the table while the next page loads; the old rows stay readable. */
+.progress {
+  height: 3px;
+  margin-bottom: calc(-1 * var(--space-5) + 3px);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+
+  &--active {
+    background: linear-gradient(90deg, transparent, var(--color-link), transparent) 0 0 / 40% 100%
+      no-repeat var(--color-track);
+    animation: progress 1s linear infinite;
+  }
+}
+
+@keyframes progress {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+.data-table {
+  th[aria-sort] {
+    color: var(--color-text);
+  }
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text-strong);
+  }
+}
+
+.sort__arrow {
+  display: inline-block;
+  width: 1ch;
+}
+
+.premium {
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+.group-row th {
+  position: static;
+  padding-block: var(--space-2);
+  background: var(--color-surface-3);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.group-row__meta {
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Twelve columns must fit 1656px without wrapping (mockup): smaller pills and labels. */
+.data-table {
+  /* Sum of the column widths: narrower screens scroll the table sideways. */
+  min-width: 1530px;
+  font-size: 15px;
+
+  th,
+  td {
+    padding-inline: 10px;
+  }
+
+  app-dots-rating,
+  app-status-dot {
+    font-size: var(--font-size-sm);
+  }
+}

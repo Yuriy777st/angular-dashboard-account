@@ -27,7 +27,7 @@ import {
   hasFilters,
   PAGE_SIZES,
 } from '../accounts-view';
-import { DashboardStore } from '../dashboard-store';
+import { AccountsTableStore } from '../accounts-table-store';
 
 interface Column {
   field: AccountSortField;
@@ -59,11 +59,12 @@ const STATUS_TONE: Record<AccountStatus, Tone> = {
 };
 
 /**
- * My accounts: search, filter, sort, group and paginate the accounts. All of that lives in
- * the URL through `DashboardStore`, so it survives a reload; the rows come from the API.
+ * Accounts table ("My accounts" on the Dashboard, the Accounts list): search, filter, sort,
+ * group and paginate the accounts. All of that lives in the URL through its own
+ * `AccountsTableStore`, so it survives a reload; the rows come from the API.
  */
 @Component({
-  selector: 'app-my-accounts',
+  selector: 'app-accounts-table',
   imports: [
     Card,
     Badge,
@@ -86,15 +87,18 @@ const STATUS_TONE: Record<AccountStatus, Tone> = {
     CdkMenuGroup,
     CdkMenuItemRadio,
   ],
-  templateUrl: './my-accounts.html',
-  styleUrl: './my-accounts.scss',
+  templateUrl: './accounts-table.html',
+  styleUrl: './accounts-table.scss',
+  providers: [AccountsTableStore],
 })
-export class MyAccounts {
+export class AccountsTable {
+  /** Card heading, e.g. "My accounts" on the Dashboard. */
+  readonly heading = input('My accounts');
   readonly canEdit = input(true);
   /** "+ New" was pressed (creating accounts is out of scope for the demo). */
   readonly create = output();
 
-  protected readonly store = inject(DashboardStore);
+  protected readonly store = inject(AccountsTableStore);
   protected readonly view = this.store.view;
   protected readonly state = this.store.accounts;
   protected readonly page = this.store.accountsPage;
@@ -135,7 +139,7 @@ export class MyAccounts {
     return column ? `${column.label}, ${view.order === 'asc' ? 'ascending' : 'descending'}` : '';
   });
   protected readonly caption = computed(() =>
-    this.sortLabel() ? `My accounts, sorted by ${this.sortLabel()}` : 'My accounts',
+    this.sortLabel() ? `${this.heading()}, sorted by ${this.sortLabel()}` : this.heading(),
   );
   protected readonly loading = computed(() => this.state().status === 'loading');
 

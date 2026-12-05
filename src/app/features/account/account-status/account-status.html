@@ -1,0 +1,24 @@
+<section class="block" aria-labelledby="status-heading">
+  <h2 class="section-title" id="status-heading">Account Status</h2>
+  <div class="panel">
+    <app-stepper [steps]="stages" [completed]="completed()" label="Account lifecycle" />
+  </div>
+</section>
+
+<section class="block" aria-labelledby="compliance-heading">
+  <div class="block__header">
+    <h2 class="section-title" id="compliance-heading">Compliance &amp; Documentation</h2>
+    <button type="button" class="link-button" (click)="action.emit('Compliance history')">
+      See history <span aria-hidden="true">→</span>
+    </button>
+  </div>
+  <ul class="panel checklist">
+    @for (item of account().compliance; track item.id) {
+      <li class="check" [class.check--done]="item.done">
+        <app-icon [name]="item.done ? 'circle-check' : 'alert'" [size]="18" />
+        {{ item.label }}
+        <span class="visually-hidden">{{ item.done ? ', done' : ', outstanding' }}</span>
+      </li>
+    }
+  </ul>
+</section>

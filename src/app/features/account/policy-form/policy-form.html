@@ -1,0 +1,152 @@
+<form class="dialog" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <header class="dialog__header">
+    <h2 class="dialog__title" [id]="titleId">{{ editing ? 'Edit policy' : 'New policy' }}</h2>
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="Close"
+      [disabled]="saving()"
+      (click)="cancel()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  </header>
+
+  <p class="dialog__note">Fields marked with * are required.</p>
+
+  <fieldset class="grid" [disabled]="saving()" [inert]="saving()">
+    <legend class="visually-hidden">Policy</legend>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ labels.policyNo }}</mat-label>
+      <input
+        matInput
+        id="policy-no"
+        formControlName="policyNo"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="8"
+        required
+      />
+      <mat-hint aria-live="polite">
+        @if (checkingNumber()) {
+          Checking that the number is free…
+        } @else {
+          7 or 8 digits, unique across policies.
+        }
+      </mat-hint>
+      <mat-error>{{ errorText('policyNo') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ labels.line }}</mat-label>
+      <mat-select id="policy-line" formControlName="line" required>
+        <mat-select-trigger class="line-option">
+          <app-line-icon [line]="form.controls.line.value" [size]="18" />
+          {{ form.controls.line.value }}
+        </mat-select-trigger>
+        @for (line of lines; track line) {
+          <mat-option [value]="line">
+            <span class="line-option">
+              <app-line-icon [line]="line" [size]="18" />
+              {{ line }}
+            </span>
+          </mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ errorText('line') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ labels.status }}</mat-label>
+      <mat-select id="policy-status" formControlName="status" required>
+        @for (status of statuses; track status) {
+          <mat-option [value]="status">{{ status }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="grid__wide">
+      <mat-label>Policy term</mat-label>
+      <mat-date-range-input [rangePicker]="termPicker">
+        <input
+          matStartDate
+          id="policy-effective"
+          formControlName="effective"
+          placeholder="Effective"
+          aria-label="Effective date"
+          [errorStateMatcher]="termMatcher"
+        />
+        <input
+          matEndDate
+          id="policy-expiration"
+          formControlName="expiration"
+          placeholder="Expiration"
+          aria-label="Expiration date"
+          [errorStateMatcher]="termMatcher"
+        />
+      </mat-date-range-input>
+      <mat-datepicker-toggle matIconSuffix [for]="termPicker" aria-label="Choose the policy term" />
+      <mat-date-range-picker #termPicker />
+      <mat-hint>M/D/YYYY – M/D/YYYY; optional while the policy is pending.</mat-hint>
+      <mat-error id="policy-term-error">{{ termText() }}</mat-error>
+    </mat-form-field>
+  </fieldset>
+
+  <fieldset class="grid" [disabled]="saving()" [inert]="saving()">
+    <legend class="group-legend">Premiums</legend>
+    @for (name of moneyFields; track name) {
+      <!-- The label stays up, so it does not collide with the "$" prefix. -->
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>{{ labels[name] }}</mat-label>
+        <span matTextPrefix>$&nbsp;</span>
+        <input
+          matInput
+          type="number"
+          min="0"
+          step="1"
+          required
+          [id]="'policy-' + name"
+          [formControlName]="name"
+        />
+        <mat-error>{{ errorText(name) }}</mat-error>
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>{{ labels.lossRatio }}</mat-label>
+      <input
+        matInput
+        id="policy-lossRatio"
+        type="number"
+        min="0"
+        max="200"
+        step="0.1"
+        formControlName="lossRatio"
+      />
+      <span matTextSuffix>%</span>
+      <mat-hint>Leave empty without loss history.</mat-hint>
+      <mat-error>{{ errorText('lossRatio') }}</mat-error>
+    </mat-form-field>
+  </fieldset>
+
+  <p class="server-error" role="alert">
+    @if (serverError(); as message) {
+      {{ message }}
+    }
+  </p>
+
+  <footer class="dialog__actions">
+    <button type="button" class="button button--ghost" [disabled]="saving()" (click)="cancel()">
+      Cancel
+    </button>
+    <button type="submit" class="button" [attr.aria-busy]="saving()" [disabled]="saving()">
+      @if (saving()) {
+        <span class="spinner" aria-hidden="true"></span>
+        Saving…
+      } @else {
+        {{ editing ? 'Save changes' : 'Add policy' }}
+      }
+    </button>
+  </footer>
+</form>

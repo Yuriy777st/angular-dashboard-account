@@ -2,7 +2,7 @@ import { ViewportScroller } from '@angular/common';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { provideScrollToTopOnPathChange, urlPath } from './scroll-to-top';
+import { DIALOG_ROUTE, provideScrollToTopOnPathChange, urlPath } from './scroll-to-top';
 
 @Component({ template: '' })
 class Blank {}
@@ -17,7 +17,14 @@ describe('provideScrollToTopOnPathChange', () => {
       providers: [
         provideRouter([
           { path: 'dashboard', component: Blank },
-          { path: 'accounts/:id', component: Blank },
+          {
+            path: 'accounts/:id',
+            component: Blank,
+            children: [
+              { path: '', component: Blank },
+              { path: 'policies/new', component: Blank, data: { [DIALOG_ROUTE]: true } },
+            ],
+          },
         ]),
         provideScrollToTopOnPathChange(),
         { provide: ViewportScroller, useValue: { scrollToPosition } },
@@ -36,6 +43,16 @@ describe('provideScrollToTopOnPathChange', () => {
   it('keeps the scroll position when only query params change', async () => {
     await router.navigateByUrl('/dashboard?page=2');
     await router.navigateByUrl('/dashboard?page=2&sort=premium');
+
+    expect(scrollToPosition).not.toHaveBeenCalled();
+  });
+
+  it('keeps the scroll position when a dialog route opens over the page and closes', async () => {
+    await router.navigateByUrl('/accounts/103');
+    scrollToPosition.mockClear();
+
+    await router.navigateByUrl('/accounts/103/policies/new');
+    await router.navigateByUrl('/accounts/103');
 
     expect(scrollToPosition).not.toHaveBeenCalled();
   });

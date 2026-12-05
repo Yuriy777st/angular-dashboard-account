@@ -1,0 +1,319 @@
+<section aria-labelledby="policies-heading">
+  <h2 class="section-title" id="policies-heading">Policies</h2>
+
+  <div class="panel">
+    <div class="toolbar">
+      <div class="search" role="search" aria-label="Policies">
+        <label class="visually-hidden" for="policies-search">Search policies</label>
+        <input
+          id="policies-search"
+          type="search"
+          class="search__input"
+          placeholder="Search"
+          autocomplete="off"
+          [value]="search()"
+          (input)="search.set(searchInput.value)"
+          #searchInput
+        />
+        <app-icon class="search__icon" name="search" [size]="18" />
+      </div>
+      <button
+        type="button"
+        class="tool"
+        [class.tool--active]="status() !== null"
+        [cdkMenuTriggerFor]="filterMenu"
+      >
+        Filter
+        @if (status(); as active) {
+          <span class="visually-hidden">: {{ active }}</span>
+        }
+      </button>
+      <button
+        type="button"
+        class="tool"
+        [class.tool--active]="grouping() !== null"
+        [cdkMenuTriggerFor]="groupMenu"
+      >
+        Group
+        @if (grouping(); as active) {
+          <span class="visually-hidden">: by {{ active }}</span>
+        }
+      </button>
+      <button
+        type="button"
+        class="tool tool--primary"
+        [attr.aria-disabled]="store.canEdit() ? null : 'true'"
+        [attr.aria-describedby]="store.canEdit() ? null : 'policies-hint'"
+        (click)="create()"
+      >
+        + New<span class="visually-hidden"> policy</span>
+      </button>
+    </div>
+    @if (!store.canEdit()) {
+      <p id="policies-hint" class="hint">Read-only role: policies cannot be added or edited.</p>
+    }
+
+    @switch (store.policies().status) {
+      @case ('loading') {
+        <div class="loading" aria-busy="true">
+          <app-skeleton height="40px" />
+          <app-skeleton height="40px" />
+          <app-skeleton height="40px" />
+        </div>
+      }
+      @case ('error') {
+        <app-state-message
+          kind="error"
+          heading="Policies could not be loaded"
+          (retry)="store.reloadPolicies()"
+        />
+      }
+      @default {
+        @if (visible().length) {
+          <div class="table-scroller" tabindex="0" role="region" aria-label="Policies table">
+            <table class="data-table" appRowArrowNav>
+              <caption class="visually-hidden">
+                Policies of
+                {{
+                  store.account().name
+                }}
+              </caption>
+              <colgroup>
+                <col class="col-line" />
+                <col span="2" class="col-date" />
+                <col class="col-status" />
+                <col span="5" class="col-money" />
+                <col class="col-rate" />
+                <col class="col-loss" />
+                <col class="col-actions" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Line</th>
+                  <th scope="col">Eff. date</th>
+                  <th scope="col">Exp. date</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">Expiring tech</th>
+                  <th scope="col" class="num">Expiring premium</th>
+                  <th scope="col" class="num">Renewal to tech</th>
+                  <th scope="col" class="num">Renewal tech</th>
+                  <th scope="col" class="num">Renewal premium</th>
+                  <th scope="col" class="num">Rate change</th>
+                  <th scope="col" class="center">Loss ratio</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              @for (group of groups(); track group.key) {
+                <tbody>
+                  @if (group.title) {
+                    <tr class="group-row">
+                      <th scope="colgroup" colspan="12">
+                        {{ group.title }}
+                        <span class="muted">({{ group.policies.length }})</span>
+                      </th>
+                    </tr>
+                  }
+                  @for (policy of group.policies; track policy.id) {
+                    <tr [class.row--pending]="policy.id < 0">
+                      <th scope="row" class="line">
+                        <span class="line__name" appTruncate>
+                          <app-line-icon [line]="policy.line" [filled]="true" [size]="24" />
+                          {{ policy.line }}
+                        </span>
+                        <span class="sub">{{ policy.policyNo }}</span>
+                      </th>
+                      <td>{{ (policy.effective | date: 'M/d/yyyy') ?? 'Pending' }}</td>
+                      <td>{{ (policy.expiration | date: 'M/d/yyyy') ?? 'Pending' }}</td>
+                      <td>
+                        <app-status-dot
+                          [label]="policy.status"
+                          [tone]="statusTone[policy.status]"
+                        />
+                      </td>
+                      <td class="num">
+                        {{ policy.expiringTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                      </td>
+                      <td class="num">
+                        {{ policy.expiringPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                      </td>
+                      <td class="num">
+                        {{ policy.renewalToTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                      </td>
+                      <td class="num">
+                        {{ policy.renewalTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                      </td>
+                      <td class="num strong">
+                        {{ policy.renewalPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                      </td>
+                      @let rate = rateChange(policy);
+                      <td class="num" [class.alert]="rate !== null && rate > rateAlert">
+                        {{ rate === null ? 'N/A' : rate + '%' }}
+                      </td>
+                      <td class="center">
+                        @if (policy.lossRatio !== null) {
+                          <app-badge [tone]="lossTone(policy.lossRatio)" variant="solid">
+                            {{ policy.lossRatio }}%
+                          </app-badge>
+                        } @else {
+                          N/A
+                        }
+                      </td>
+                      <td class="col-actions">
+                        <button
+                          type="button"
+                          class="icon-button"
+                          [cdkMenuTriggerFor]="rowMenu"
+                          [cdkMenuTriggerData]="{ $implicit: policy }"
+                          [attr.aria-label]="'Actions for policy ' + policy.policyNo"
+                        >
+                          <app-icon name="more-vertical" [size]="20" />
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              }
+              <tfoot>
+                <tr>
+                  <td colspan="4" class="total-label">
+                    TOTAL <span class="muted">({{ totals().count }})</span>
+                  </td>
+                  <td class="num">
+                    {{ totals().expiringTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num">
+                    {{ totals().expiringPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num">
+                    {{ totals().renewalToTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num">
+                    {{ totals().renewalTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num strong">
+                    {{ totals().renewalPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num">
+                    {{ totals().rateChange === null ? 'N/A' : totals().rateChange + '%' }}
+                  </td>
+                  <td class="center">
+                    @if (totals().lossRatio; as lossRatio) {
+                      <app-badge [tone]="lossTone(lossRatio)" variant="solid">
+                        {{ lossRatio }}%
+                      </app-badge>
+                    } @else {
+                      N/A
+                    }
+                  </td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        } @else if (all().length) {
+          <app-state-message
+            heading="No policies match"
+            message="Try another search or filter."
+            [retryable]="false"
+          />
+          <button type="button" class="link-button" (click)="clear()">
+            Clear search and filters
+          </button>
+        } @else {
+          <app-state-message
+            heading="No policies yet"
+            message="Add the first policy of this account with + New."
+            [retryable]="false"
+          />
+        }
+      }
+    }
+  </div>
+</section>
+
+<ng-template #rowMenu let-policy>
+  <div class="menu" cdkMenu>
+    <button type="button" class="menu__item" cdkMenuItem (cdkMenuItemTriggered)="details(policy)">
+      View details
+    </button>
+    <button
+      type="button"
+      class="menu__item"
+      cdkMenuItem
+      [cdkMenuItemDisabled]="!store.canEdit()"
+      (cdkMenuItemTriggered)="edit(policy)"
+    >
+      Edit policy
+      @if (!store.canEdit()) {
+        <span class="visually-hidden">(read-only role)</span>
+      }
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #filterMenu>
+  <div class="menu" cdkMenu aria-label="Filter policies">
+    <div cdkMenuGroup role="group" aria-labelledby="policy-filter-status">
+      <p class="menu__title" id="policy-filter-status">Status</p>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="status() === null"
+        (cdkMenuItemTriggered)="status.set(null)"
+      >
+        <span class="menu__check" aria-hidden="true">{{ status() === null ? '✓' : '' }}</span>
+        All statuses
+      </button>
+      @for (item of statuses; track item) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="status() === item"
+          (cdkMenuItemTriggered)="status.set(item)"
+        >
+          <span class="menu__check" aria-hidden="true">{{ status() === item ? '✓' : '' }}</span>
+          {{ item }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #groupMenu>
+  <div class="menu" cdkMenu aria-label="Group policies">
+    <div cdkMenuGroup role="group" aria-label="Group by">
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="grouping() === null"
+        (cdkMenuItemTriggered)="grouping.set(null)"
+      >
+        <span class="menu__check" aria-hidden="true">{{ grouping() === null ? '✓' : '' }}</span>
+        No grouping
+      </button>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="grouping() === 'status'"
+        (cdkMenuItemTriggered)="grouping.set('status')"
+      >
+        <span class="menu__check" aria-hidden="true">{{ grouping() === 'status' ? '✓' : '' }}</span>
+        Status
+      </button>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="grouping() === 'line'"
+        (cdkMenuItemTriggered)="grouping.set('line')"
+      >
+        <span class="menu__check" aria-hidden="true">{{ grouping() === 'line' ? '✓' : '' }}</span>
+        Line
+      </button>
+    </div>
+  </div>
+</ng-template>

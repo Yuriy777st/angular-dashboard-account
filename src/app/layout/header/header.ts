@@ -29,9 +29,15 @@ export class Header {
   /** Mirrors `?search=`, so a restored or cleared filter shows up in the search box. */
   protected readonly searchValue = computed(() => this.url().queryParamMap.get('search') ?? '');
 
-  private readonly onDashboard = computed(
-    () => this.url().root.children['primary']?.segments[0]?.path === 'dashboard',
-  );
+  /** Where a search goes: the Accounts list when it is open, otherwise the Dashboard. */
+  private readonly searchTarget = computed(() => {
+    const path = this.url().root.children['primary']?.segments.map((s) => s.path) ?? [];
+    return path.length === 1 && path[0] === 'accounts' ? '/accounts' : '/dashboard';
+  });
+  private readonly onSearchTarget = computed(() => {
+    const path = this.url().root.children['primary']?.segments.map((s) => s.path) ?? [];
+    return '/' + path.join('/') === this.searchTarget();
+  });
 
   // Errors are already reported by the error interceptor; the header just degrades.
   protected readonly user = toSignal(inject(UsersApi).me$.pipe(catchError(() => of(undefined))));
@@ -50,10 +56,10 @@ export class Header {
   protected search(event: SubmitEvent, query: string): void {
     event.preventDefault();
     const search = query.trim() || null;
-    // Keep the dashboard's other filters, but never carry another page's params over.
+    // Keep the table's other filters, but never carry another page's params over.
     void this.router.navigate(
-      ['/dashboard'],
-      this.onDashboard()
+      [this.searchTarget()],
+      this.onSearchTarget()
         ? { queryParams: { search, page: null }, queryParamsHandling: 'merge' }
         : { queryParams: { search } },
     );

@@ -13,7 +13,7 @@ import { Skeleton } from '../../../shared/ui/skeleton/skeleton';
 import { StateMessage } from '../../../shared/ui/state-message/state-message';
 import { StatusDot } from '../../../shared/ui/status-dot/status-dot';
 import { Tone } from '../../../shared/ui/tone';
-import { AccountActions } from '../account-actions/account-actions';
+import { AccountActions } from '../../../shared/accounts-table/account-actions/account-actions';
 import { WorkQueueRow } from '../dashboard-store';
 
 const QUEUES: readonly { value: WorkQueueName; label: string }[] = [

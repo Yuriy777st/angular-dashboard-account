@@ -69,13 +69,13 @@ describe('DashboardPage', () => {
     flushAccounts([account(101, 'NAMEX Tech Solutions', 'Active')], 24);
     await harness.fixture.whenStable();
 
-    const link = root().querySelector<HTMLAnchorElement>('app-my-accounts tbody a');
+    const link = root().querySelector<HTMLAnchorElement>('app-accounts-table tbody a');
     expect(link?.textContent?.trim()).toBe('NAMEX Tech Solutions');
     expect(link?.getAttribute('href')).toBe('/accounts/101');
     expect(root().querySelector('app-paginator .range')?.textContent?.trim()).toBe('1–10 of 24');
 
     const premiumHeader = () =>
-      Array.from(root().querySelectorAll<HTMLElement>('app-my-accounts th')).find((th) =>
+      Array.from(root().querySelectorAll<HTMLElement>('app-accounts-table th')).find((th) =>
         th.textContent?.includes('Premium'),
       ) as HTMLElement;
     premiumHeader().querySelector('button')?.click();
@@ -113,7 +113,7 @@ describe('DashboardPage', () => {
     flushAccounts([]);
     await harness.fixture.whenStable();
 
-    expect(root().querySelector('app-my-accounts [role="status"]')?.textContent).toContain(
+    expect(root().querySelector('app-accounts-table [role="status"]')?.textContent).toContain(
       'Nothing matches the search and filters.',
     );
     Array.from(root().querySelectorAll<HTMLButtonElement>('.link-button'))

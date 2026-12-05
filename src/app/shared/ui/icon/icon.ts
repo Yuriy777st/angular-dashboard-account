@@ -18,7 +18,18 @@ export type IconName =
   | 'inbox'
   | 'circle-check'
   | 'circle-arrow-up'
-  | 'circle-arrow-down';
+  | 'circle-arrow-down'
+  | 'ship'
+  | 'shield-check'
+  | 'shield-user'
+  | 'umbrella'
+  | 'car'
+  | 'lock'
+  | 'briefcase'
+  | 'leaf'
+  | 'heart-pulse'
+  | 'package'
+  | 'scale';
 
 /**
  * Decorative stroke icon from `public/icons/sprite.svg`. It is hidden from assistive tech,

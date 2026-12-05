@@ -1,20 +1,21 @@
 import { Component, inject } from '@angular/core';
 import { Session } from '../../core/auth/session';
 import { Toaster } from '../../core/notifications/toaster';
+import { AccountsTable } from '../../shared/accounts-table/accounts-table/accounts-table';
 import { DashboardStore } from './dashboard-store';
 import { MarketIntelligence } from './market-intelligence/market-intelligence';
-import { MyAccounts } from './my-accounts/my-accounts';
 import { PortfolioGoals } from './portfolio-goals/portfolio-goals';
 import { QuickActions } from './quick-actions/quick-actions';
 import { WorkQueue } from './work-queue/work-queue';
 
 /**
  * Dashboard screen. It provides `DashboardStore`, so the state lives as long as the page;
- * the widgets get their data as inputs, except My accounts, which drives the store.
+ * the widgets get their data as inputs. My accounts is the shared accounts table, which
+ * keeps its own state in the URL.
  */
 @Component({
   selector: 'app-dashboard-page',
-  imports: [WorkQueue, PortfolioGoals, QuickActions, MarketIntelligence, MyAccounts],
+  imports: [WorkQueue, PortfolioGoals, QuickActions, MarketIntelligence, AccountsTable],
   providers: [DashboardStore],
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.scss',

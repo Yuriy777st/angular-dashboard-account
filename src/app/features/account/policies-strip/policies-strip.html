@@ -1,0 +1,40 @@
+<h2 class="section-title" id="policies-strip-heading">Policies</h2>
+
+<div class="strip" role="region" aria-label="Policy summary" tabindex="0">
+  @switch (state().status) {
+    @case ('loading') {
+      <ul class="cards" aria-busy="true">
+        @for (item of placeholders; track item) {
+          <li class="policy"><app-skeleton height="64px" /></li>
+        }
+      </ul>
+    }
+    @case ('error') {
+      <app-state-message
+        kind="error"
+        heading="Policies could not be loaded"
+        (retry)="retry.emit()"
+      />
+    }
+    @default {
+      <ul class="cards">
+        @for (policy of policies(); track policy.id) {
+          <li class="policy">
+            <p class="policy__line">
+              <app-line-icon [line]="policy.line" [size]="26" />
+              {{ policy.line }}
+            </p>
+            <p class="policy__fact">
+              Premium: {{ policy.renewalPremium | currency: 'USD' : 'symbol' : '1.0-2' }}
+            </p>
+            <p class="policy__fact">
+              Eff. date: {{ policy.effective ? (policy.effective | date: 'M/d/yyyy') : '—' }}
+            </p>
+          </li>
+        } @empty {
+          <li class="empty">This account has no policies yet.</li>
+        }
+      </ul>
+    }
+  }
+</div>

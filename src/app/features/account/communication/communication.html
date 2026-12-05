@@ -1,0 +1,257 @@
+<section class="block" aria-labelledby="communication-heading">
+  <h2 class="section-title" id="communication-heading">Communication</h2>
+
+  <div class="panel">
+    <div class="toolbar">
+      <div class="search" role="search" aria-label="Messages">
+        <label class="visually-hidden" for="messages-search">Search messages</label>
+        <input
+          id="messages-search"
+          type="search"
+          class="search__input"
+          placeholder="Search"
+          autocomplete="off"
+          [value]="search()"
+          (input)="search.set(searchInput.value)"
+          #searchInput
+        />
+        <app-icon class="search__icon" name="search" [size]="18" />
+      </div>
+      <button
+        type="button"
+        class="tool"
+        [class.tool--active]="filter() !== null"
+        [cdkMenuTriggerFor]="filterMenu"
+      >
+        Filter
+        @if (filter(); as active) {
+          <span class="visually-hidden">: {{ active }}</span>
+        }
+      </button>
+      <button
+        type="button"
+        class="tool"
+        [class.tool--active]="grouping() !== null"
+        [cdkMenuTriggerFor]="groupMenu"
+      >
+        Group
+        @if (grouping(); as active) {
+          <span class="visually-hidden">: by {{ active === 'tag' ? 'status' : 'sender' }}</span>
+        }
+      </button>
+      <p class="summary" aria-live="polite">{{ summary() }}</p>
+    </div>
+
+    @switch (store.messages().status) {
+      @case ('loading') {
+        <div class="cards" aria-busy="true">
+          <app-skeleton height="180px" />
+          <app-skeleton height="180px" />
+        </div>
+      }
+      @case ('error') {
+        <app-state-message
+          kind="error"
+          heading="Messages could not be loaded"
+          (retry)="store.reloadMessages()"
+        />
+      }
+      @default {
+        @if (!visible().length) {
+          <app-state-message
+            heading="No messages found"
+            [message]="
+              all().length ? 'Try another search or filter.' : 'There are no messages yet.'
+            "
+            [retryable]="false"
+          />
+          @if (all().length) {
+            <button type="button" class="link-button" (click)="clear()">
+              Clear search and filters
+            </button>
+          }
+        }
+        @for (group of groups(); track group.key) {
+          @if (group.title && group.messages.length) {
+            <p class="group-title">{{ group.title }} ({{ group.messages.length }})</p>
+          }
+          <ul class="cards">
+            @for (message of group.messages; track message.id) {
+              <li>
+                <article class="message" [class.message--new]="message.tag === 'New'">
+                  <header class="message__header">
+                    @if (message.tag; as tag) {
+                      <app-badge [tone]="tagTone[tag]" variant="solid">{{ tag }}</app-badge>
+                    }
+                    <h3 class="message__subject">{{ message.subject }}</h3>
+                  </header>
+                  <p class="message__meta">
+                    {{ message.from }} //
+                    <time [attr.datetime]="message.sentAt">{{
+                      message.sentAt | date: 'MMM d'
+                    }}</time>
+                  </p>
+                  <p class="message__body">{{ message.body }}</p>
+
+                  @if (message.replies.length) {
+                    <ul class="replies" aria-label="Replies">
+                      @for (reply of message.replies; track reply.id) {
+                        <li class="reply">
+                          <span class="message__meta">
+                            {{ reply.from }} //
+                            <time [attr.datetime]="reply.sentAt">{{
+                              reply.sentAt | date: 'MMM d'
+                            }}</time>
+                          </span>
+                          {{ reply.body }}
+                        </li>
+                      }
+                    </ul>
+                  }
+
+                  @if (message.attachments.length) {
+                    <button
+                      type="button"
+                      class="attachments-toggle"
+                      [attr.aria-expanded]="openAttachments() === message.id"
+                      [attr.aria-controls]="'attachments-' + message.id"
+                      (click)="toggleAttachments(message.id)"
+                    >
+                      <app-icon name="file-text" [size]="14" />
+                      {{ message.attachments.length }} attachments
+                    </button>
+                    @if (openAttachments() === message.id) {
+                      <ul class="attachments" [id]="'attachments-' + message.id">
+                        @for (file of message.attachments; track file.id) {
+                          <li>
+                            {{ file.name }} <span class="muted">({{ file.sizeKb }} KB)</span>
+                          </li>
+                        }
+                      </ul>
+                    }
+                  }
+
+                  @if (replyingTo() === message.id) {
+                    <form class="reply-form" (submit)="send(message, $event)">
+                      <label class="reply-form__label" [for]="'reply-' + message.id">
+                        Reply to {{ message.from }}
+                      </label>
+                      <textarea
+                        #replyField
+                        [readOnly]="sending()"
+                        class="reply-form__field"
+                        rows="3"
+                        [id]="'reply-' + message.id"
+                        [formControl]="reply"
+                        [attr.maxlength]="replyMax"
+                        [attr.aria-invalid]="reply.invalid && reply.touched"
+                        [attr.aria-describedby]="'reply-error-' + message.id"
+                      ></textarea>
+                      <p class="field-error" [id]="'reply-error-' + message.id" role="alert">
+                        @if (reply.touched && reply.invalid) {
+                          Write a reply before sending.
+                        }
+                      </p>
+                      <div class="reply-form__actions">
+                        <button type="submit" class="button" [disabled]="sending()">
+                          {{ sending() ? 'Sending…' : 'Send' }}
+                        </button>
+                        <button
+                          type="button"
+                          class="button button--ghost"
+                          [disabled]="sending()"
+                          (click)="cancelReply()"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  } @else {
+                    <button
+                      type="button"
+                      class="button"
+                      [attr.aria-disabled]="store.canEdit() ? null : 'true'"
+                      [attr.aria-describedby]="store.canEdit() ? null : 'reply-hint'"
+                      (click)="startReply(message)"
+                    >
+                      Reply<span class="visually-hidden">: {{ message.subject }}</span>
+                    </button>
+                  }
+                </article>
+              </li>
+            }
+          </ul>
+        }
+        @if (!store.canEdit()) {
+          <p id="reply-hint" class="hint">Read-only role: replies are disabled.</p>
+        }
+      }
+    }
+  </div>
+</section>
+
+<ng-template #filterMenu>
+  <div class="menu" cdkMenu aria-label="Filter messages">
+    <div cdkMenuGroup role="group" aria-label="Status">
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="filter() === null"
+        (cdkMenuItemTriggered)="filter.set(null)"
+      >
+        <span class="menu__check" aria-hidden="true">{{ filter() === null ? '✓' : '' }}</span>
+        All messages
+      </button>
+      @for (item of filters; track item) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="filter() === item"
+          (cdkMenuItemTriggered)="filter.set(item)"
+        >
+          <span class="menu__check" aria-hidden="true">{{ filter() === item ? '✓' : '' }}</span>
+          {{ item }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #groupMenu>
+  <div class="menu" cdkMenu aria-label="Group messages">
+    <div cdkMenuGroup role="group" aria-label="Group by">
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="grouping() === null"
+        (cdkMenuItemTriggered)="grouping.set(null)"
+      >
+        <span class="menu__check" aria-hidden="true">{{ grouping() === null ? '✓' : '' }}</span>
+        No grouping
+      </button>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="grouping() === 'tag'"
+        (cdkMenuItemTriggered)="grouping.set('tag')"
+      >
+        <span class="menu__check" aria-hidden="true">{{ grouping() === 'tag' ? '✓' : '' }}</span>
+        Status
+      </button>
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItemRadio
+        [cdkMenuItemChecked]="grouping() === 'from'"
+        (cdkMenuItemTriggered)="grouping.set('from')"
+      >
+        <span class="menu__check" aria-hidden="true">{{ grouping() === 'from' ? '✓' : '' }}</span>
+        Sender
+      </button>
+    </div>
+  </div>
+</ng-template>

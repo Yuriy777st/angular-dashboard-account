@@ -1,0 +1,60 @@
+<h2 class="section-title">Performance Metrics</h2>
+
+<ul class="metrics">
+  <li class="metric">
+    <h3 class="metric__title">
+      Winnability
+      <!-- The word below carries the level; the dots only repeat it. -->
+      <span aria-hidden="true"
+        ><app-dots-rating [score]="account().winnabilityScore" [showLabel]="false"
+      /></span>
+    </h3>
+    <p class="metric__value">{{ winnability().label }}</p>
+    <button type="button" class="metric__link" (click)="action.emit('Winnability factors')">
+      See all factors <span aria-hidden="true">→</span>
+    </button>
+  </li>
+
+  <li class="metric">
+    <h3 class="metric__title">Loss Ratio</h3>
+    <p class="metric__value">
+      {{ account().lossRatio }}%
+      <span class="metric__context">vs {{ account().performance.lossRatioTarget }}% target</span>
+    </p>
+    <button type="button" class="metric__link" (click)="action.emit('Loss ratio history')">
+      View history <span aria-hidden="true">→</span>
+    </button>
+  </li>
+
+  <li class="metric">
+    <h3 class="metric__title">Premium Growth</h3>
+    @if (loading()) {
+      <app-skeleton width="60%" height="48px" />
+    } @else if (premiumGrowth() !== null) {
+      <p class="metric__value">
+        {{ premiumGrowth() }}%
+        <span class="metric__context">YoY increase</span>
+      </p>
+    } @else {
+      <p class="metric__value">—<span class="metric__context">no renewals yet</span></p>
+    }
+    <p class="metric__sub">
+      {{ account().performance.premiumActual | compactCurrency }} vs
+      {{ account().performance.premiumTarget | compactCurrency }} Target
+    </p>
+    <button type="button" class="metric__link" (click)="action.emit('Premium trend')">
+      View trend <span aria-hidden="true">→</span>
+    </button>
+  </li>
+
+  <li class="metric metric--wide">
+    <h3 class="metric__title">Exposure Distribution</h3>
+    @if (loading()) {
+      <app-skeleton height="72px" />
+    } @else if (exposureItems().length) {
+      <app-bar-list [items]="exposureItems()" />
+    } @else {
+      <p class="metric__sub">No policies with premium yet.</p>
+    }
+  </li>
+</ul>

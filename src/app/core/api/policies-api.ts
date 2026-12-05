@@ -15,12 +15,16 @@ export class PoliciesApi {
     return this.http.get<Policy[]>(`${this.apiUrl}/accounts/${accountId}/policies`);
   }
 
+  /** Creates a policy. Failures are reported by the caller, which also rolls back. */
   create(draft: PolicyDraft): Observable<Policy> {
-    return this.http.post<Policy>(this.baseUrl, draft);
+    return this.http.post<Policy>(this.baseUrl, draft, { context: skipErrorToast() });
   }
 
+  /** Saves changed fields of a policy. Failures are reported by the caller. */
   update(id: number, changes: Partial<PolicyDraft>): Observable<Policy> {
-    return this.http.patch<Policy>(`${this.baseUrl}/${id}`, changes);
+    return this.http.patch<Policy>(`${this.baseUrl}/${id}`, changes, {
+      context: skipErrorToast(),
+    });
   }
 
   /**
