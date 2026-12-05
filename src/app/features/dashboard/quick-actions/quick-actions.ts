@@ -40,7 +40,8 @@ const ACTIONS: readonly string[] = [
   styles: `
     .actions {
       display: grid;
-      gap: var(--space-3);
+      /* Mockup: the buttons stand 5px apart. */
+      gap: var(--space-1);
       margin: 0;
       padding: 0;
       list-style: none;

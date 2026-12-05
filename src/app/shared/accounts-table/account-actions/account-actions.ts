@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { Toaster } from '../../../core/notifications/toaster';
 import { Icon } from '../../../shared/ui/icon/icon';
 
-/** The ⋮ button of a table row with actions for its account: open it, copy its link. */
+/** The row actions button (three dots in a circle) of a table row with actions for its account: open it, copy its link. */
 @Component({
   selector: 'app-account-actions',
   imports: [CdkMenuTrigger, CdkMenu, CdkMenuItem, Icon],
@@ -16,7 +16,7 @@ import { Icon } from '../../../shared/ui/icon/icon';
       [cdkMenuTriggerFor]="menu"
       [attr.aria-label]="'Actions for ' + accountName()"
     >
-      <app-icon name="more-vertical" [size]="22" />
+      <app-icon name="more-circle" [size]="26" />
     </button>
 
     <ng-template #menu>

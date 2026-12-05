@@ -46,13 +46,17 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+End-to-end tests use [Playwright](https://playwright.dev/) (specs in `e2e/`, Chromium at
+1920 x 1080):
 
 ```bash
-ng e2e
+npx playwright install chromium   # once
+npm run e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Playwright starts its own mock API on port 3100 and dev server on port 4300 (proxying `/api`
+through `e2e/proxy.conf.json`), so the tests never write to the API you develop against on 3001. The happy path filters the Dashboard accounts, reloads, opens an account and adds a
+policy.
 
 ## Next steps
 

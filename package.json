@@ -12,7 +12,8 @@
     "lint": "ng lint",
     "e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "visual": "node scripts/visual-compare.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -37,10 +38,13 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
+    "@types/pngjs": "^6.0.5",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
     "jsdom": "^31.0.0",
     "json-server": "^0.17.4",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.72.2",

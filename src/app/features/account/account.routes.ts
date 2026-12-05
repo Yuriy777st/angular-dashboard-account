@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { roleGuard } from '../../core/auth/role-guard';
+import { leaveDialogGuard } from '../../core/routing/route-dialog';
 import { DIALOG_ROUTE } from '../../core/routing/scroll-to-top';
 import { accountResolver, accountTitle } from './account-resolver';
 
@@ -25,6 +26,7 @@ export const ACCOUNT_ROUTES: Routes = [
             title: 'New policy',
             data: { [DIALOG_ROUTE]: true },
             canActivate: [roleGuard('underwriter')],
+            canDeactivate: [leaveDialogGuard],
             loadComponent: () =>
               import('./policy-form-dialog/policy-form-dialog').then((m) => m.PolicyFormDialog),
           },
@@ -33,6 +35,7 @@ export const ACCOUNT_ROUTES: Routes = [
             title: 'Edit policy',
             data: { [DIALOG_ROUTE]: true },
             canActivate: [roleGuard('underwriter')],
+            canDeactivate: [leaveDialogGuard],
             loadComponent: () =>
               import('./policy-form-dialog/policy-form-dialog').then((m) => m.PolicyFormDialog),
           },
