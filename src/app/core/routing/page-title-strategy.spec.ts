@@ -14,6 +14,7 @@ describe('PageTitleStrategy', () => {
         provideRouter([
           { path: 'dashboard', title: 'Dashboard', component: Blank },
           { path: 'untitled', component: Blank },
+          { path: 'new-account', outlet: 'modal', title: 'New account', component: Blank },
         ]),
         { provide: TitleStrategy, useClass: PageTitleStrategy },
       ],
@@ -30,5 +31,14 @@ describe('PageTitleStrategy', () => {
     await TestBed.inject(Router).navigateByUrl('/untitled');
 
     expect(TestBed.inject(Title).getTitle()).toBe(APP_NAME);
+  });
+
+  it('names the tab after a dialog open in a secondary outlet, then after the page again', async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/dashboard(modal:new-account)');
+    expect(TestBed.inject(Title).getTitle()).toBe(`New account · ${APP_NAME}`);
+
+    await router.navigateByUrl('/dashboard');
+    expect(TestBed.inject(Title).getTitle()).toBe(`Dashboard · ${APP_NAME}`);
   });
 });

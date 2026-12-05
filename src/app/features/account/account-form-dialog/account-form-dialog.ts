@@ -1,13 +1,15 @@
 import { afterNextRender, Component, inject, Injector } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Account } from '../../../core/models/account.model';
+import { closeModal } from '../../../core/routing/modal-outlet';
 import { routeDialog } from '../../../core/routing/route-dialog';
 import { AccountForm } from '../account-form/account-form';
 
 /**
- * Route host of the add account dialog (`/accounts/new`), so "+ New" on any page links to
- * it and the dialog can be deep-linked. A created account opens on its page; cancelling
- * returns to the page the user came from, or to the accounts list after a deep link.
+ * Route host of the add account dialog in the app's modal outlet
+ * (`/dashboard(modal:new-account)`), so "+ New" opens it over any page, which stays as it
+ * is underneath, and the dialog can be deep-linked. Cancelling closes the outlet; a
+ * created account opens on its page.
  */
 @Component({
   selector: 'app-account-form-dialog',
@@ -17,11 +19,6 @@ export class AccountFormDialog {
   private readonly dialog = routeDialog();
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
-  /** Where the user was before the navigation that opened this dialog (none after a deep link). */
-  private readonly previousUrl =
-    (this.router.currentNavigation() ?? this.router.lastSuccessfulNavigation())?.previousNavigation
-      ?.finalUrl ?? null;
 
   constructor() {
     afterNextRender(() =>
@@ -34,9 +31,14 @@ export class AccountFormDialog {
           autoFocus: '#account-name',
         },
         (account) => {
-          if (account) void this.router.navigate(['/accounts', account.id]);
-          else if (this.previousUrl) void this.router.navigateByUrl(this.previousUrl);
-          else void this.router.navigate(['.'], { relativeTo: this.route.parent });
+          if (!account) {
+            void closeModal(this.router);
+            return;
+          }
+          // A plain `/accounts/:id` would keep the modal outlet open. Replacing the
+          // dialog's history entry: Back from the new account returns to the page, not to
+          // an empty form.
+          void this.router.navigateByUrl(`/accounts/${account.id}`, { replaceUrl: true });
         },
       ),
     );

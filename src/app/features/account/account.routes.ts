@@ -8,17 +8,6 @@ export const ACCOUNT_ROUTES: Routes = [
     path: '',
     title: 'Accounts',
     loadComponent: () => import('./accounts-page/accounts-page').then((m) => m.AccountsPage),
-    children: [
-      // Add account dialog over the list. Matched before `:id`, so "new" is not an id.
-      {
-        path: 'new',
-        title: 'New account',
-        data: { [DIALOG_ROUTE]: true },
-        canActivate: [roleGuard('underwriter')],
-        loadComponent: () =>
-          import('./account-form-dialog/account-form-dialog').then((m) => m.AccountFormDialog),
-      },
-    ],
   },
   {
     // The account is resolved once here; the page and its dialogs below inherit it.

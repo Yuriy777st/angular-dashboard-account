@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -7,6 +8,9 @@ import { Session } from '../../core/auth/session';
 import { Account } from '../../core/models/account.model';
 import { Toaster } from '../../core/notifications/toaster';
 import { DASHBOARD_ROUTES } from './dashboard.routes';
+
+@Component({ template: '' })
+class Blank {}
 
 const account = (id: number, name: string, status: Account['status']) =>
   ({
@@ -32,7 +36,10 @@ describe('DashboardPage', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: 'dashboard', children: DASHBOARD_ROUTES }]),
+        provideRouter([
+          { path: 'dashboard', children: DASHBOARD_ROUTES },
+          { path: 'new-account', outlet: 'modal', component: Blank },
+        ]),
         provideHttpClient(),
         provideHttpClientTesting(),
       ],
@@ -145,5 +152,21 @@ describe('DashboardPage', () => {
 
     expect(newButton?.getAttribute('aria-disabled')).toBe('true');
     expect(TestBed.inject(Toaster).toasts()).toEqual([]);
+  });
+
+  it('opens the add account dialog over the Dashboard, keeping its view and data', async () => {
+    const { harness, root, flushAccounts } = await open('/dashboard?status=Active');
+    flushAccounts([]);
+    await harness.fixture.whenStable();
+    const page = root().querySelector('app-dashboard-page');
+
+    Array.from(root().querySelectorAll<HTMLButtonElement>('app-accounts-table button'))
+      .find((b) => b.textContent?.includes('+ New'))
+      ?.click();
+    await harness.fixture.whenStable();
+
+    expect(TestBed.inject(Router).url).toBe('/dashboard(modal:new-account)?status=Active');
+    expect(root().querySelector('app-dashboard-page')).toBe(page);
+    http.expectNone((r) => r.url === '/api/accounts');
   });
 });

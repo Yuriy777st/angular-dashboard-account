@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Session } from '../../core/auth/session';
+import { NEW_ACCOUNT_DIALOG, openModal } from '../../core/routing/modal-outlet';
 import { Toaster } from '../../core/notifications/toaster';
 import { AccountsTable } from '../../shared/accounts-table/accounts-table/accounts-table';
 import { DashboardStore } from './dashboard-store';
@@ -27,9 +28,9 @@ export class DashboardPage {
   private readonly toaster = inject(Toaster);
   private readonly router = inject(Router);
 
-  /** The add account dialog lives on the accounts list; cancelling it comes back here. */
+  /** Opens the add account dialog over the Dashboard, which stays as it is underneath. */
   protected createAccount(): void {
-    void this.router.navigateByUrl('/accounts/new');
+    void openModal(this.router, NEW_ACCOUNT_DIALOG);
   }
 
   protected notAvailable(feature: string): void {

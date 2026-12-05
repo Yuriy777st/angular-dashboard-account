@@ -58,9 +58,9 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 ### Edit an account
 
-Accounts can be created (`/accounts/new`), but not edited yet. The mockups have no edit
-control for an account, and the policy form already covers an edit mode, so this was left
-out. The plan:
+Accounts can be created (the `new-account` dialog in the modal outlet), but not edited yet.
+The mockups have no edit control for an account, and the policy form already covers an edit
+mode, so this was left out. The plan:
 
 - **Route:** `/accounts/:id/edit`, a dialog over the account page, behind
   `roleGuard('underwriter')`; opened from an "Edit account" item in the accounts table row

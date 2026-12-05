@@ -1,11 +1,16 @@
 import { ViewportScroller } from '@angular/common';
 import { DestroyRef, EnvironmentProviders, inject, provideAppInitializer } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, PRIMARY_OUTLET, Router } from '@angular/router';
 import { distinctUntilChanged, filter, map, pairwise } from 'rxjs';
 
-/** The URL without its query string and fragment. */
-export const urlPath = (url: string): string => url.split(/[?#]/, 1)[0];
+/**
+ * The path of the page in the primary outlet: without the query string, the fragment and
+ * secondary outlets (a dialog in the modal outlet opens over the same page).
+ */
+export function pagePath(router: Router, url: string): string {
+  return router.parseUrl(url).root.children[PRIMARY_OUTLET]?.toString() ?? '';
+}
 
 /**
  * Route data flag of routes that open over the current page (e.g. a dialog route).
@@ -23,7 +28,8 @@ function isDialogRoute(root: ActivatedRouteSnapshot): boolean {
 /**
  * Scrolls to the top when the route path changes. Unlike `scrollPositionRestoration: 'top'`,
  * navigations that only change query params (filters, sort, pagination) keep the scroll
- * position, and so do dialog routes opening over the page or closing.
+ * position, and so do dialogs opening over the page or closing: dialog routes and routes of
+ * the modal outlet.
  */
 export function provideScrollToTopOnPathChange(): EnvironmentProviders {
   return provideAppInitializer(() => {
@@ -34,7 +40,7 @@ export function provideScrollToTopOnPathChange(): EnvironmentProviders {
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
         map((event) => ({
-          path: urlPath(event.urlAfterRedirects),
+          path: pagePath(router, event.urlAfterRedirects),
           dialog: isDialogRoute(router.routerState.snapshot.root),
         })),
         distinctUntilChanged((a, b) => a.path === b.path),
