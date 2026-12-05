@@ -7,6 +7,7 @@ import {
   inject,
   Injector,
   signal,
+  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -24,6 +25,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { filter, firstValueFrom } from 'rxjs';
 import { PoliciesApi } from '../../../core/api/policies-api';
 import { fromIsoDate, toIsoDate } from '../../../core/domain/iso-date';
+import { ClosableDialog } from '../../../core/routing/route-dialog';
+import { DiscardConfirm } from '../../../shared/ui/discard-confirm/discard-confirm';
 import {
   Policy,
   PolicyDraft,
@@ -101,19 +104,21 @@ const FIELD_LABELS: Record<FieldName, string> = {
     MatSelectModule,
     MatDatepickerModule,
     LineIcon,
+    DiscardConfirm,
   ],
   // Datepicker values are plain `Date` objects, shown in the app locale (M/d/yyyy).
   providers: [provideNativeDateAdapter()],
   templateUrl: './policy-form.html',
   styleUrl: './policy-form.scss',
 })
-export class PolicyForm {
+export class PolicyForm implements ClosableDialog {
   private readonly store = inject(AccountStore);
   private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly injector = inject(Injector);
   protected readonly data = inject<PolicyFormData>(DIALOG_DATA);
+  private readonly discard = viewChild.required(DiscardConfirm);
 
   protected readonly lines = POLICY_LINES;
   protected readonly statuses = POLICY_STATUSES;
@@ -207,12 +212,10 @@ export class PolicyForm {
     }
 
     this.saving.set(true);
-    // The fieldsets are disabled while saving; the form itself stays enabled, because
-    // re-enabling it would run the async uniqueness check again.
-    this.dialogRef.disableClose = true;
+    // The fieldsets are disabled while saving (and `canClose` refuses); the form itself
+    // stays enabled, because re-enabling it would run the async uniqueness check again.
     const result = await this.store.savePolicy(this.toDraft(), this.data.policy?.id);
     this.saving.set(false);
-    this.dialogRef.disableClose = false;
 
     if (result.ok) {
       this.dialogRef.close(true);
@@ -225,8 +228,18 @@ export class PolicyForm {
     }
   }
 
-  protected cancel(): void {
-    if (!this.saving()) this.dialogRef.close(false);
+  hasChanges(): boolean {
+    return this.form.dirty;
+  }
+
+  /** Closes at once when nothing changed; otherwise asks whether to discard the changes. */
+  canClose(): Promise<boolean> {
+    if (this.saving()) return Promise.resolve(false);
+    return this.hasChanges() ? this.discard().ask() : Promise.resolve(true);
+  }
+
+  protected async cancel(): Promise<void> {
+    if (await this.canClose()) this.dialogRef.close(false);
   }
 
   private toDraft(): PolicyDraft {

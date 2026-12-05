@@ -257,6 +257,48 @@ describe('AccountPage', () => {
     expect((document.getElementById('policy-no') as HTMLInputElement).value).toBe('4631092');
   });
 
+  it('closes an unchanged policy dialog at once, and asks before discarding changes', async () => {
+    const { harness, stable } = await open();
+    const router = TestBed.inject(Router);
+    const escape = async () => {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await stable();
+    };
+
+    await router.navigateByUrl('/accounts/103/policies/new');
+    await stable();
+    await escape();
+    expect(router.url).toBe('/accounts/103');
+    expect(dialog()).toBeNull();
+
+    await router.navigateByUrl('/accounts/103/policies/new');
+    await stable();
+    await policyForm(TestbedHarnessEnvironment.documentRootLoader(harness.fixture)).choose(
+      'policy-status',
+      'Active',
+    );
+    // Cancel, not Escape: in jsdom the closed select panel never finishes its animation,
+    // so it stays the top overlay and takes the Escape key.
+    button(dialog() as HTMLElement, 'Cancel').click();
+    await stable();
+    expect(dialog()?.textContent).toContain('Discard your changes?');
+    expect(document.activeElement?.textContent?.trim()).toBe('Keep editing');
+    button(dialog() as HTMLElement, 'Keep editing').click();
+    await stable();
+    expect(dialog()?.textContent).not.toContain('Discard your changes?');
+
+    // Leaving the route (a link, the Back button) asks too. Not `whenStable`: the
+    // navigation waits for the answer.
+    const leaving = router.navigateByUrl('/accounts/103');
+    await wait(50);
+    expect(dialog()?.textContent).toContain('Discard your changes?');
+    button(dialog() as HTMLElement, 'Discard').click();
+    expect(await leaving).toBe(true);
+    await stable();
+    expect(router.url).toBe('/accounts/103');
+    expect(dialog()).toBeNull();
+  });
+
   it('keeps a viewer out of the policy dialog', async () => {
     TestBed.inject(Session).setRole('viewer');
     const { root, stable, toasts } = await open();

@@ -2,7 +2,7 @@ import { afterNextRender, Component, inject, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { Account } from '../../../core/models/account.model';
 import { closeModal } from '../../../core/routing/modal-outlet';
-import { routeDialog } from '../../../core/routing/route-dialog';
+import { DialogRouteHost, routeDialog } from '../../../core/routing/route-dialog';
 import { AccountForm } from '../account-form/account-form';
 
 /**
@@ -15,10 +15,14 @@ import { AccountForm } from '../account-form/account-form';
   selector: 'app-account-form-dialog',
   template: '',
 })
-export class AccountFormDialog {
+export class AccountFormDialog implements DialogRouteHost {
   private readonly dialog = routeDialog();
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
+
+  canLeave(): Promise<boolean> {
+    return this.dialog.canLeave();
+  }
 
   constructor() {
     afterNextRender(() =>

@@ -1,7 +1,7 @@
 import { Component, effect, inject, Injector, input, untracked } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Toaster } from '../../../core/notifications/toaster';
-import { routeDialog } from '../../../core/routing/route-dialog';
+import { DialogRouteHost, routeDialog } from '../../../core/routing/route-dialog';
 import { AccountStore } from '../account-store';
 import { PolicyForm, PolicyFormData } from '../policy-form/policy-form';
 
@@ -14,7 +14,7 @@ import { PolicyForm, PolicyFormData } from '../policy-form/policy-form';
   selector: 'app-policy-form-dialog',
   template: '',
 })
-export class PolicyFormDialog {
+export class PolicyFormDialog implements DialogRouteHost {
   /** Bound from the `:policyId` route param; absent when adding. */
   readonly policyId = input<string>();
 
@@ -50,6 +50,10 @@ export class PolicyFormDialog {
         }
       });
     });
+  }
+
+  canLeave(): Promise<boolean> {
+    return this.dialog.canLeave();
   }
 
   private open(data: PolicyFormData): void {

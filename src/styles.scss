@@ -144,8 +144,12 @@ input[type='search']::-webkit-search-cancel-button {
   cursor: pointer;
 }
 
+/* The ring is a box-shadow. The transparent outline is invisible here, but forced colors
+   mode (Windows High Contrast) drops box-shadows and paints outlines in a system color,
+   so focus stays visible there too. */
 :focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
   box-shadow: var(--focus-ring);
 }
 
