@@ -20,7 +20,8 @@
         }
         @default {
           @if (rows().length) {
-            <div class="table-scroller">
+            <!-- Focusable, so the keyboard can scroll the columns a narrow screen hides. -->
+            <div class="table-scroller" tabindex="0" role="region" aria-label="Work queue table">
               <table class="data-table" appRowArrowNav>
                 <caption class="visually-hidden">
                   {{

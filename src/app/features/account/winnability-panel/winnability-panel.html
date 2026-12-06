@@ -106,6 +106,7 @@
                 class="apply"
                 [attr.aria-disabled]="!canEdit() || null"
                 [attr.aria-describedby]="canEdit() ? null : 'apply-hint'"
+                [attr.title]="canEdit() ? null : 'Read-only role'"
                 (click)="canEdit() && apply.emit(item)"
               >
                 Apply<span class="visually-hidden">: {{ item.title }}</span>
@@ -115,7 +116,9 @@
         }
       </ul>
       @if (!canEdit()) {
-        <p id="apply-hint" class="hint">Read-only role: recommendations cannot be applied.</p>
+        <p id="apply-hint" class="visually-hidden">
+          Read-only role: recommendations cannot be applied.
+        </p>
       }
     </section>
   }

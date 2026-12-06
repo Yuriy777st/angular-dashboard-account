@@ -13,6 +13,7 @@ import { Session } from '../../../core/auth/session';
 import { Account, AccountOptions } from '../../../core/models/account.model';
 import { Toaster } from '../../../core/notifications/toaster';
 import { MODAL_OUTLET, NEW_ACCOUNT_DIALOG } from '../../../core/routing/modal-outlet';
+import { leaveDialogGuard } from '../../../core/routing/route-dialog';
 import { UNIQUE_NAME_DEBOUNCE_MS } from '../account-form/account-form-schema';
 import { ACCOUNT_ROUTES } from '../account.routes';
 import { ACCOUNT } from '../testing/account-fixtures';
@@ -51,6 +52,7 @@ describe('AccountFormDialog (modal outlet)', () => {
               path: NEW_ACCOUNT_DIALOG,
               outlet: MODAL_OUTLET,
               canActivate: [roleGuard('underwriter')],
+              canDeactivate: [leaveDialogGuard],
               component: AccountFormDialog,
             },
           ],
@@ -208,6 +210,33 @@ describe('AccountFormDialog (modal outlet)', () => {
     expect(router.url).toBe('/accounts/126');
     expect(dialog()).toBeNull();
     expect(toasts().at(-1)).toBe('Account Harbor Freight Holdings created.');
+  });
+
+  it('asks before discarding a changed form, on Escape and when leaving', async () => {
+    await showList('/accounts(modal:new-account)');
+    await answerDialogData();
+    const input = document.getElementById('account-name') as HTMLInputElement;
+    input.value = 'Harbor';
+    input.dispatchEvent(new Event('input'));
+    await wait(UNIQUE_NAME_DEBOUNCE_MS);
+    (await nextRequest(http, '/api/accounts/check-unique?name=Harbor')).flush({ unique: true });
+    await stable();
+
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await stable();
+    expect(dialog()?.textContent).toContain('Discard your changes?');
+    button(dialog(), 'Keep editing').click();
+    await stable();
+    expect(router.url).toBe('/accounts(modal:new-account)');
+
+    // Not `whenStable`: the navigation waits for the answer.
+    const leaving = router.navigateByUrl('/accounts?status=Active');
+    await wait(50);
+    expect(dialog()?.textContent).toContain('Discard your changes?');
+    button(dialog(), 'Discard').click();
+    expect(await leaving).toBe(true);
+    expect(dialog()).toBeNull();
+    http.expectOne(listRequest).flush([]);
   });
 
   it('keeps a read-only role on the page, without the dialog', async () => {

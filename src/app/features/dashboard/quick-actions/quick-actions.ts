@@ -10,7 +10,9 @@ const ACTIONS: readonly string[] = [
 
 /**
  * Shortcuts to other workflows. They change data, so a read-only (viewer) role sees them
- * disabled; `aria-disabled` keeps them focusable, so the reason can still be read.
+ * disabled; `aria-disabled` keeps them focusable, so the reason can still be read. The
+ * reason is not shown on the card: screen readers get it as the description, and the
+ * mouse as a tooltip.
  */
 @Component({
   selector: 'app-quick-actions',
@@ -25,6 +27,7 @@ const ACTIONS: readonly string[] = [
               class="action"
               [attr.aria-disabled]="canEdit() ? null : 'true'"
               [attr.aria-describedby]="canEdit() ? null : hintId"
+              [attr.title]="canEdit() ? null : 'Read-only role'"
               (click)="canEdit() && run.emit(action)"
             >
               {{ action }}
@@ -33,14 +36,15 @@ const ACTIONS: readonly string[] = [
         }
       </ul>
       @if (!canEdit()) {
-        <p class="hint" [id]="hintId">Read-only role: actions are disabled.</p>
+        <p class="visually-hidden" [id]="hintId">Read-only role: actions are disabled.</p>
       }
     </app-card>
   `,
   styles: `
     .actions {
       display: grid;
-      gap: var(--space-3);
+      /* Mockup: the buttons stand 5px apart. */
+      gap: var(--space-1);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -66,10 +70,6 @@ const ACTIONS: readonly string[] = [
         color: var(--color-text-muted);
         cursor: not-allowed;
       }
-    }
-    .hint {
-      color: var(--color-text-muted);
-      font-size: var(--font-size-sm);
     }
   `,
 })

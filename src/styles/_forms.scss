@@ -42,6 +42,18 @@
   }
 }
 
+/* Destructive actions ("Discard"). White on the danger red is 4.6:1. */
+.button--danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--color-danger);
+    filter: brightness(0.92);
+  }
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -88,11 +100,6 @@
   &:empty {
     min-height: 0;
   }
-}
-
-.hint {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
 }
 
 /* Round icon-only button (row menus); the accessible name comes from aria-label. */

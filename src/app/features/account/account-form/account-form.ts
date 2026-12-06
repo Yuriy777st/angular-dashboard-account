@@ -9,6 +9,7 @@ import {
   Injector,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FieldTree, form, FormField, ReadonlyFieldTree, submit } from '@angular/forms/signals';
@@ -23,7 +24,9 @@ import { UsersApi } from '../../../core/api/users-api';
 import { httpErrorMessage } from '../../../core/http/http-error-message';
 import { Account, APPETITES } from '../../../core/models/account.model';
 import { Toaster } from '../../../core/notifications/toaster';
+import { ClosableDialog } from '../../../core/routing/route-dialog';
 import { dataOf, LOADING, toLoadState } from '../../../core/state/load-state';
+import { DiscardConfirm } from '../../../shared/ui/discard-confirm/discard-confirm';
 import { accountFormSchema, emptyAccountForm, toAccountDraft } from './account-form-schema';
 
 /**
@@ -48,17 +51,25 @@ const startOfToday = (): Date => {
  */
 @Component({
   selector: 'app-account-form',
-  imports: [FormField, MatFormFieldModule, MatInputModule, MatSelectModule, MatDatepickerModule],
+  imports: [
+    FormField,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    DiscardConfirm,
+  ],
   // Datepicker values are plain `Date` objects, shown in the app locale (M/d/yyyy).
   providers: [provideNativeDateAdapter()],
   templateUrl: './account-form.html',
   styleUrl: './account-form.scss',
 })
-export class AccountForm {
+export class AccountForm implements ClosableDialog {
   private readonly api = inject(AccountsApi);
   private readonly dialogRef = inject<DialogRef<Account, AccountForm>>(DialogRef);
   private readonly toaster = inject(Toaster);
   private readonly injector = inject(Injector);
+  private readonly discard = viewChild.required(DiscardConfirm);
 
   protected readonly titleId = 'account-dialog-title';
   protected readonly appetites = APPETITES;
@@ -98,11 +109,6 @@ export class AccountForm {
       untracked(() => {
         if (!this.model().underwriter) this.model.update((m) => ({ ...m, underwriter: name }));
       });
-    });
-
-    // Escape and the backdrop do not close the dialog while it saves.
-    effect(() => {
-      this.dialogRef.disableClose = this.saving();
     });
   }
 
@@ -150,8 +156,18 @@ export class AccountForm {
     });
   }
 
-  protected cancel(): void {
-    this.dialogRef.close();
+  hasChanges(): boolean {
+    return this.accountForm().dirty();
+  }
+
+  /** Closes at once when nothing changed; otherwise asks whether to discard the changes. */
+  canClose(): Promise<boolean> {
+    if (this.saving()) return Promise.resolve(false);
+    return this.hasChanges() ? this.discard().ask() : Promise.resolve(true);
+  }
+
+  protected async cancel(): Promise<void> {
+    if (await this.canClose()) this.dialogRef.close();
   }
 
   private focusFirstInvalid(): void {

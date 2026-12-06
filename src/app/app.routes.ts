@@ -1,6 +1,7 @@
 import { Route, Routes } from '@angular/router';
 import { roleGuard } from './core/auth/role-guard';
 import { MODAL_OUTLET, NEW_ACCOUNT_DIALOG } from './core/routing/modal-outlet';
+import { leaveDialogGuard } from './core/routing/route-dialog';
 
 const comingSoon = (path: string, heading: string): Route => ({
   path,
@@ -32,6 +33,7 @@ export const routes: Routes = [
     outlet: MODAL_OUTLET,
     title: 'New account',
     canActivate: [roleGuard('underwriter')],
+    canDeactivate: [leaveDialogGuard],
     loadComponent: () =>
       import('./features/account/account-form-dialog/account-form-dialog').then(
         (m) => m.AccountFormDialog,

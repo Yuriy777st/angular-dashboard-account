@@ -1,8 +1,10 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  padding-top: var(--space-5);
+  /* Mockup: 40px between the top cards and My accounts. */
+  gap: calc(var(--space-8) + var(--space-2));
+  /* The cards start right under the main navigation, as in the mockup. */
+  padding-top: 0;
 }
 
 /* Mockup at 1920px: work queue 1035px, goals 286px, quick actions and news 286px. */

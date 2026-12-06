@@ -44,13 +44,16 @@
         class="tool tool--primary"
         [attr.aria-disabled]="store.canEdit() ? null : 'true'"
         [attr.aria-describedby]="store.canEdit() ? null : 'policies-hint'"
+        [attr.title]="store.canEdit() ? null : 'Read-only role'"
         (click)="create()"
       >
         + New<span class="visually-hidden"> policy</span>
       </button>
     </div>
     @if (!store.canEdit()) {
-      <p id="policies-hint" class="hint">Read-only role: policies cannot be added or edited.</p>
+      <p id="policies-hint" class="visually-hidden">
+        Read-only role: policies cannot be added or edited.
+      </p>
     }
 
     @switch (store.policies().status) {
@@ -166,7 +169,7 @@
                           [cdkMenuTriggerData]="{ $implicit: policy }"
                           [attr.aria-label]="'Actions for policy ' + policy.policyNo"
                         >
-                          <app-icon name="more-vertical" [size]="20" />
+                          <app-icon name="more-circle" [size]="26" />
                         </button>
                       </td>
                     </tr>

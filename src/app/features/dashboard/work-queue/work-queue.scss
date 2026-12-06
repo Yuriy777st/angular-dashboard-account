@@ -7,8 +7,9 @@ app-card {
 }
 
 .table-scroller {
-  /* About six rows, as in the mockup; the rest scrolls under the sticky header. */
-  max-height: 420px;
+  /* Six rows, as in the mockup (a 33px header and 60px rows); the rest scrolls under the
+     sticky header. */
+  max-height: 393px;
   /* Room for the scrollbar is kept even when a short queue needs none, so switching tabs
      does not shift the columns. */
   scrollbar-gutter: stable;

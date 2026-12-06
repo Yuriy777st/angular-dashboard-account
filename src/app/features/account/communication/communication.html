@@ -172,6 +172,7 @@
                       class="button"
                       [attr.aria-disabled]="store.canEdit() ? null : 'true'"
                       [attr.aria-describedby]="store.canEdit() ? null : 'reply-hint'"
+                      [attr.title]="store.canEdit() ? null : 'Read-only role'"
                       (click)="startReply(message)"
                     >
                       Reply<span class="visually-hidden">: {{ message.subject }}</span>
@@ -183,7 +184,7 @@
           </ul>
         }
         @if (!store.canEdit()) {
-          <p id="reply-hint" class="hint">Read-only role: replies are disabled.</p>
+          <p id="reply-hint" class="visually-hidden">Read-only role: replies are disabled.</p>
         }
       }
     }
