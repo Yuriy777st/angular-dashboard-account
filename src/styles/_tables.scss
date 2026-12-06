@@ -80,15 +80,15 @@
   }
 }
 
-/* The main link of a row; the RowLink directive makes the rest of the row clickable too. */
+/*
+ * The main link of a row; the RowLink directive makes the rest of the row clickable too.
+ * The whole row shows the hover, so the link has no underline of its own. It stays a link
+ * for the keyboard and screen readers.
+ */
 .row-link {
   display: block;
   color: var(--color-text-strong);
   text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 /* One line with an ellipsis; the Truncate directive adds the full text as a tooltip. */
