@@ -9,6 +9,9 @@ import { Truncate } from './truncate';
 class Host {}
 
 describe('Truncate', () => {
+  // jsdom does not measure ranges; one test adds a fake measurement.
+  afterEach(() => delete (Range.prototype as Partial<Range>).getBoundingClientRect);
+
   async function setup(scrollWidth: number, clientWidth: number) {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
@@ -25,6 +28,20 @@ describe('Truncate', () => {
     span.dispatchEvent(new MouseEvent('mouseenter'));
 
     expect(span.classList).toContain('truncate');
+    expect(span.title).toBe('Alliance Healthcare Systems');
+  });
+
+  it('shows the tooltip when the text is cut by less than a whole pixel', async () => {
+    // scrollWidth and clientWidth round both to 159, but the ellipsis is shown.
+    const span = await setup(159, 159);
+    vi.spyOn(span, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 158.91, 20));
+    Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
+      value: () => new DOMRect(0, 0, 159.23, 20),
+      configurable: true,
+    });
+
+    span.dispatchEvent(new MouseEvent('mouseenter'));
+
     expect(span.title).toBe('Alliance Healthcare Systems');
   });
 
