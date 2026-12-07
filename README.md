@@ -234,7 +234,7 @@ Two forms on purpose, to show both approaches.
 
 ## Testing and CI
 
-- **197 unit tests in 58 files** (Vitest). They test behaviour: stores and URL syncing,
+- **199 unit tests in 58 files** (Vitest). They test behaviour: stores and URL syncing,
   validators (including debounce and cancellation), domain calculations, interceptors, the
   resolver and the guard, directives, and integration tests of the Account page and the
   dialogs through `RouterTestingHarness`, `HttpTestingController` and Material component
