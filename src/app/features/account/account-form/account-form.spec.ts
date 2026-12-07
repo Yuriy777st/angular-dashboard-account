@@ -7,8 +7,10 @@ import { AccountsApi } from '../../../core/api/accounts-api';
 import { UsersApi } from '../../../core/api/users-api';
 import { Account } from '../../../core/models/account.model';
 import { User } from '../../../core/models/user.model';
+import { nextRequest } from '../../../../testing/next-request';
+import { OPTIONS } from '../testing/account-fixtures';
 import { AccountForm } from './account-form';
-import { AccountFormModel } from './account-form-schema';
+import { AccountFormModel, UNIQUE_NAME_DEBOUNCE_MS } from './account-form-schema';
 
 /** The protected members the tests drive, as the template does. */
 interface AccountFormInternals {
@@ -26,12 +28,7 @@ describe('AccountForm', () => {
     create = vi.fn<AccountsApi['create']>((draft) => of({ id: 1, ...draft } as Account));
     close = vi.fn();
     const api: Partial<AccountsApi> = {
-      options$: of({
-        segments: ['Retail'],
-        lines: ['Property'],
-        brokers: ['Aon'],
-        underwriters: [],
-      }),
+      options$: of(OPTIONS),
       uniqueNameRequest: (name) => ({ url: '/api/accounts/check-unique', params: { name } }),
       create,
     };
@@ -59,10 +56,10 @@ describe('AccountForm', () => {
     const form = fixture.componentInstance as unknown as AccountFormInternals;
     form.model.set({
       name: 'New Co',
-      segment: 'Retail',
-      line: 'Property',
-      broker: 'Aon',
-      underwriter: 'Laura Mendes',
+      segment: OPTIONS.segments[0],
+      line: OPTIONS.lines[0],
+      broker: OPTIONS.brokers[0],
+      underwriter: OPTIONS.underwriters[0],
       renewalDate: nextYear,
       appetite: 'High',
     });
@@ -70,11 +67,11 @@ describe('AccountForm', () => {
     return form;
   };
 
-  /** Answers the debounced name check once it is sent. */
-  const answerNameCheck = () =>
-    vi.waitFor(() =>
-      http.expectOne((req) => req.url === '/api/accounts/check-unique').flush({ unique: true }),
-    );
+  /** Answers the name check, sent once the debounce has passed. */
+  const answerNameCheck = async () => {
+    await new Promise((resolve) => setTimeout(resolve, UNIQUE_NAME_DEBOUNCE_MS));
+    (await nextRequest(http, '/api/accounts/check-unique?name=New%20Co')).flush({ unique: true });
+  };
 
   it('creates once when saved twice while the name check runs', async () => {
     const form = await start();

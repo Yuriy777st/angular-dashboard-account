@@ -10,23 +10,16 @@ import { provideRouter, Router, RouterOutlet, withComponentInputBinding } from '
 import { nextRequest } from '../../../../testing/next-request';
 import { roleGuard } from '../../../core/auth/role-guard';
 import { Session } from '../../../core/auth/session';
-import { Account, AccountOptions } from '../../../core/models/account.model';
+import { Account } from '../../../core/models/account.model';
 import { Toaster } from '../../../core/notifications/toaster';
 import { MODAL_OUTLET, NEW_ACCOUNT_DIALOG } from '../../../core/routing/modal-outlet';
 import { leaveDialogGuard } from '../../../core/routing/route-dialog';
 import { UNIQUE_NAME_DEBOUNCE_MS } from '../account-form/account-form-schema';
 import { ACCOUNT_ROUTES } from '../account.routes';
-import { ACCOUNT } from '../testing/account-fixtures';
+import { ACCOUNT, OPTIONS } from '../testing/account-fixtures';
 import { AccountFormDialog } from './account-form-dialog';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const OPTIONS: AccountOptions = {
-  segments: ['Retail', 'Shipping/Logistics'],
-  lines: ['Marine Cargo', 'Property'],
-  brokers: ['Lockton', 'Marsh McLennan'],
-  underwriters: ['Arthur Reed', 'Kate Johnson'],
-};
 
 /** The app shell's outlets: the page, and the modal outlet for dialogs over it. */
 @Component({

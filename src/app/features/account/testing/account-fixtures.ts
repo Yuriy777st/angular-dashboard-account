@@ -1,4 +1,4 @@
-import { Account } from '../../../core/models/account.model';
+import { Account, AccountOptions } from '../../../core/models/account.model';
 import { Message } from '../../../core/models/message.model';
 import { Policy } from '../../../core/models/policy.model';
 import { Winnability } from '../../../core/models/winnability.model';
@@ -125,3 +125,11 @@ export const MESSAGES: Message[] = [
 
 /** Accounts of the segment: the market average of 82 and 54 is 68. */
 export const SEGMENT_ACCOUNTS = [ACCOUNT, { ...ACCOUNT, id: 111, winnabilityScore: 54 }];
+
+/** Choices of the add account form. */
+export const OPTIONS: AccountOptions = {
+  segments: ['Retail', 'Shipping/Logistics'],
+  lines: ['Marine Cargo', 'Property'],
+  brokers: ['Lockton', 'Marsh McLennan'],
+  underwriters: ['Arthur Reed', 'Kate Johnson'],
+};

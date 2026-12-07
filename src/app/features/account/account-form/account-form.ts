@@ -94,8 +94,7 @@ export class AccountForm implements ClosableDialog {
 
   protected readonly saving = computed(() => this.accountForm().submitting());
   /** From the submit until the server answers, including the wait for the name check. */
-  private readonly submitStarted = signal(false);
-  protected readonly submitBusy = computed(() => this.submitStarted() || this.saving());
+  protected readonly submitting = signal(false);
   protected readonly checkingName = computed(() => this.accountForm.name().pending());
   protected readonly serverError = signal('');
 
@@ -125,12 +124,12 @@ export class AccountForm implements ClosableDialog {
 
   protected async save(): Promise<void> {
     // Set before the wait below, so a second Enter or click cannot start another create.
-    if (this.submitBusy()) return;
-    this.submitStarted.set(true);
+    if (this.submitting()) return;
+    this.submitting.set(true);
     try {
       await this.validateAndCreate();
     } finally {
-      this.submitStarted.set(false);
+      this.submitting.set(false);
     }
   }
 
@@ -175,7 +174,7 @@ export class AccountForm implements ClosableDialog {
 
   /** Closes at once when nothing changed; otherwise asks whether to discard the changes. */
   canClose(): Promise<boolean> {
-    if (this.submitBusy()) return Promise.resolve(false);
+    if (this.submitting()) return Promise.resolve(false);
     return this.hasChanges() ? this.discard().ask() : Promise.resolve(true);
   }
 
