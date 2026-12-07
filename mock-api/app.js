@@ -193,23 +193,34 @@ function createApp(options = {}) {
     res.status(201).json(account);
   });
 
+  /**
+   * Policy numbers of writes still in flight. The json-server router does not store a write
+   * in the same tick as this check, so two requests at once would both pass it.
+   * @type {Set<string>}
+   */
+  const policyNosInFlight = new Set();
+
   api.use('/policies', (req, res, next) => {
     if (req.method !== 'POST' && req.method !== 'PUT' && req.method !== 'PATCH') return next();
     const id = Number(req.path.split('/')[1]);
     const body = req.body ?? {};
+    if (req.method === 'POST' && !db.get('accounts').some({ id: body.accountId }).value()) {
+      return fail(res, 400, 'Unknown account');
+    }
     if (req.method !== 'PATCH' || 'policyNo' in body) {
       const policyNo = String(body.policyNo ?? '');
       if (!POLICY_NO_PATTERN.test(policyNo)) {
         return fail(res, 400, 'Policy number must contain 7 or 8 digits');
       }
-      const duplicate = db
-        .get('policies')
-        .some((p) => p.policyNo === policyNo && p.id !== id)
-        .value();
+      const duplicate =
+        policyNosInFlight.has(policyNo) ||
+        db
+          .get('policies')
+          .some((p) => p.policyNo === policyNo && p.id !== id)
+          .value();
       if (duplicate) return fail(res, 409, `Policy number ${policyNo} already exists`);
-    }
-    if (req.method === 'POST' && !db.get('accounts').some({ id: body.accountId }).value()) {
-      return fail(res, 400, 'Unknown account');
+      policyNosInFlight.add(policyNo);
+      res.on('close', () => policyNosInFlight.delete(policyNo));
     }
     next();
   });
