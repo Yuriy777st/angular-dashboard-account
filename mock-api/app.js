@@ -14,6 +14,7 @@
  * - POST /accounts takes the fields a user enters and fills the rest (account number, stage,
  *   compliance checklist, zero premiums, a neutral winnability record)
  * - POST /policies and PATCH /policies/:id validate the policy number and store the policy
+ * - PATCH /winnability/:accountId/recommendations/:id { applied } -> the recommendation
  *
  * Mock behaviour:
  * - every request needs `Authorization: Bearer mock-<role>`; `viewer` may only read (403 on writes);
@@ -248,6 +249,21 @@ function createApp(options = {}) {
       res.json(policy);
     };
   }
+
+  /** Marks one recommendation of an account applied or not: `{ applied }` -> the recommendation. */
+  api.patch('/winnability/:accountId/recommendations/:id', (req, res) => {
+    const accountId = Number(req.params['accountId']);
+    const id = Number(req.params['id']);
+    const applied = req.body?.applied;
+    if (typeof applied !== 'boolean') return fail(res, 400, 'applied must be true or false');
+    const recommendation = db
+      .get('winnability')
+      .find({ accountId })
+      .get('recommendations')
+      .find({ id });
+    if (!recommendation.value()) return fail(res, 404, 'Not found');
+    res.json(recommendation.assign({ applied }).write());
+  });
 
   api.use(router);
   app.use('/api', api);

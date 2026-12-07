@@ -155,37 +155,17 @@ export class AccountStore {
   }
 
   /**
-   * Marks a recommendation as applied, optimistically. The server stores the whole list,
-   * so the requests go one at a time, and each one sends what the server has plus its own
-   * change, never another change still waiting. A failure then reverts only this
-   * recommendation, and the screen matches the server.
+   * Marks a recommendation as applied, optimistically. The server changes just this
+   * recommendation, so a failure reverts just it, and others applied meanwhile stay.
    */
   async applyRecommendation(recommendation: Recommendation): Promise<void> {
-    if (!dataOf(this.winnability())) return;
-    this.setApplied(recommendation.id, true);
-    this.waitingRecommendations.add(recommendation.id);
-    const send = () => this.sendRecommendation(recommendation);
-    const sent = this.recommendationQueue.then(send);
-    this.recommendationQueue = sent;
-    await sent;
-  }
-
-  /** Changes shown on screen whose requests have not been sent yet. */
-  private readonly waitingRecommendations = new Set<Recommendation['id']>();
-  private recommendationQueue = Promise.resolve();
-
-  private async sendRecommendation(recommendation: Recommendation): Promise<void> {
-    this.waitingRecommendations.delete(recommendation.id);
     const current = dataOf(this.winnability());
     if (!current) return;
-    const recommendations = current.recommendations.map((item) => {
-      if (item.id === recommendation.id) return { ...item, applied: true };
-      return this.waitingRecommendations.has(item.id) ? { ...item, applied: false } : item;
-    });
+    this.setApplied(recommendation.id, true);
 
     try {
       await firstValueFrom(
-        this.accountsApi.updateRecommendations(current.accountId, recommendations),
+        this.accountsApi.setRecommendationApplied(current.accountId, recommendation.id, true),
       );
       this.toaster.success('Recommendation applied.');
     } catch (error) {

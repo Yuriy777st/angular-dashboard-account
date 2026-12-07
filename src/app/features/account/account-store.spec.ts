@@ -1,14 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-  TestRequest,
-} from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';
 import { Policy, PolicyDraft } from '../../core/models/policy.model';
-import { Recommendation, Winnability } from '../../core/models/winnability.model';
+import { Recommendation } from '../../core/models/winnability.model';
 import { dataOf } from '../../core/state/load-state';
 import { AccountStore } from './account-store';
 import { ACCOUNT, POLICIES, WINNABILITY } from './testing/account-fixtures';
@@ -16,20 +12,8 @@ import { ACCOUNT, POLICIES, WINNABILITY } from './testing/account-fixtures';
 const POLICIES_URL = `/api/accounts/${ACCOUNT.id}/policies`;
 const WINNABILITY_URL = `/api/winnability/${ACCOUNT.id}`;
 
-const draft = (policyNo: string): PolicyDraft => ({
-  accountId: ACCOUNT.id,
-  policyNo,
-  line: 'Marine Cargo',
-  status: 'Active',
-  effective: '2026-06-30',
-  expiration: '2027-06-30',
-  expiringTech: 1000,
-  expiringPremium: 1000,
-  renewalToTech: 1000,
-  renewalTech: 1000,
-  renewalPremium: 1000,
-  lossRatio: null,
-});
+/** A policy like the first fixture, with another number; the store ignores its id. */
+const draft = (policyNo: string): PolicyDraft => ({ ...POLICIES[0], policyNo });
 
 const serverError = { status: 500, statusText: 'Server Error' };
 
@@ -123,20 +107,10 @@ describe('AccountStore', () => {
 
     it('keeps a recommendation applied when another one fails', async () => {
       loadPolicies();
-      const winnability: Winnability = {
+      http.expectOne(WINNABILITY_URL).flush({
         ...structuredClone(WINNABILITY),
         recommendations: [recommendation(1), recommendation(2)],
-      };
-      http.expectOne(WINNABILITY_URL).flush(winnability);
-
-      const sentApplied = (request: TestRequest) =>
-        (request.request.body as Pick<Winnability, 'recommendations'>).recommendations.map(
-          (item) => [item.id, item.applied],
-        );
-
-      /** The next request, once the queue has sent it. */
-      const nextPatch = () =>
-        vi.waitFor(() => http.expectOne({ method: 'PATCH', url: WINNABILITY_URL }));
+      });
 
       const first = store.applyRecommendation(recommendation(1));
       const second = store.applyRecommendation(recommendation(2));
@@ -145,22 +119,11 @@ describe('AccountStore', () => {
         [2, true],
       ]);
 
-      // One request at a time, each without the change still waiting behind it.
-      const firstPatch = await nextPatch();
-      expect(sentApplied(firstPatch)).toEqual([
-        [1, true],
-        [2, false],
-      ]);
-      firstPatch.flush(null, serverError);
-      await first;
-
-      const secondPatch = await nextPatch();
-      expect(sentApplied(secondPatch)).toEqual([
-        [1, false],
-        [2, true],
-      ]);
-      secondPatch.flush(winnability);
-      await second;
+      http.expectOne(`${WINNABILITY_URL}/recommendations/1`).flush(null, serverError);
+      http
+        .expectOne(`${WINNABILITY_URL}/recommendations/2`)
+        .flush({ ...recommendation(2), applied: true });
+      await Promise.all([first, second]);
 
       expect(applied()).toEqual([
         [1, false],
