@@ -5,7 +5,7 @@
       type="button"
       class="icon-button"
       aria-label="Close"
-      [disabled]="saving()"
+      [disabled]="submitting()"
       (click)="cancel()"
     >
       <span aria-hidden="true">×</span>
@@ -139,10 +139,10 @@
   <app-discard-confirm />
 
   <footer class="dialog__actions">
-    <button type="button" class="button button--ghost" [disabled]="saving()" (click)="cancel()">
+    <button type="button" class="button button--ghost" [disabled]="submitting()" (click)="cancel()">
       Cancel
     </button>
-    <button type="submit" class="button" [attr.aria-busy]="saving()" [disabled]="saving()">
+    <button type="submit" class="button" [attr.aria-busy]="submitting()" [disabled]="submitting()">
       @if (saving()) {
         <span class="spinner" aria-hidden="true"></span>
         Saving…

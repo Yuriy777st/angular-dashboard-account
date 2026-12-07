@@ -143,6 +143,9 @@ export class PolicyForm implements ClosableDialog {
   protected readonly checkingNumber = computed(
     () => this.status() === 'PENDING' && this.form.controls.policyNo.pending,
   );
+  /** From the submit until the server answers, including the wait for the number check. */
+  protected readonly submitting = signal(false);
+  /** While the server saves: the fields are locked. */
   protected readonly saving = signal(false);
   /** Why the server refused the last save. */
   protected readonly serverError = signal<string | null>(null);
@@ -200,7 +203,17 @@ export class PolicyForm implements ClosableDialog {
   }
 
   async submit(): Promise<void> {
-    if (this.saving()) return;
+    // Set before the wait below, so a second Enter or click cannot start another save.
+    if (this.submitting()) return;
+    this.submitting.set(true);
+    try {
+      await this.validateAndSave();
+    } finally {
+      this.submitting.set(false);
+    }
+  }
+
+  private async validateAndSave(): Promise<void> {
     this.serverError.set(null);
     if (this.form.pending) {
       await firstValueFrom(this.form.statusChanges.pipe(filter((s) => s !== 'PENDING')));
@@ -234,7 +247,7 @@ export class PolicyForm implements ClosableDialog {
 
   /** Closes at once when nothing changed; otherwise asks whether to discard the changes. */
   canClose(): Promise<boolean> {
-    if (this.saving()) return Promise.resolve(false);
+    if (this.submitting()) return Promise.resolve(false);
     return this.hasChanges() ? this.discard().ask() : Promise.resolve(true);
   }
 
