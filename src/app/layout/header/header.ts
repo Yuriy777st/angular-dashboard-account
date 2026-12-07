@@ -43,7 +43,10 @@ export class Header {
   protected readonly user = toSignal(inject(UsersApi).me$.pipe(catchError(() => of(undefined))));
   protected readonly openTasks = toSignal(
     inject(WorkQueueApi).items$.pipe(
-      map((items) => items.filter((item) => item.queue === 'assigned').length),
+      map(
+        (items) =>
+          items.filter((item) => item.queue === 'assigned' && item.status !== 'Completed').length,
+      ),
       catchError(() => of(undefined)),
     ),
   );
