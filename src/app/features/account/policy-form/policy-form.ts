@@ -230,6 +230,10 @@ export class PolicyForm implements ClosableDialog {
       this.focusFirstInvalid();
       return;
     }
+    if (this.isUnchanged()) {
+      this.dialogRef.close(false);
+      return;
+    }
 
     this.saving.set(true);
     // The fieldsets are disabled while saving (and `canClose` refuses); the form itself
@@ -278,6 +282,17 @@ export class PolicyForm implements ClosableDialog {
       renewalPremium: value.renewalPremium ?? 0,
       lossRatio: value.lossRatio,
     };
+  }
+
+  /**
+   * Editing, and every value is still the policy's own (even if fields were changed and
+   * changed back): there is nothing to save, so no request and no "updated" toast.
+   */
+  private isUnchanged(): boolean {
+    const policy = this.data.policy;
+    if (!policy) return false;
+    const draft = this.toDraft();
+    return (Object.keys(draft) as (keyof PolicyDraft)[]).every((key) => draft[key] === policy[key]);
   }
 
   private focusFirstInvalid(): void {

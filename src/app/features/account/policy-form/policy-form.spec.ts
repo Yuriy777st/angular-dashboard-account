@@ -86,6 +86,17 @@ describe('PolicyForm', () => {
       return fixture.componentInstance;
     };
 
+    it('closes without saving when nothing changed, even after a change was undone', async () => {
+      const form = await openEdit();
+      form.form.controls.renewalPremium.setValue(1);
+      form.form.controls.renewalPremium.setValue(policy.renewalPremium);
+
+      await form.submit();
+
+      expect(savePolicy).not.toHaveBeenCalled();
+      expect(close).toHaveBeenCalledWith(false);
+    });
+
     it('saves a changed policy', async () => {
       const form = await openEdit();
       form.form.controls.renewalPremium.setValue(policy.renewalPremium + 1000);
