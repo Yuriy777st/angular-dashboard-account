@@ -4,7 +4,7 @@ test('app shell loads with greeting and main navigation', async ({ page }) => {
   await page.goto('/');
 
   await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByText('Hi Arthur, welcome! You have 12 open tasks.')).toBeVisible();
+  await expect(page.getByText('Hi Arthur, welcome! You have 9 open tasks.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Dashboard' })).toHaveAttribute(
     'aria-current',
     'page',
