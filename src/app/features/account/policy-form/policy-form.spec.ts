@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 import { PoliciesApi } from '../../../core/api/policies-api';
 import { Account } from '../../../core/models/account.model';
 import { AccountStore, SaveResult } from '../account-store';
+import { POLICIES } from '../testing/account-fixtures';
 import { PolicyForm, PolicyFormData } from './policy-form';
 
 describe('PolicyForm', () => {
@@ -73,5 +74,29 @@ describe('PolicyForm', () => {
     const submitted = form.submit();
     expect(await form.canClose()).toBe(false);
     await submitted;
+  });
+
+  describe('editing', () => {
+    const policy = { ...POLICIES[1], accountId: 101 };
+
+    const openEdit = async () => {
+      TestBed.overrideProvider(DIALOG_DATA, { useValue: { policy } satisfies PolicyFormData });
+      const fixture = TestBed.createComponent(PolicyForm);
+      await fixture.whenStable();
+      return fixture.componentInstance;
+    };
+
+    it('saves a changed policy', async () => {
+      const form = await openEdit();
+      form.form.controls.renewalPremium.setValue(policy.renewalPremium + 1000);
+
+      await form.submit();
+
+      expect(savePolicy).toHaveBeenCalledWith(
+        expect.objectContaining({ renewalPremium: policy.renewalPremium + 1000 }),
+        policy.id,
+      );
+      expect(close).toHaveBeenCalledWith(true);
+    });
   });
 });

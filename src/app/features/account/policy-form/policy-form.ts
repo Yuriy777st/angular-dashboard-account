@@ -216,7 +216,14 @@ export class PolicyForm implements ClosableDialog {
   private async validateAndSave(): Promise<void> {
     this.serverError.set(null);
     if (this.form.pending) {
-      await firstValueFrom(this.form.statusChanges.pipe(filter((s) => s !== 'PENDING')));
+      const settled = firstValueFrom(this.form.statusChanges.pipe(filter((s) => s !== 'PENDING')));
+      // A check the form directive started when the field rendered reports its end without
+      // a status event, so the wait above would never end: run pending checks again, with
+      // events this time.
+      for (const control of Object.values(this.form.controls)) {
+        if (control.pending) control.updateValueAndValidity();
+      }
+      await settled;
     }
     if (this.form.invalid) {
       this.form.markAllAsTouched();
