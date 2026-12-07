@@ -26,12 +26,14 @@ describe('NavigationProgress', () => {
     await router.navigateByUrl('/');
     await fixture.whenStable();
 
+    // The navigation is pending, so whenStable() would wait for it: render directly.
     const navigation = router.navigateByUrl('/slow');
-    await fixture.whenStable();
+    await wait(0);
+    fixture.detectChanges();
     expect(bar()).toBeNull();
 
     await wait(PROGRESS_DELAY_MS + 50);
-    await fixture.whenStable();
+    fixture.detectChanges();
     expect(bar()?.getAttribute('aria-label')).toBe('Loading page');
 
     release.next(true);

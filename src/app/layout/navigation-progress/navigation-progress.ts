@@ -40,7 +40,9 @@ export class NavigationProgress {
       map((event) => event instanceof NavigationStart),
       distinctUntilChanged(),
       // Shown only once the navigation has taken a moment; hidden as soon as it ends.
-      switchMap((started) => (started ? timer(PROGRESS_DELAY_MS).pipe(map(() => true)) : of(false))),
+      switchMap((started) =>
+        started ? timer(PROGRESS_DELAY_MS).pipe(map(() => true)) : of(false),
+      ),
     ),
     { initialValue: false },
   );
