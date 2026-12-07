@@ -30,9 +30,10 @@ describe('Header', () => {
 
   afterEach(() => http.verify());
 
-  const queueItem = (queue: WorkQueueItem['queue']) => ({ queue }) as WorkQueueItem;
+  const queueItem = (queue: WorkQueueItem['queue'], status: WorkQueueItem['status'] = 'New') =>
+    ({ queue, status }) as WorkQueueItem;
 
-  it('greets the user and counts the tasks assigned to them', async () => {
+  it('greets the user and counts the open tasks assigned to them', async () => {
     const fixture = TestBed.createComponent(Header);
     const host = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
@@ -41,7 +42,12 @@ describe('Header', () => {
     http.expectOne('/api/me').flush({ id: 1, firstName: 'Arthur', lastName: 'Reed', title: '' });
     http
       .expectOne((r) => r.url === '/api/workQueue')
-      .flush([queueItem('assigned'), queueItem('referrals'), queueItem('assigned')]);
+      .flush([
+        queueItem('assigned'),
+        queueItem('referrals'),
+        queueItem('assigned', 'Pending Review'),
+        queueItem('assigned', 'Completed'),
+      ]);
     await fixture.whenStable();
 
     expect(host.querySelector('.header__greeting')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(

@@ -1,5 +1,6 @@
 import { lossRatioBand } from './loss-ratio';
 import { winnabilityLevel } from './winnability';
+import { isOpenTask } from './work-queue';
 
 describe('lossRatioBand', () => {
   it.each([
@@ -22,5 +23,14 @@ describe('winnabilityLevel', () => {
     [30, 1, 'Weak'],
   ] as const)('maps %d to %d dots, "%s"', (score, level, label) => {
     expect(winnabilityLevel(score)).toEqual({ level, label });
+  });
+});
+
+describe('isOpenTask', () => {
+  it('counts assigned tasks that are not completed', () => {
+    expect(isOpenTask({ queue: 'assigned', status: 'New' })).toBe(true);
+    expect(isOpenTask({ queue: 'assigned', status: 'Pending Review' })).toBe(true);
+    expect(isOpenTask({ queue: 'assigned', status: 'Completed' })).toBe(false);
+    expect(isOpenTask({ queue: 'referrals', status: 'New' })).toBe(false);
   });
 });

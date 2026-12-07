@@ -143,6 +143,9 @@ export class PolicyForm implements ClosableDialog {
   protected readonly checkingNumber = computed(
     () => this.status() === 'PENDING' && this.form.controls.policyNo.pending,
   );
+  /** From the submit until the server answers, including the wait for the number check. */
+  protected readonly submitting = signal(false);
+  /** While the server saves: the fields are locked. */
   protected readonly saving = signal(false);
   /** Why the server refused the last save. */
   protected readonly serverError = signal<string | null>(null);
@@ -200,14 +203,35 @@ export class PolicyForm implements ClosableDialog {
   }
 
   async submit(): Promise<void> {
-    if (this.saving()) return;
+    // Set before the wait below, so a second Enter or click cannot start another save.
+    if (this.submitting()) return;
+    this.submitting.set(true);
+    try {
+      await this.validateAndSave();
+    } finally {
+      this.submitting.set(false);
+    }
+  }
+
+  private async validateAndSave(): Promise<void> {
     this.serverError.set(null);
     if (this.form.pending) {
-      await firstValueFrom(this.form.statusChanges.pipe(filter((s) => s !== 'PENDING')));
+      const settled = firstValueFrom(this.form.statusChanges.pipe(filter((s) => s !== 'PENDING')));
+      // A check the form directive started when the field rendered reports its end without
+      // a status event, so the wait above would never end: run pending checks again, with
+      // events this time.
+      for (const control of Object.values(this.form.controls)) {
+        if (control.pending) control.updateValueAndValidity();
+      }
+      await settled;
     }
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.focusFirstInvalid();
+      return;
+    }
+    if (this.isUnchanged()) {
+      this.dialogRef.close(false);
       return;
     }
 
@@ -234,7 +258,7 @@ export class PolicyForm implements ClosableDialog {
 
   /** Closes at once when nothing changed; otherwise asks whether to discard the changes. */
   canClose(): Promise<boolean> {
-    if (this.saving()) return Promise.resolve(false);
+    if (this.submitting()) return Promise.resolve(false);
     return this.hasChanges() ? this.discard().ask() : Promise.resolve(true);
   }
 
@@ -258,6 +282,17 @@ export class PolicyForm implements ClosableDialog {
       renewalPremium: value.renewalPremium ?? 0,
       lossRatio: value.lossRatio,
     };
+  }
+
+  /**
+   * Editing, and every value is still the policy's own (even if fields were changed and
+   * changed back): there is nothing to save, so no request and no "updated" toast.
+   */
+  private isUnchanged(): boolean {
+    const policy = this.data.policy;
+    if (!policy) return false;
+    const draft = this.toDraft();
+    return (Object.keys(draft) as (keyof PolicyDraft)[]).every((key) => draft[key] === policy[key]);
   }
 
   private focusFirstInvalid(): void {

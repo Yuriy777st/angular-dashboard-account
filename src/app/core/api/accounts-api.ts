@@ -82,16 +82,17 @@ export class AccountsApi {
   }
 
   /**
-   * Saves the recommendations of an account (e.g. one marked as applied). The caller
-   * updates the screen optimistically and reports a failure itself, so no global toast.
+   * Marks one recommendation of an account applied or not. The caller updates the screen
+   * optimistically and reports a failure itself, so no global toast.
    */
-  updateRecommendations(
+  setRecommendationApplied(
     accountId: number,
-    recommendations: Recommendation[],
-  ): Observable<Winnability> {
-    return this.http.patch<Winnability>(
-      `${this.apiUrl}/winnability/${accountId}`,
-      { recommendations },
+    id: Recommendation['id'],
+    applied: boolean,
+  ): Observable<Recommendation> {
+    return this.http.patch<Recommendation>(
+      `${this.apiUrl}/winnability/${accountId}/recommendations/${id}`,
+      { applied },
       { context: skipErrorToast() },
     );
   }

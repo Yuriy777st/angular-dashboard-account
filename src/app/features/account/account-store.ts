@@ -114,33 +114,39 @@ export class AccountStore {
 
   // --- Changes --------------------------------------------------------------------------
 
+  /** Ids for policies the server has not created yet: negative, so they never clash. */
+  private nextTempId = -1;
+
   /**
-   * Creates (no `id`) or updates a policy optimistically: the table shows the change at
-   * once, the server's copy replaces it on success, and a failure restores the previous
-   * list. Resolves when the server has answered, so a form can show its saving state.
+   * Creates (no `id`) or updates a policy. When the list is on screen the change is
+   * optimistic: the table shows it at once, the server's copy replaces it on success, and
+   * a failure undoes only this change, so other saves made meanwhile survive. While the
+   * list is loading or failed to load there is nothing to update optimistically: it
+   * reloads once the server has saved the policy. Resolves when the server has answered,
+   * so a form can show its saving state.
    */
   async savePolicy(draft: PolicyDraft, id?: number): Promise<SaveResult> {
-    const before = this.policies();
-    const list = dataOf(before) ?? [];
-    const tempId = -Date.now();
-    const optimistic: Policy = { ...draft, id: id ?? tempId };
-    this.setPolicies(
-      id === undefined
-        ? [...list, optimistic]
-        : list.map((policy) => (policy.id === id ? optimistic : policy)),
-    );
+    const list = dataOf(this.policies());
+    const previous = id === undefined ? undefined : list?.find((policy) => policy.id === id);
+    const optimistic: Policy = { ...draft, id: id ?? this.nextTempId-- };
+    if (list) {
+      this.setPolicies(
+        id === undefined
+          ? [...list, optimistic]
+          : list.map((policy) => (policy === previous ? optimistic : policy)),
+      );
+    }
 
     try {
       const saved = await firstValueFrom(
         id === undefined ? this.policiesApi.create(draft) : this.policiesApi.update(id, draft),
       );
-      this.updatePolicyList((items) =>
-        items.map((policy) => (policy.id === optimistic.id ? saved : policy)),
-      );
+      // Not on screen, or a reload replaced it meanwhile: load the list the server has.
+      if (!this.replacePolicy(optimistic, saved)) this.reloadPolicies();
       this.toaster.success(`Policy ${saved.policyNo} ${id === undefined ? 'added' : 'updated'}.`);
       return { ok: true, policy: saved };
     } catch (error) {
-      this.policies.set(before);
+      this.replacePolicy(optimistic, previous);
       const message =
         error instanceof HttpErrorResponse ? httpErrorMessage(error) : 'The policy was not saved.';
       this.toaster.error(`${message} Changes were reverted.`);
@@ -148,23 +154,22 @@ export class AccountStore {
     }
   }
 
-  /** Marks a recommendation as applied, optimistically; reverts and reports a failure. */
+  /**
+   * Marks a recommendation as applied, optimistically. The server changes just this
+   * recommendation, so a failure reverts just it, and others applied meanwhile stay.
+   */
   async applyRecommendation(recommendation: Recommendation): Promise<void> {
-    const before = this.winnability();
-    const current = dataOf(before);
+    const current = dataOf(this.winnability());
     if (!current) return;
-    const recommendations = current.recommendations.map((item) =>
-      item.id === recommendation.id ? { ...item, applied: true } : item,
-    );
-    this.winnability.set({ status: 'ready', data: { ...current, recommendations } });
+    this.setApplied(recommendation.id, true);
 
     try {
       await firstValueFrom(
-        this.accountsApi.updateRecommendations(current.accountId, recommendations),
+        this.accountsApi.setRecommendationApplied(current.accountId, recommendation.id, true),
       );
       this.toaster.success('Recommendation applied.');
     } catch (error) {
-      this.winnability.set(before);
+      this.setApplied(recommendation.id, recommendation.applied);
       const message =
         error instanceof HttpErrorResponse ? httpErrorMessage(error) : 'It was not applied.';
       this.toaster.error(`${message} The recommendation was not applied.`);
@@ -201,7 +206,27 @@ export class AccountStore {
     this.policies.set({ status: 'ready', data: items });
   }
 
-  private updatePolicyList(update: (items: Policy[]) => Policy[]): void {
-    this.setPolicies(update(dataOf(this.policies()) ?? []));
+  /**
+   * Puts `replacement` in place of an optimistic policy; `undefined` drops it (a policy
+   * that was never created). Returns `false` when the policy is no longer on screen.
+   */
+  private replacePolicy(optimistic: Policy, replacement: Policy | undefined): boolean {
+    const list = dataOf(this.policies());
+    if (!list?.includes(optimistic)) return false;
+    this.setPolicies(
+      replacement === undefined
+        ? list.filter((policy) => policy !== optimistic)
+        : list.map((policy) => (policy === optimistic ? replacement : policy)),
+    );
+    return true;
+  }
+
+  private setApplied(id: Recommendation['id'], applied: boolean): void {
+    const current = dataOf(this.winnability());
+    if (!current) return;
+    const recommendations = current.recommendations.map((item) =>
+      item.id === id ? { ...item, applied } : item,
+    );
+    this.winnability.set({ status: 'ready', data: { ...current, recommendations } });
   }
 }

@@ -92,6 +92,20 @@ describe('AccountsTableStore', () => {
     expect(TestBed.inject(Router).url).toBe('/dashboard?search=Namex');
   });
 
+  it('drops typed search when the search in the URL changes before typing pauses', async () => {
+    const { harness, store } = await open('/dashboard?search=Namex');
+
+    store.search('Namex Tech');
+    store.clearFilters();
+    await harness.fixture.whenStable();
+    const cleared = TestBed.inject(Router).url;
+    expect(cleared).not.toContain('search');
+
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe(cleared);
+  });
+
   it('shows an error state and loads again on retry', async () => {
     const { store } = await open('/dashboard');
     accountRequests()[0].flush(null, { status: 500, statusText: 'Server Error' });

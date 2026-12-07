@@ -13,6 +13,8 @@
  * - GET /account-options -> { segments, lines, brokers, underwriters }, from the accounts
  * - POST /accounts takes the fields a user enters and fills the rest (account number, stage,
  *   compliance checklist, zero premiums, a neutral winnability record)
+ * - POST /policies and PATCH /policies/:id validate the policy number and store the policy
+ * - PATCH /winnability/:accountId/recommendations/:id { applied } -> the recommendation
  *
  * Mock behaviour:
  * - every request needs `Authorization: Bearer mock-<role>`; `viewer` may only read (403 on writes);
@@ -193,25 +195,74 @@ function createApp(options = {}) {
     res.status(201).json(account);
   });
 
-  api.use('/policies', (req, res, next) => {
-    if (req.method !== 'POST' && req.method !== 'PUT' && req.method !== 'PATCH') return next();
-    const id = Number(req.path.split('/')[1]);
+  /**
+   * Why a policy number cannot be used by the policy `id` (`undefined` for a new one), or
+   * `null` when it can.
+   * @param {unknown} policyNo @param {number | undefined} id
+   * @returns {[number, string] | null}
+   */
+  const policyNoProblem = (policyNo, id) => {
+    const value = String(policyNo ?? '');
+    if (!POLICY_NO_PATTERN.test(value)) return [400, 'Policy number must contain 7 or 8 digits'];
+    const taken = db
+      .get('policies')
+      .some((p) => p.policyNo === value && p.id !== id)
+      .value();
+    return taken ? [409, `Policy number ${value} already exists`] : null;
+  };
+
+  // Policy writes check and store in one synchronous step, so two requests at once cannot
+  // both pass the duplicate check.
+  api.post('/policies', (req, res) => {
     const body = req.body ?? {};
-    if (req.method !== 'PATCH' || 'policyNo' in body) {
-      const policyNo = String(body.policyNo ?? '');
-      if (!POLICY_NO_PATTERN.test(policyNo)) {
-        return fail(res, 400, 'Policy number must contain 7 or 8 digits');
-      }
-      const duplicate = db
-        .get('policies')
-        .some((p) => p.policyNo === policyNo && p.id !== id)
-        .value();
-      if (duplicate) return fail(res, 409, `Policy number ${policyNo} already exists`);
-    }
-    if (req.method === 'POST' && !db.get('accounts').some({ id: body.accountId }).value()) {
+    if (!db.get('accounts').some({ id: body.accountId }).value()) {
       return fail(res, 400, 'Unknown account');
     }
-    next();
+    const problem = policyNoProblem(body.policyNo, undefined);
+    if (problem) return fail(res, ...problem);
+    const policies = db.get('policies');
+    const policy = { ...body, id: Math.max(0, ...policies.map('id').value()) + 1 };
+    policies.push(policy).write();
+    res.status(201).json(policy);
+  });
+
+  /** PATCH merges the changes into the policy; PUT replaces it. */
+  api.route('/policies/:id').patch(updatePolicy(false)).put(updatePolicy(true));
+
+  /** @param {boolean} replace @returns {import('express').RequestHandler} */
+  function updatePolicy(replace) {
+    return (req, res) => {
+      const id = Number(req.params['id']);
+      const body = req.body ?? {};
+      const current = db.get('policies').find({ id }).value();
+      if (!current) return fail(res, 404, 'Not found');
+      const problem = replace || 'policyNo' in body ? policyNoProblem(body.policyNo, id) : null;
+      if (problem) return fail(res, ...problem);
+      const policy = replace ? { ...body, id } : { ...current, ...body, id };
+      db.set(
+        'policies',
+        db
+          .get('policies')
+          .map((p) => (p.id === id ? policy : p))
+          .value(),
+      ).write();
+      res.json(policy);
+    };
+  }
+
+  /** Marks one recommendation of an account applied or not: `{ applied }` -> the recommendation. */
+  api.patch('/winnability/:accountId/recommendations/:id', (req, res) => {
+    const accountId = Number(req.params['accountId']);
+    const id = Number(req.params['id']);
+    const applied = req.body?.applied;
+    if (typeof applied !== 'boolean') return fail(res, 400, 'applied must be true or false');
+    const recommendation = db
+      .get('winnability')
+      .find({ accountId })
+      .get('recommendations')
+      .find({ id });
+    if (!recommendation.value()) return fail(res, 404, 'Not found');
+    res.json(recommendation.assign({ applied }).write());
   });
 
   api.use(router);

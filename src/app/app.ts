@@ -2,11 +2,12 @@ import { Component, ElementRef, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
 import { MainNav } from './layout/main-nav/main-nav';
+import { NavigationProgress } from './layout/navigation-progress/navigation-progress';
 import { ToastContainer } from './shared/ui/toast/toast-container';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, MainNav, ToastContainer],
+  imports: [RouterOutlet, NavigationProgress, Header, MainNav, ToastContainer],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

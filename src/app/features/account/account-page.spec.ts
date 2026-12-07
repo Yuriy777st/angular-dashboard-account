@@ -321,7 +321,7 @@ describe('AccountPage', () => {
     expect(panel().textContent).toContain('Applied');
 
     http
-      .expectOne({ method: 'PATCH', url: '/api/winnability/103' })
+      .expectOne({ method: 'PATCH', url: '/api/winnability/103/recommendations/1' })
       .flush(null, { status: 503, statusText: 'Unavailable' });
     await stable();
 

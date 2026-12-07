@@ -4,6 +4,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { catchError, filter, map, of } from 'rxjs';
 import { UsersApi } from '../../core/api/users-api';
 import { WorkQueueApi } from '../../core/api/work-queue-api';
+import { isOpenTask } from '../../core/domain/work-queue';
 import { Icon } from '../../shared/ui/icon/icon';
 import { UserMenu } from '../user-menu/user-menu';
 
@@ -43,7 +44,7 @@ export class Header {
   protected readonly user = toSignal(inject(UsersApi).me$.pipe(catchError(() => of(undefined))));
   protected readonly openTasks = toSignal(
     inject(WorkQueueApi).items$.pipe(
-      map((items) => items.filter((item) => item.queue === 'assigned').length),
+      map((items) => items.filter(isOpenTask).length),
       catchError(() => of(undefined)),
     ),
   );

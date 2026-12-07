@@ -1,7 +1,17 @@
 import { computed, inject, Injectable, linkedSignal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { combineLatest, debounceTime, distinctUntilChanged, map, startWith, Subject } from 'rxjs';
+import {
+  combineLatest,
+  distinctUntilChanged,
+  map,
+  skip,
+  startWith,
+  Subject,
+  switchMap,
+  takeUntil,
+  timer,
+} from 'rxjs';
 import { AccountsApi } from '../../core/api/accounts-api';
 import { Account } from '../../core/models/account.model';
 import { Page } from '../../core/models/page.model';
@@ -68,10 +78,23 @@ export class AccountsTableStore {
   });
 
   constructor() {
+    // The search in the URL changed by something else (Clear search, the header search,
+    // Back): typed text still waiting must not bring the old search back.
+    const searchChanged$ = this.view$.pipe(
+      map((view) => view.search),
+      distinctUntilChanged(),
+      skip(1),
+    );
     this.searchInput$
       .pipe(
         map((text) => text.trim()),
-        debounceTime(SEARCH_DEBOUNCE_MS),
+        // A debounce that a newer keystroke restarts and a search change cancels.
+        switchMap((search) =>
+          timer(SEARCH_DEBOUNCE_MS).pipe(
+            map(() => search),
+            takeUntil(searchChanged$),
+          ),
+        ),
         takeUntilDestroyed(),
       )
       .subscribe((search) => {

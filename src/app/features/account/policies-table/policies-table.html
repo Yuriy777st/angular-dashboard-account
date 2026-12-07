@@ -200,7 +200,8 @@
                     {{ totals().rateChange === null ? 'N/A' : totals().rateChange + '%' }}
                   </td>
                   <td class="center">
-                    @if (totals().lossRatio; as lossRatio) {
+                    @let lossRatio = totals().lossRatio;
+                    @if (lossRatio !== null) {
                       <app-badge [tone]="lossTone(lossRatio)" variant="solid">
                         {{ lossRatio }}%
                       </app-badge>
