@@ -161,9 +161,16 @@ to be kept in step. The shared loading logic lives in small helpers instead (`co
   to API calls only. `errorInterceptor` turns failed requests into a toast with a readable
   message (the server's own text for a 409). Calls that show their own error and roll back
   (optimistic saves, uniqueness checks) opt out with the `skipErrorToast()` context.
-- **Mock API:** json-server with a few custom routes (`/accounts/check-unique`,
-  `/policies/check-unique`, validation and 409 on duplicates), the same code locally and in
-  the Vercel Function.
+- **Navigation feedback:** a thin progress bar at the top shows while a navigation takes
+  longer than 150 ms, for example while the account resolver loads the account.
+- **Mock API:** json-server, the same code locally and in the Vercel Function, with custom
+  routes where the default ones are not enough:
+  - `GET /accounts/check-unique` and `GET /policies/check-unique` for the async validators;
+  - `POST /policies`, `PATCH` and `PUT /policies/:id` validate the policy number and return
+    409 on a duplicate; the check and the write happen in one step, so two saves sent at the
+    same time cannot both take the same number;
+  - `PATCH /winnability/:accountId/recommendations/:id` changes one recommendation, so
+    applying two recommendations at once cannot overwrite each other.
 
 ## Forms
 
@@ -227,7 +234,7 @@ Two forms on purpose, to show both approaches.
 
 ## Testing and CI
 
-- **182 unit tests in 53 files** (Vitest). They test behaviour: stores and URL syncing,
+- **197 unit tests in 58 files** (Vitest). They test behaviour: stores and URL syncing,
   validators (including debounce and cancellation), domain calculations, interceptors, the
   resolver and the guard, directives, and integration tests of the Account page and the
   dialogs through `RouterTestingHarness`, `HttpTestingController` and Material component
@@ -242,7 +249,7 @@ Two forms on purpose, to show both approaches.
   `main` to production.
 - **Visual comparison:** `npm run visual` renders the SVG mockups, screenshots the app at
   the same width and compares them with pixelmatch, for the whole page and card by card. It
-  helped align spacing and sizes (page mismatch: Dashboard 8.5%, Account 6.3%).
+  helped align spacing and sizes (page mismatch: Dashboard 8.6%, Account 6.3%).
 
 ## Deviations from the mockups
 
@@ -256,6 +263,9 @@ Two forms on purpose, to show both approaches.
     mockup's 71.4 / 20 / 8.6;
   - the Loss ratio card shows the account's loss ratio (25%), as on the Dashboard.
 - **Market average** in Winnability is the average score of accounts in the same segment.
+- **Open tasks in the header** count the tasks assigned to the user that are not completed
+  (9). The mockup shows 12, the same number as the Assigned to me tab, which also lists
+  completed tasks.
 - **Typos fixed:** "Prorerty" → Property, "Risks Models" → Risk Models.
 - **Policy numbers** use the mockup format (7–8 digits), not the `PL-2025-0001` example from
   the brief.
