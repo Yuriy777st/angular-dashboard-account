@@ -101,21 +101,23 @@ describe('Header', () => {
     expect(TestBed.inject(Router).url).toBe('/accounts?status=Active&search=freight');
   });
 
-  it('shows the search from the URL and clears it when the filter is removed', async () => {
-    const harness = await RouterTestingHarness.create('/dashboard?search=maritime');
+  it('does not repeat the table search: the box stays empty and clears after a search', async () => {
+    await RouterTestingHarness.create('/dashboard?search=maritime');
     const fixture = TestBed.createComponent(Header);
     const host = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
     http.expectOne('/api/me').flush(null);
     http.expectOne((r) => r.url === '/api/workQueue').flush([]);
-    const input = () => host.querySelector<HTMLInputElement>('input[type="search"]');
+    const input = host.querySelector<HTMLInputElement>('input[type="search"]') as HTMLInputElement;
 
-    await fixture.whenStable();
-    expect(input()?.value).toBe('maritime');
+    expect(input.value).toBe('');
 
-    await harness.navigateByUrl('/dashboard');
+    input.value = 'acme';
+    host.querySelector('form')?.dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
     await fixture.whenStable();
-    expect(input()?.value).toBe('');
+
+    expect(TestBed.inject(Router).url).toBe('/dashboard?search=acme');
+    expect(input.value).toBe('');
   });
 
   it('does not carry query params from other pages into the dashboard search', async () => {

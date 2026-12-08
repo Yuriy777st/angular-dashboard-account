@@ -27,9 +27,6 @@ export class Header {
     { initialValue: this.router.parseUrl(this.router.url) },
   );
 
-  /** Mirrors `?search=`, so a restored or cleared filter shows up in the search box. */
-  protected readonly searchValue = computed(() => this.url().queryParamMap.get('search') ?? '');
-
   /** Where a search goes: the Accounts list when it is open, otherwise the Dashboard. */
   private readonly searchTarget = computed(() => {
     const path = this.url().root.children['primary']?.segments.map((s) => s.path) ?? [];
@@ -54,9 +51,14 @@ export class Header {
     return name ? `Hi ${name}, welcome!` : 'Welcome!';
   });
 
-  protected search(event: SubmitEvent, query: string): void {
+  /**
+   * Hands the query to the accounts table and empties the box: the table's own search box
+   * shows the active search, so it is not repeated here.
+   */
+  protected search(event: SubmitEvent, input: HTMLInputElement): void {
     event.preventDefault();
-    const search = query.trim() || null;
+    const search = input.value.trim() || null;
+    input.value = '';
     // Keep the table's other filters, but never carry another page's params over.
     void this.router.navigate(
       [this.searchTarget()],
